@@ -173,7 +173,7 @@
     });
   }
 
-  // 3b. Animated Pinyon Script word toggle (3s loop, zero layout shift)
+  // 3b. Animated Pinyon Script word toggle (5s loop, zero layout shift)
   const swapWords = document.querySelectorAll("[data-word-swap]");
   if (swapWords.length > 0) {
     if (prefersReducedMotion) {
@@ -183,7 +183,7 @@
       setInterval(() => {
         showScript = !showScript;
         swapWords.forEach((el) => el.classList.toggle("is-script", showScript));
-      }, 3000);
+      }, 5000);
     }
   }
 

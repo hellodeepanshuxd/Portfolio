@@ -441,7 +441,7 @@ body {
   justify-items: center;
   position: relative;
   overflow: visible;
-  padding-inline: 0.16em;
+  padding-inline: 0.02em;
   vertical-align: baseline;
 }
 
@@ -470,11 +470,11 @@ body {
   font-size: 1.28em;
   line-height: 1.45;
   letter-spacing: 0.005em;
-  /* Generous transparent padding + matching negative margin prevents gradient clipping without expanding line height */
+  /* Generous transparent padding + matching negative margin prevents gradient clipping without expanding spacing */
   padding-block: 0.42em;
   padding-inline: 0.32em;
   margin-block: -0.42em;
-  margin-inline: -0.2em;
+  margin-inline: -0.32em;
   background: linear-gradient(135deg, #c24b82 0%, #6b389e 100%);
   -webkit-background-clip: text;
   background-clip: text;
