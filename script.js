@@ -55,10 +55,8 @@
   const muteLabel = document.getElementById("video-mute-label");
 
   if (videoFrame && heroVideo && playBtn && muteBtn) {
-    const heroSection = videoFrame.closest(".hero");
     function activateVideo() {
       videoFrame.setAttribute("data-loaded", "true");
-      if (heroSection) heroSection.setAttribute("data-loaded", "true");
       playBtn.disabled = false;
       muteBtn.disabled = false;
       if (prefersReducedMotion) {
@@ -101,6 +99,20 @@
       muteBtn.setAttribute("aria-pressed", String(isMuted));
       if (muteLabel) muteLabel.textContent = isMuted ? "Unmute" : "Mute";
     });
+  }
+
+  // 3b. Animated Pinyon Script word toggle (500ms loop, zero layout shift)
+  const swapWords = document.querySelectorAll("[data-word-swap]");
+  if (swapWords.length > 0) {
+    if (prefersReducedMotion) {
+      swapWords.forEach((el) => el.classList.add("is-script"));
+    } else {
+      let showScript = false;
+      setInterval(() => {
+        showScript = !showScript;
+        swapWords.forEach((el) => el.classList.toggle("is-script", showScript));
+      }, 500);
+    }
   }
 
   // 4. Case Studies: View Toggle (Index / Grid) + Floating Hover/Focus Preview

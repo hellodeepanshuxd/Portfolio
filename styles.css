@@ -303,25 +303,26 @@ body {
 }
 
 /* ==========================================================
-   2. HERO SECTION (Full-Bleed Looping Background Video)
+   2. HERO SECTION (Unobstructed Video + Text Below)
    ========================================================== */
 .hero {
   position: relative;
-  min-height: min(92svh, 880px);
-  display: flex;
-  align-items: flex-end;
-  padding: clamp(6rem, 11vw, 8.5rem) 0 clamp(3rem, 6vw, 4.75rem);
-  background: var(--sand);
-  overflow: hidden;
+  padding: clamp(1.25rem, 2.5vw, 2rem) 0 clamp(4rem, 7vw, 6.25rem);
+  background: var(--bg);
 }
 
-.hero-bg-media {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+.hero-media {
+  width: 100%;
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  background: var(--sand);
   overflow: hidden;
-  background:
-    linear-gradient(180deg, #ece5d8 0%, #e1d9ca 100%);
 }
 
 .hero-video {
@@ -331,42 +332,23 @@ body {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity 0.7s var(--ease-editorial);
+  transition: opacity 0.6s var(--ease-editorial);
 }
 
-.hero-bg-media[data-loaded="true"] .hero-video {
-  opacity: 1;
-}
-
-/* Soft dark warm gradient scrim only when real video is active */
-.hero-scrim {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(24, 23, 21, 0.22) 0%,
-    rgba(24, 23, 21, 0.44) 55%,
-    rgba(24, 23, 21, 0.68) 100%
-  );
-  transition: opacity 0.7s var(--ease-editorial);
-}
-
-.hero-bg-media[data-loaded="true"] .hero-scrim {
+.video-frame[data-loaded="true"] .hero-video {
   opacity: 1;
 }
 
 /* Subtle bottom-left placeholder note until video file is added */
 .video-placeholder {
   position: absolute;
-  left: clamp(1rem, 3vw, 2rem);
+  left: clamp(1rem, 3vw, 1.5rem);
   bottom: clamp(1rem, 3vw, 1.5rem);
   pointer-events: none;
-  transition: opacity 0.5s var(--ease-editorial);
+  transition: opacity 0.45s var(--ease-editorial);
 }
 
-.hero-bg-media[data-loaded="true"] .video-placeholder {
+.video-frame[data-loaded="true"] .video-placeholder {
   opacity: 0;
 }
 
@@ -395,26 +377,82 @@ body {
   color: var(--ink);
 }
 
-.hero-container {
-  position: relative;
-  z-index: 2;
-  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
-}
-
 .hero-intro {
-  margin-bottom: 0;
+  margin-top: clamp(2rem, 4vw, 3rem);
 }
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.7rem, 6.2vw, 5.45rem);
+  font-size: clamp(2.45rem, 5.4vw, 4.75rem);
   font-weight: 800;
-  line-height: 0.96;
-  letter-spacing: -0.04em;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
   color: var(--ink);
-  max-width: 16ch;
-  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
-  transition: color 0.5s var(--ease-editorial);
+  max-width: 19ch;
+  margin-bottom: clamp(1rem, 2vw, 1.25rem);
+  overflow: visible;
+}
+
+/* Zero-layout-shift animated word toggle (Cy Grotesk Key ↔ Pinyon Script) */
+.word-swap {
+  display: inline-grid;
+  align-items: baseline;
+  justify-items: center;
+  position: relative;
+  overflow: visible;
+  padding-inline: 0.08em;
+  vertical-align: baseline;
+}
+
+.word-layer {
+  grid-area: 1 / 1;
+  display: inline-block;
+  white-space: nowrap;
+  overflow: visible;
+  transition:
+    opacity 320ms var(--ease-editorial),
+    transform 320ms var(--ease-editorial),
+    filter 320ms var(--ease-editorial);
+  will-change: opacity, transform, filter;
+}
+
+.word-sans {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--ink);
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0px);
+}
+
+.word-script {
+  font-family: "Pinyon Script", cursive;
+  font-weight: 400;
+  font-size: 1.3em;
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+  padding-inline: 0.06em;
+  /* Pink & purple gradient with strong contrast on #F2ECE1 beige canvas */
+  background: linear-gradient(135deg, #c24b82 0%, #6b389e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+  transform: translateY(calc(0.06em + 2px));
+  filter: blur(2px);
+}
+
+.word-swap.is-script .word-sans {
+  opacity: 0;
+  transform: translateY(-2px);
+  filter: blur(2px);
+}
+
+.word-swap.is-script .word-script {
+  opacity: 1;
+  transform: translateY(0.06em);
+  filter: blur(0px);
 }
 
 .hero-meta-row {
@@ -426,11 +464,10 @@ body {
 }
 
 .hero-subtitle {
-  max-width: 48ch;
+  max-width: 64ch;
   font-size: clamp(1rem, 1.35vw, 1.125rem);
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--taupe);
-  transition: color 0.5s var(--ease-editorial);
 }
 
 .hero-actions {
@@ -440,42 +477,11 @@ body {
   flex-wrap: wrap;
 }
 
-/* Switch hero typography/buttons to crisp alabaster over loaded video */
-.hero[data-loaded="true"] .eyebrow {
-  color: rgba(250, 247, 242, 0.8);
-}
-
-.hero[data-loaded="true"] .hero-title {
-  color: var(--surface);
-  text-shadow: 0 4px 24px rgba(24, 23, 21, 0.28);
-}
-
-.hero[data-loaded="true"] .hero-subtitle {
-  color: rgba(250, 247, 242, 0.88);
-}
-
-.hero[data-loaded="true"] .btn-dark {
-  background: var(--surface);
-  color: var(--ink);
-}
-
-.hero[data-loaded="true"] .btn-ghost {
-  color: var(--surface);
-  border-color: rgba(250, 247, 242, 0.42);
-  background: rgba(24, 23, 21, 0.24);
-  backdrop-filter: blur(8px);
-}
-
-.hero[data-loaded="true"] .btn-ghost:hover {
-  background: rgba(250, 247, 242, 0.16);
-  border-color: var(--surface);
-}
-
 /* Discreet bottom-right playback controls */
 .video-controls {
   position: absolute;
-  right: clamp(1rem, 3vw, 2rem);
-  bottom: clamp(1rem, 3vw, 1.5rem);
+  right: clamp(0.75rem, 2vw, 1.25rem);
+  bottom: clamp(0.75rem, 2vw, 1.25rem);
   display: flex;
   align-items: center;
   gap: 0.45rem;
@@ -1448,7 +1454,18 @@ body {
   .case-row,
   .btn,
   .placeholder-icon,
-  .visual-inner {
+  .visual-inner,
+  .word-layer {
     transition: none !important;
+  }
+
+  .word-sans {
+    opacity: 0;
+  }
+
+  .word-script {
+    opacity: 1;
+    transform: translateY(0.06em);
+    filter: none;
   }
 }
