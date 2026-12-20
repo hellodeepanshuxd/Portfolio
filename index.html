@@ -42,10 +42,39 @@
 
   <main id="main">
     <!-- ======================================================
-         2. HERO SECTION (Editorial Intro + 16:9 Ambient Video)
+         2. HERO SECTION (Full-Bleed Looping Background Video)
          ====================================================== -->
-    <section id="top" class="hero">
-      <div class="container">
+    <section id="top" class="hero" data-loaded="false">
+      <!-- Ambient looping background video -->
+      <div class="hero-bg-media" id="hero-video-frame" data-loaded="false">
+        <video
+          id="hero-video"
+          class="hero-video"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="metadata"
+          poster="images/video-poster.jpg"
+          aria-label="Ambient product design background video"
+        >
+          <!-- Drop your 16:9 MP4 or WebM background reel here -->
+          <source src="videos/hero-reel.mp4" type="video/mp4" />
+          <source src="videos/hero-reel.webm" type="video/webm" />
+        </video>
+
+        <!-- Subtle editorial scrim for legibility over loaded video -->
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <!-- Discreet placeholder hint shown only until video loads -->
+        <div class="video-placeholder" id="video-placeholder" aria-hidden="true">
+          <span class="placeholder-hint">
+            Background Video Placeholder · <code>videos/hero-reel.mp4</code>
+          </span>
+        </div>
+      </div>
+
+      <div class="container hero-container">
         <div class="hero-intro reveal">
           <p class="eyebrow">UX / Product Designer</p>
           <h1 class="hero-title">
@@ -70,82 +99,47 @@
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- Large Apple-style 16:9 Ambient Hero Video Frame -->
-        <div class="hero-media reveal" style="--delay: 90ms;">
-          <div class="video-frame" id="hero-video-frame" data-loaded="false">
-            <video
-              id="hero-video"
-              class="hero-video"
-              autoplay
-              loop
-              muted
-              playsinline
-              preload="metadata"
-              poster="images/video-poster.jpg"
-              aria-label="Ambient product design showreel"
-            >
-              <!-- Drop your 16:9 MP4 or WebM reel here -->
-              <source src="videos/hero-reel.mp4" type="video/mp4" />
-              <source src="videos/hero-reel.webm" type="video/webm" />
-            </video>
+      <!-- Discreet play/pause & mute controls in bottom-right corner -->
+      <div class="video-controls" role="group" aria-label="Background video controls">
+        <button
+          type="button"
+          class="control-pill"
+          id="video-play-btn"
+          aria-label="Pause background video"
+          aria-pressed="false"
+          disabled
+        >
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="6.5" y="5" width="3.8" height="14" rx="1" />
+            <rect x="13.7" y="5" width="3.8" height="14" rx="1" />
+          </svg>
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M7.5 5.2v13.6L18.2 12 7.5 5.2Z" />
+          </svg>
+          <span class="control-text" id="video-play-label">Pause</span>
+        </button>
 
-            <!-- Intentional fallback displayed until a real video file loads -->
-            <div class="video-placeholder" id="video-placeholder" aria-hidden="false">
-              <div class="placeholder-frame">
-                <div class="placeholder-crosshair" aria-hidden="true"></div>
-                <span class="placeholder-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M8 5.5v13l10.5-6.5L8 5.5Z" />
-                  </svg>
-                </span>
-                <p class="placeholder-label">Hero Video Placeholder — 16:9 MP4 / WebM</p>
-                <p class="placeholder-path">Add file at <code>videos/hero-reel.mp4</code> &amp; poster at <code>images/video-poster.jpg</code></p>
-              </div>
-            </div>
-
-            <!-- Discreet play/pause & mute controls in bottom-right corner -->
-            <div class="video-controls" role="group" aria-label="Video playback controls">
-              <button
-                type="button"
-                class="control-pill"
-                id="video-play-btn"
-                aria-label="Pause video"
-                aria-pressed="false"
-                disabled
-              >
-                <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <rect x="6.5" y="5" width="3.8" height="14" rx="1" />
-                  <rect x="13.7" y="5" width="3.8" height="14" rx="1" />
-                </svg>
-                <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M7.5 5.2v13.6L18.2 12 7.5 5.2Z" />
-                </svg>
-                <span class="control-text" id="video-play-label">Pause</span>
-              </button>
-
-              <button
-                type="button"
-                class="control-pill"
-                id="video-mute-btn"
-                aria-label="Unmute video"
-                aria-pressed="true"
-                disabled
-              >
-                <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M11 5L6 9H3v6h3l5 4V5Z" />
-                  <path d="M21 9l-6 6M15 9l6 6" />
-                </svg>
-                <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M11 5L6 9H3v6h3l5 4V5Z" />
-                  <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-                  <path d="M18.8 5.5a9.2 9.2 0 0 1 0 13" />
-                </svg>
-                <span class="sr-only" id="video-mute-label">Unmute</span>
-              </button>
-            </div>
-          </div>
-        </div>
+        <button
+          type="button"
+          class="control-pill"
+          id="video-mute-btn"
+          aria-label="Unmute background video"
+          aria-pressed="true"
+          disabled
+        >
+          <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H3v6h3l5 4V5Z" />
+            <path d="M21 9l-6 6M15 9l6 6" />
+          </svg>
+          <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H3v6h3l5 4V5Z" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+            <path d="M18.8 5.5a9.2 9.2 0 0 1 0 13" />
+          </svg>
+          <span class="sr-only" id="video-mute-label">Unmute</span>
+        </button>
       </div>
     </section>
 

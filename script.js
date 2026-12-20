@@ -55,8 +55,10 @@
   const muteLabel = document.getElementById("video-mute-label");
 
   if (videoFrame && heroVideo && playBtn && muteBtn) {
+    const heroSection = videoFrame.closest(".hero");
     function activateVideo() {
       videoFrame.setAttribute("data-loaded", "true");
+      if (heroSection) heroSection.setAttribute("data-loaded", "true");
       playBtn.disabled = false;
       muteBtn.disabled = false;
       if (prefersReducedMotion) {
