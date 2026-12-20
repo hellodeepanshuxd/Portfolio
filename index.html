@@ -112,7 +112,7 @@
         </div>
       </div>
 
-      <!-- Headline & Subtext aligned inside standard page container -->
+      <!-- Headline & Buttons aligned inside standard page container -->
       <div class="container">
         <div class="hero-intro reveal" style="--delay: 70ms;">
           <h1 class="hero-title">
@@ -128,29 +128,22 @@
             </span>
             for it.
           </h1>
-          <div class="hero-meta-row">
-            <p class="hero-subtitle">
-              Hi, I’m Deepanshu N. Goswami. UX designer, occasional content
-              creator, and emotionally aware human — drawn to fashion, pop
-              culture, and making complex things feel simple.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-dark" href="#work">View Selected Work</a>
-              <button
-                type="button"
-                class="btn btn-ghost copy-trigger"
-                data-email="hello.deepanshuxd@gmail.com"
-              >
-                <span class="copy-label">Copy Email</span>
-              </button>
-            </div>
+          <div class="hero-actions">
+            <a class="btn btn-dark" href="#work">View Selected Work</a>
+            <button
+              type="button"
+              class="btn btn-ghost copy-trigger"
+              data-email="hello.deepanshuxd@gmail.com"
+            >
+              <span class="copy-label">Copy Email</span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================
-         3. ABOUT & PHILOSOPHY (Apple-Style Modular Bento Grid)
+         3. ABOUT & PHILOSOPHY (Vertical Scroll Editorial Layout)
          ====================================================== -->
     <section id="about" class="section">
       <div class="container">
@@ -162,95 +155,123 @@
           </h2>
         </div>
 
-        <div class="bento-grid">
-          <!-- Wide Hero Bio Tile -->
-          <article class="bento-tile bento-alabaster bento-span-2 reveal">
-            <p class="tile-label">Introduction</p>
-            <h3 class="tile-heading">
-              Understanding the feeling beneath every interaction.
-            </h3>
-            <p class="tile-body">
-              Before exploring wireframes or visual direction, I pay attention
-              to the subtle friction—what makes someone hesitate, feel rushed,
-              or lose trust. By organizing research, structure, and restraint
-              into calm flows, I design products that quietly support the people
-              using them.
-            </p>
+        <div class="about-vertical">
+          <!-- 01 Introduction (moved from hero subtext) -->
+          <article class="about-row reveal">
+            <div class="about-row-meta">
+              <span class="row-index">01</span>
+              <p class="about-row-label">Introduction</p>
+            </div>
+            <div class="about-row-content">
+              <p class="about-lead">
+                Hi, I’m Deepanshu N. Goswami. UX designer, occasional content
+                creator, and emotionally aware human — drawn to fashion, pop
+                culture, and making complex things feel simple.
+              </p>
+            </div>
           </article>
 
-          <!-- Design Principles / Process Tile -->
-          <article class="bento-tile bento-sand bento-span-2 reveal" style="--delay: 60ms;">
-            <p class="tile-label">Process</p>
-            <h3 class="tile-heading">Listen → Structure → Simplify</h3>
-            <div class="process-steps">
-              <div class="process-step">
-                <span class="step-num">01</span>
-                <p class="step-title">Listen</p>
-                <p class="step-desc">Qualitative interviews, synthesis, and emotional mapping.</p>
-              </div>
-              <div class="process-step">
-                <span class="step-num">02</span>
-                <p class="step-title">Structure</p>
-                <p class="step-desc">Information architecture, systems thinking, and clear flows.</p>
-              </div>
-              <div class="process-step">
-                <span class="step-num">03</span>
-                <p class="step-title">Simplify</p>
-                <p class="step-desc">Typographic hierarchy, calm UI craft, and usability refinement.</p>
+          <!-- 02 Process -->
+          <article class="about-row reveal">
+            <div class="about-row-meta">
+              <span class="row-index">02</span>
+              <p class="about-row-label">Process</p>
+            </div>
+            <div class="about-row-content">
+              <h3 class="about-heading">Listen → Structure → Simplify</h3>
+              <div class="process-steps-vertical">
+                <div class="process-step-row">
+                  <span class="step-num">01</span>
+                  <p class="step-title">Listen</p>
+                  <p class="step-desc">Qualitative interviews, synthesis, and emotional mapping.</p>
+                </div>
+                <div class="process-step-row">
+                  <span class="step-num">02</span>
+                  <p class="step-title">Structure</p>
+                  <p class="step-desc">Information architecture, systems thinking, and clear flows.</p>
+                </div>
+                <div class="process-step-row">
+                  <span class="step-num">03</span>
+                  <p class="step-title">Simplify</p>
+                  <p class="step-desc">Typographic hierarchy, calm UI craft, and usability refinement.</p>
+                </div>
               </div>
             </div>
           </article>
 
-          <!-- Focus / Values Tile -->
-          <article class="bento-tile bento-alabaster reveal" style="--delay: 90ms;">
-            <p class="tile-label">Currently Focused On</p>
-            <ul class="clean-list">
-              <li>Zero-to-one product UX</li>
-              <li>Scalable design systems</li>
-              <li>Editorial web experiences</li>
-              <li>Accessible interaction craft</li>
-            </ul>
-          </article>
-
-          <!-- Tools Tile -->
-          <article class="bento-tile bento-alabaster reveal" style="--delay: 120ms;">
-            <p class="tile-label">Toolbox</p>
-            <div class="chip-grid">
-              <span class="chip">Figma</span>
-              <span class="chip">Framer</span>
-              <span class="chip">Notion</span>
-              <span class="chip">Linear</span>
-              <span class="chip">HTML / CSS</span>
-              <span class="chip">Prototyping</span>
+          <!-- 03 Focus & Craft -->
+          <article class="about-row reveal">
+            <div class="about-row-meta">
+              <span class="row-index">03</span>
+              <p class="about-row-label">Focus</p>
+            </div>
+            <div class="about-row-content">
+              <ul class="about-list-grid">
+                <li>Zero-to-one product UX</li>
+                <li>Scalable design systems</li>
+                <li>Editorial web experiences</li>
+                <li>Accessible interaction craft</li>
+              </ul>
             </div>
           </article>
 
-          <!-- Selected Metrics / Experience Tile -->
-          <article class="bento-tile bento-charcoal reveal" style="--delay: 150ms;">
-            <p class="tile-label tile-label-light">Experience Snapshot</p>
-            <div class="metrics-stack">
-              <div class="metric-row">
-                <span class="metric-val">[X]+</span>
-                <span class="metric-key">Years Designing</span>
-              </div>
-              <div class="metric-row">
-                <span class="metric-val">[XX]</span>
-                <span class="metric-key">Projects Shipped</span>
-              </div>
-              <div class="metric-row">
-                <span class="metric-val">[City]</span>
-                <span class="metric-key">Base Location</span>
+          <!-- 04 Toolbox -->
+          <article class="about-row reveal">
+            <div class="about-row-meta">
+              <span class="row-index">04</span>
+              <p class="about-row-label">Toolbox</p>
+            </div>
+            <div class="about-row-content">
+              <div class="chip-grid">
+                <span class="chip">Figma</span>
+                <span class="chip">Framer</span>
+                <span class="chip">Notion</span>
+                <span class="chip">Linear</span>
+                <span class="chip">HTML / CSS</span>
+                <span class="chip">Prototyping</span>
               </div>
             </div>
           </article>
 
-          <!-- Visual Snapshot / Portrait Placeholder Tile -->
-          <article class="bento-tile bento-sand bento-visual reveal" style="--delay: 180ms;">
-            <div class="visual-placeholder">
-              <div class="visual-inner">
-                <span class="visual-ratio">4:5</span>
-                <p class="visual-caption">[Portrait / Studio Photo]</p>
-                <p class="visual-sub">Replace with <code>images/portrait.jpg</code></p>
+          <!-- 05 Snapshot -->
+          <article class="about-row reveal">
+            <div class="about-row-meta">
+              <span class="row-index">05</span>
+              <p class="about-row-label">Snapshot</p>
+            </div>
+            <div class="about-row-content">
+              <div class="about-metrics">
+                <div class="about-metric">
+                  <span class="metric-val-dark">[X]+</span>
+                  <span class="metric-key-dark">Years Designing</span>
+                </div>
+                <div class="about-metric">
+                  <span class="metric-val-dark">[XX]</span>
+                  <span class="metric-key-dark">Projects Shipped</span>
+                </div>
+                <div class="about-metric">
+                  <span class="metric-val-dark">[City]</span>
+                  <span class="metric-key-dark">Base Location</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 06 Portrait / Studio Visual -->
+          <article class="about-row reveal">
+            <div class="about-row-meta">
+              <span class="row-index">06</span>
+              <p class="about-row-label">Portrait</p>
+            </div>
+            <div class="about-row-content">
+              <div class="about-visual-frame">
+                <div class="visual-placeholder">
+                  <div class="visual-inner">
+                    <span class="visual-ratio">16:10</span>
+                    <p class="visual-caption">[Portrait / Studio Photo]</p>
+                    <p class="visual-sub">Replace with <code>images/portrait.jpg</code></p>
+                  </div>
+                </div>
               </div>
             </div>
           </article>

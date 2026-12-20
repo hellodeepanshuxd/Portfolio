@@ -12,7 +12,7 @@
   const heroVideoEl = document.getElementById("hero-video");
   const heroIntroEl = document.querySelector(".hero-intro");
   const scrubbedSections = document.querySelectorAll(".section");
-  const scrubItems = document.querySelectorAll(".bento-tile, .case-row, .section-header, .footer-top");
+  const scrubItems = document.querySelectorAll(".about-row, .case-row, .section-header, .footer-top");
   const revealEls = document.querySelectorAll(".reveal");
 
   // Always visible by default if reduced motion is enabled
