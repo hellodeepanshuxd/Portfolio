@@ -67,57 +67,63 @@ body {
 /* Hero */
 .hero {
   position: relative;
-  padding: 6rem 0 4.5rem;
-  overflow: visible;
+  display: flex;
+  align-items: center;
+  min-height: 70vh;
+  margin: 2rem 0 1rem;
+  padding: 5rem clamp(1.5rem, 5vw, 4rem);
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: #ffffff;
 }
 
 .hero-content {
   position: relative;
-  z-index: 1;
-  max-width: 720px;
+  z-index: 2;
+  max-width: 680px;
   will-change: transform;
 }
 
-/* Parallax background orbs */
+.hero .eyebrow {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.hero .subtitle {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.hero-button {
+  background-color: #ffffff;
+  color: #161616;
+}
+
+/* Parallax background image */
 .parallax-bg {
   position: absolute;
-  inset: -2rem -3rem -4rem;
+  inset: 0;
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
 }
 
-.orb {
+.hero-bg-image {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(48px);
-  opacity: 0.45;
+  inset: -15% 0;
+  background-image: url("Intro Thumbnail 02.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   will-change: transform;
 }
 
-.orb-one {
-  width: 320px;
-  height: 320px;
-  top: -20px;
-  right: 6%;
-  background: radial-gradient(circle, #fde68a, #f59e0b 70%, transparent);
-}
-
-.orb-two {
-  width: 260px;
-  height: 260px;
-  top: 140px;
-  right: 26%;
-  background: radial-gradient(circle, #bae6fd, #6366f1 75%, transparent);
-}
-
-.orb-three {
-  width: 220px;
-  height: 220px;
-  bottom: -40px;
-  left: -40px;
-  background: radial-gradient(circle, #fecaca, #f97316 75%, transparent);
-  opacity: 0.3;
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(0, 0, 0, 0.62) 100%
+  );
 }
 
 .eyebrow {
@@ -306,7 +312,7 @@ body {
   }
 
   .hero-content,
-  .orb,
+  .hero-bg-image,
   .thumb {
     will-change: auto;
     transform: none !important;
