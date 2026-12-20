@@ -2,76 +2,32 @@
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
-  const isPointerFine = window.matchMedia(
-    "(hover: hover) and (pointer: fine)"
-  ).matches;
+  const desktopHoverQuery = window.matchMedia(
+    "(min-width: 821px) and (hover: hover) and (pointer: fine)"
+  );
 
-  // 1. Scattered multi-colored stardust speckles in the Hero sky
-  const specklesContainer = document.getElementById("hero-speckles");
-  if (specklesContainer) {
-    const palette = ["#FFD180", "#F9B872", "#E898A8", "#7CE8F5", "#F6F1E7"];
-    const count = window.innerWidth < 640 ? 30 : 62;
-    const frag = document.createDocumentFragment();
-    for (let i = 0; i < count; i++) {
-      const dot = document.createElement("span");
-      dot.className = "speckle";
-      const size = (Math.random() * 2.4 + 1.0).toFixed(2);
-      const color = palette[Math.floor(Math.random() * palette.length)];
-      dot.style.width = `${size}px`;
-      dot.style.height = `${size}px`;
-      dot.style.left = `${(Math.random() * 100).toFixed(2)}%`;
-      dot.style.top = `${(Math.random() * 94).toFixed(2)}%`;
-      dot.style.background = color;
-      dot.style.boxShadow = `0 0 ${size * 3}px ${color}`;
-      dot.style.setProperty("--dur", `${(Math.random() * 3.5 + 2.8).toFixed(2)}s`);
-      dot.style.animationDelay = `${(Math.random() * 3.5).toFixed(2)}s`;
-      frag.appendChild(dot);
-    }
-    specklesContainer.appendChild(frag);
-  }
-
-  // 2. Smooth header transition & gentle moon parallax drift on scroll
+  // 1. Subtle sticky header transition on scroll
   const header = document.getElementById("site-header");
-  const moonStage = document.getElementById("moon-stage");
-  const heroContent = document.getElementById("hero-content");
-  let scrollTicking = false;
-
-  function updateScroll() {
-    const y = window.scrollY;
+  let headerTicking = false;
+  function updateHeader() {
     if (header) {
-      header.classList.toggle("scrolled", y > 36);
+      header.classList.toggle("scrolled", window.scrollY > 24);
     }
-
-    if (!prefersReducedMotion) {
-      if (moonStage && y < window.innerHeight * 1.4) {
-        const moonY = y * 0.22;
-        const scale = 1 + Math.min(y / 3400, 0.08);
-        moonStage.style.transform = `translate3d(-50%, ${moonY.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
-      }
-      if (heroContent && y < window.innerHeight * 1.1) {
-        const copyY = y * 0.1;
-        const opacity = Math.max(1 - y / (window.innerHeight * 0.85), 0);
-        heroContent.style.transform = `translate3d(0, ${copyY.toFixed(2)}px, 0)`;
-        heroContent.style.opacity = opacity.toFixed(3);
-      }
-    }
-
-    scrollTicking = false;
+    headerTicking = false;
   }
-
   window.addEventListener(
     "scroll",
     () => {
-      if (!scrollTicking) {
-        window.requestAnimationFrame(updateScroll);
-        scrollTicking = true;
+      if (!headerTicking) {
+        window.requestAnimationFrame(updateHeader);
+        headerTicking = true;
       }
     },
     { passive: true }
   );
-  updateScroll();
+  updateHeader();
 
-  // 3. Fluid scroll-reveal for Bento cards, Case Studies, and Section Headers
+  // 2. Weighted scroll-reveal animation (opacity + subtle translateY)
   const revealEls = document.querySelectorAll(".reveal");
   if (prefersReducedMotion || !("IntersectionObserver" in window)) {
     revealEls.forEach((el) => el.classList.add("is-visible"));
@@ -85,180 +41,264 @@
           }
         });
       },
-      { threshold: 0.14, rootMargin: "0px 0px -36px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
     );
     revealEls.forEach((el) => observer.observe(el));
   }
 
-  // 4. Interactive Stardust Cursor (Canvas overlay, desktop pointer only)
-  const canvas = document.getElementById("stardust-canvas");
-  if (canvas && isPointerFine && !prefersReducedMotion) {
-    const ctx = canvas.getContext("2d");
-    const colors = ["#FFD180", "#F9B872", "#7CE8F5", "#F6F1E7", "#E898A8"];
-    const particles = [];
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let lastX = -100;
-    let lastY = -100;
-    let lastEmitTime = 0;
-    let hoveringInteractive = false;
-    let rafId = null;
+  // 3. Ambient Hero Video Player + Graceful Placeholder Fallback
+  const videoFrame = document.getElementById("hero-video-frame");
+  const heroVideo = document.getElementById("hero-video");
+  const playBtn = document.getElementById("video-play-btn");
+  const playLabel = document.getElementById("video-play-label");
+  const muteBtn = document.getElementById("video-mute-btn");
+  const muteLabel = document.getElementById("video-mute-label");
 
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(window.innerWidth * dpr);
-      canvas.height = Math.floor(window.innerHeight * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function spawnParticle(x, y, burst = false) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = burst ? Math.random() * 1.6 + 0.4 : Math.random() * 0.55 + 0.1;
-      particles.push({
-        x: x + (Math.random() - 0.5) * (burst ? 12 : 6),
-        y: y + (Math.random() - 0.5) * (burst ? 12 : 6),
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - (burst ? 0.25 : 0.18),
-        size: burst ? Math.random() * 2.5 + 1.1 : Math.random() * 1.9 + 0.8,
-        alpha: burst ? 0.95 : 0.72,
-        life: 0,
-        maxLife: burst ? 42 + Math.random() * 22 : 34 + Math.random() * 18,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        sparkle: Math.random() > 0.62,
-      });
-
-      // Cap total particles to keep 60fps silky smooth
-      if (particles.length > 90) {
-        particles.splice(0, particles.length - 90);
+  if (videoFrame && heroVideo && playBtn && muteBtn) {
+    function activateVideo() {
+      videoFrame.setAttribute("data-loaded", "true");
+      playBtn.disabled = false;
+      muteBtn.disabled = false;
+      if (prefersReducedMotion) {
+        heroVideo.pause();
+        playBtn.classList.add("is-paused");
+        playBtn.setAttribute("aria-label", "Play video");
+        playBtn.setAttribute("aria-pressed", "true");
+        if (playLabel) playLabel.textContent = "Play";
       }
     }
 
-    function drawFourPointStar(x, y, r, color, alpha) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.moveTo(0, -r * 1.6);
-      ctx.lineTo(r * 0.42, -r * 0.42);
-      ctx.lineTo(r * 1.6, 0);
-      ctx.lineTo(r * 0.42, r * 0.42);
-      ctx.lineTo(0, r * 1.6);
-      ctx.lineTo(-r * 0.42, r * 0.42);
-      ctx.lineTo(-r * 1.6, 0);
-      ctx.lineTo(-r * 0.42, -r * 0.42);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
+    if (heroVideo.readyState >= 2) {
+      activateVideo();
+    } else {
+      heroVideo.addEventListener("loadeddata", activateVideo, { once: true });
+      heroVideo.addEventListener("canplay", activateVideo, { once: true });
     }
 
-    function animate() {
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.life++;
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vx *= 0.97;
-        p.vy *= 0.97;
-
-        const progress = p.life / p.maxLife;
-        const alpha = p.alpha * (1 - progress);
-        if (alpha <= 0.01) {
-          particles.splice(i, 1);
-          continue;
-        }
-
-        if (p.sparkle) {
-          drawFourPointStar(p.x, p.y, p.size, p.color, alpha);
-        } else {
-          ctx.save();
-          ctx.globalAlpha = alpha;
-          ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-      }
-
-      if (particles.length > 0) {
-        rafId = window.requestAnimationFrame(animate);
+    playBtn.addEventListener("click", () => {
+      if (heroVideo.paused) {
+        heroVideo.play().catch(() => {});
+        playBtn.classList.remove("is-paused");
+        playBtn.setAttribute("aria-label", "Pause video");
+        playBtn.setAttribute("aria-pressed", "false");
+        if (playLabel) playLabel.textContent = "Pause";
       } else {
-        rafId = null;
+        heroVideo.pause();
+        playBtn.classList.add("is-paused");
+        playBtn.setAttribute("aria-label", "Play video");
+        playBtn.setAttribute("aria-pressed", "true");
+        if (playLabel) playLabel.textContent = "Play";
       }
-    }
+    });
 
-    function ensureLoop() {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(animate);
-      }
-    }
-
-    window.addEventListener("resize", resize, { passive: true });
-    resize();
-
-    window.addEventListener(
-      "pointermove",
-      (e) => {
-        const now = performance.now();
-        const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
-        const minInterval = hoveringInteractive ? 26 : 38;
-        if (dist > 4 && now - lastEmitTime > minInterval) {
-          spawnParticle(e.clientX, e.clientY, hoveringInteractive);
-          lastX = e.clientX;
-          lastY = e.clientY;
-          lastEmitTime = now;
-          ensureLoop();
-        }
-      },
-      { passive: true }
-    );
-
-    const interactiveEls = document.querySelectorAll(
-      "[data-stardust], a, button, .bento-card, .case-card"
-    );
-    interactiveEls.forEach((el) => {
-      el.addEventListener("pointerenter", (e) => {
-        hoveringInteractive = true;
-        // Soft concentrated stardust burst on hover
-        for (let i = 0; i < 7; i++) {
-          spawnParticle(e.clientX, e.clientY, true);
-        }
-        ensureLoop();
-      });
-      el.addEventListener("pointerleave", () => {
-        hoveringInteractive = false;
-      });
+    muteBtn.addEventListener("click", () => {
+      heroVideo.muted = !heroVideo.muted;
+      const isMuted = heroVideo.muted;
+      muteBtn.classList.toggle("is-unmuted", !isMuted);
+      muteBtn.setAttribute("aria-label", isMuted ? "Unmute video" : "Mute video");
+      muteBtn.setAttribute("aria-pressed", String(isMuted));
+      if (muteLabel) muteLabel.textContent = isMuted ? "Unmute" : "Mute";
     });
   }
 
-  // 5. Click-to-copy Email CTA in Footer
-  const copyBtn = document.getElementById("copy-email-btn");
-  const copyToast = document.getElementById("copy-toast");
-  let toastTimer;
+  // 4. Case Studies: View Toggle (Index / Grid) + Floating Hover/Focus Preview
+  const workList = document.getElementById("work-list");
+  const toggleBtns = document.querySelectorAll(".toggle-btn");
+  const caseRows = document.querySelectorAll(".case-row");
+  const floatingPreview = document.getElementById("floating-preview");
+  const floatingThumb = document.getElementById("floating-thumb");
+  const floatingArt = document.getElementById("floating-art");
+  const floatingLabel = document.getElementById("floating-label");
 
-  if (copyBtn && copyToast) {
-    copyBtn.addEventListener("click", async () => {
-      const email = copyBtn.dataset.email || "";
+  let currentView = "index";
+  let activeRow = null;
+  let targetX = 0;
+  let targetY = 0;
+  let currentX = 0;
+  let currentY = 0;
+  let rafId = null;
+
+  function setView(view) {
+    currentView = view;
+    if (workList) {
+      workList.classList.toggle("is-index", view === "index");
+      workList.classList.toggle("is-grid", view === "grid");
+      workList.classList.remove("has-active");
+    }
+    toggleBtns.forEach((btn) => {
+      const selected = btn.dataset.view === view;
+      btn.classList.toggle("is-active", selected);
+      btn.setAttribute("aria-selected", String(selected));
+    });
+    hideFloatingPreview();
+  }
+
+  toggleBtns.forEach((btn, idx) => {
+    btn.addEventListener("click", () => setView(btn.dataset.view || "index"));
+    btn.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const nextIdx = (idx + 1) % toggleBtns.length;
+        toggleBtns[nextIdx].focus();
+        setView(toggleBtns[nextIdx].dataset.view || "index");
+      }
+    });
+  });
+
+  function renderFloatingContent(row) {
+    if (!floatingThumb || !floatingArt || !floatingLabel) return;
+    const styleClass = row.dataset.thumbStyle || "thumb-01";
+    floatingThumb.className = `floating-thumb ${styleClass}`;
+
+    // Clone the row's inline mockup so there is one source of truth
+    const inlineMockup = row.querySelector(".inline-preview .preview-inner > :first-child");
+    floatingArt.innerHTML = "";
+    if (inlineMockup) {
+      floatingArt.appendChild(inlineMockup.cloneNode(true));
+    }
+
+    floatingLabel.textContent = row.dataset.thumbLabel || "";
+  }
+
+  function clampPosition(x, y) {
+    const cardW = 320;
+    const cardH = 290;
+    const margin = 20;
+    const clampedX = Math.max(margin, Math.min(x, window.innerWidth - cardW - margin));
+    const clampedY = Math.max(margin, Math.min(y, window.innerHeight - cardH - margin));
+    return { x: clampedX, y: clampedY };
+  }
+
+  function tickFloat() {
+    if (prefersReducedMotion) {
+      currentX = targetX;
+      currentY = targetY;
+    } else {
+      currentX += (targetX - currentX) * 0.14;
+      currentY += (targetY - currentY) * 0.14;
+    }
+
+    if (floatingPreview) {
+      const scale = floatingPreview.classList.contains("is-visible") ? 1 : 0.96;
+      floatingPreview.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0) scale(${scale})`;
+    }
+
+    if (
+      activeRow &&
+      (Math.abs(targetX - currentX) > 0.25 || Math.abs(targetY - currentY) > 0.25)
+    ) {
+      rafId = window.requestAnimationFrame(tickFloat);
+    } else {
+      rafId = null;
+    }
+  }
+
+  function scheduleFloat() {
+    if (!rafId) {
+      rafId = window.requestAnimationFrame(tickFloat);
+    }
+  }
+
+  function showFloatingPreview(row, clientX, clientY, anchorToRow = false) {
+    if (!floatingPreview || !workList || currentView !== "index" || !desktopHoverQuery.matches) {
+      return;
+    }
+
+    const isNewRow = activeRow !== row;
+    activeRow = row;
+    workList.classList.add("has-active");
+    caseRows.forEach((r) => r.classList.toggle("is-active", r === row));
+    renderFloatingContent(row);
+
+    let desiredX;
+    let desiredY;
+    if (anchorToRow) {
+      const rect = row.getBoundingClientRect();
+      desiredX = rect.right - 360;
+      desiredY = rect.top + rect.height / 2 - 145;
+    } else {
+      desiredX = clientX + 28;
+      desiredY = clientY - 140;
+    }
+
+    const pos = clampPosition(desiredX, desiredY);
+    targetX = pos.x;
+    targetY = pos.y;
+    if (isNewRow && !floatingPreview.classList.contains("is-visible")) {
+      currentX = pos.x;
+      currentY = pos.y + 10;
+    }
+
+    floatingPreview.classList.add("is-visible");
+    scheduleFloat();
+  }
+
+  function hideFloatingPreview() {
+    activeRow = null;
+    if (workList) workList.classList.remove("has-active");
+    caseRows.forEach((r) => r.classList.remove("is-active"));
+    if (floatingPreview) {
+      floatingPreview.classList.remove("is-visible");
+    }
+  }
+
+  caseRows.forEach((row) => {
+    row.addEventListener("pointerenter", (e) => {
+      showFloatingPreview(row, e.clientX, e.clientY, false);
+    });
+    row.addEventListener("pointermove", (e) => {
+      if (currentView !== "index" || !desktopHoverQuery.matches) return;
+      const pos = clampPosition(e.clientX + 28, e.clientY - 140);
+      targetX = pos.x;
+      targetY = pos.y;
+      scheduleFloat();
+    });
+    row.addEventListener("pointerleave", hideFloatingPreview);
+
+    // Keyboard accessibility: focus triggers identical preview reveal
+    row.addEventListener("focus", () => {
+      showFloatingPreview(row, 0, 0, true);
+    });
+    row.addEventListener("blur", hideFloatingPreview);
+  });
+
+  window.addEventListener("scroll", () => {
+    if (activeRow) hideFloatingPreview();
+  }, { passive: true });
+
+  // 5. Copy Email CTA (Hero & Footer buttons share identical feedback)
+  const copyTriggers = document.querySelectorAll(".copy-trigger");
+  const announce = document.getElementById("copy-announce");
+  let resetTimer;
+
+  copyTriggers.forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const email = btn.dataset.email || "";
       try {
         await navigator.clipboard.writeText(email);
-        copyToast.textContent = "Email copied to clipboard";
       } catch {
-        const input = document.createElement("input");
-        input.value = email;
-        document.body.appendChild(input);
-        input.select();
+        const temp = document.createElement("input");
+        temp.value = email;
+        document.body.appendChild(temp);
+        temp.select();
         document.execCommand("copy");
-        document.body.removeChild(input);
-        copyToast.textContent = "Email copied to clipboard";
+        document.body.removeChild(temp);
       }
 
-      copyToast.classList.add("visible");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        copyToast.classList.remove("visible");
-      }, 2800);
+      const label = btn.querySelector(".copy-label");
+      const original = label ? label.textContent : "Copy Email";
+      if (label) label.textContent = "Copied!";
+      btn.classList.add("is-copied");
+      if (announce) announce.textContent = `Copied ${email} to clipboard`;
+
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        copyTriggers.forEach((t) => {
+          t.classList.remove("is-copied");
+          const l = t.querySelector(".copy-label");
+          if (l) l.textContent = original === "Copied!" ? "Copy Email" : original;
+        });
+      }, 2200);
     });
-  }
+  });
 })();
