@@ -18,20 +18,29 @@
 
   <main>
     <section class="hero">
-      <p class="eyebrow">Design Portfolio</p>
-      <h1>Crafting thoughtful digital experiences &amp; visual identities.</h1>
-      <p class="subtitle">
-        A collection of selected UI/UX, branding, and web design projects.
-        Currently under construction — more case studies coming soon.
-      </p>
-      <a class="button" href="#work">View Selected Work</a>
+      <div class="parallax-bg" aria-hidden="true">
+        <span class="orb orb-one" data-parallax="0.18"></span>
+        <span class="orb orb-two" data-parallax="-0.12"></span>
+        <span class="orb orb-three" data-parallax="0.28"></span>
+      </div>
+      <div class="hero-content" data-parallax="0.08">
+        <p class="eyebrow">Design Portfolio</p>
+        <h1>Crafting thoughtful digital experiences &amp; visual identities.</h1>
+        <p class="subtitle">
+          A collection of selected UI/UX, branding, and web design projects.
+          Currently under construction — more case studies coming soon.
+        </p>
+        <a class="button" href="#work">View Selected Work</a>
+      </div>
     </section>
 
     <section id="work" class="section">
       <h2 class="section-title">Selected Work</h2>
       <div class="grid">
         <article class="card">
-          <div class="thumb thumb-one"></div>
+          <div class="thumb-wrap">
+            <div class="thumb thumb-one" data-parallax-card="0.06"></div>
+          </div>
           <div class="card-body">
             <span class="tag">Product Design</span>
             <h3>Project One</h3>
@@ -40,7 +49,9 @@
         </article>
 
         <article class="card">
-          <div class="thumb thumb-two"></div>
+          <div class="thumb-wrap">
+            <div class="thumb thumb-two" data-parallax-card="0.1"></div>
+          </div>
           <div class="card-body">
             <span class="tag">Brand Identity</span>
             <h3>Project Two</h3>
@@ -49,7 +60,9 @@
         </article>
 
         <article class="card">
-          <div class="thumb thumb-three"></div>
+          <div class="thumb-wrap">
+            <div class="thumb thumb-three" data-parallax-card="0.08"></div>
+          </div>
           <div class="card-body">
             <span class="tag">Web Design</span>
             <h3>Project Three</h3>
@@ -79,5 +92,7 @@
   <footer class="site-footer">
     <p>&copy; 2026 Deepanshu. Built with HTML &amp; CSS.</p>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

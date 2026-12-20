@@ -28,6 +28,7 @@ body {
   max-width: 1120px;
   margin: 0 auto;
   padding: 0 1.5rem;
+  overflow-x: hidden;
 }
 
 /* Header */
@@ -65,8 +66,58 @@ body {
 
 /* Hero */
 .hero {
+  position: relative;
   padding: 6rem 0 4.5rem;
+  overflow: visible;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
   max-width: 720px;
+  will-change: transform;
+}
+
+/* Parallax background orbs */
+.parallax-bg {
+  position: absolute;
+  inset: -2rem -3rem -4rem;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(48px);
+  opacity: 0.45;
+  will-change: transform;
+}
+
+.orb-one {
+  width: 320px;
+  height: 320px;
+  top: -20px;
+  right: 6%;
+  background: radial-gradient(circle, #fde68a, #f59e0b 70%, transparent);
+}
+
+.orb-two {
+  width: 260px;
+  height: 260px;
+  top: 140px;
+  right: 26%;
+  background: radial-gradient(circle, #bae6fd, #6366f1 75%, transparent);
+}
+
+.orb-three {
+  width: 220px;
+  height: 220px;
+  bottom: -40px;
+  left: -40px;
+  background: radial-gradient(circle, #fecaca, #f97316 75%, transparent);
+  opacity: 0.3;
 }
 
 .eyebrow {
@@ -152,8 +203,15 @@ body {
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
 }
 
-.thumb {
+.thumb-wrap {
   height: 190px;
+  overflow: hidden;
+}
+
+.thumb {
+  height: 130%;
+  margin-top: -15%;
+  will-change: transform;
 }
 
 .thumb-one {
@@ -238,5 +296,19 @@ body {
 
   .nav {
     gap: 1rem;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-content,
+  .orb,
+  .thumb {
+    will-change: auto;
+    transform: none !important;
   }
 }
