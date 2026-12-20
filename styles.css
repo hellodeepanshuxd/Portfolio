@@ -17,6 +17,43 @@
   padding: 0;
 }
 
+/* Self-hosted Cy Grotesk Key (drop font files into /fonts) */
+@font-face {
+  font-family: "Cy Grotesk Key";
+  src:
+    local("Cy Grotesk Key"),
+    local("CyGroteskKey-Bold"),
+    url("fonts/CyGrotesk-KeyBold.woff2") format("woff2"),
+    url("fonts/CyGrotesk-KeyBold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cy Grotesk Key";
+  src:
+    local("Cy Grotesk Key Bold"),
+    local("CyGroteskKey-Bold"),
+    url("fonts/CyGrotesk-KeyBold.woff2") format("woff2"),
+    url("fonts/CyGrotesk-KeyBold.otf") format("opentype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cy Grotesk Key";
+  src:
+    local("Cy Grotesk Key Medium"),
+    local("CyGroteskKey-Medium"),
+    url("fonts/CyGrotesk-KeyMedium.woff2") format("woff2"),
+    url("fonts/CyGrotesk-KeyMedium.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #f2ece1;
   --surface: #faf7f2;
@@ -28,7 +65,7 @@
   --border-strong: rgba(24, 23, 21, 0.18);
   --status-sage: #4c6d56;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Cy Grotesk Key", "Cy Grotesk", "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --radius-xl: 26px;
   --radius-lg: 24px;
