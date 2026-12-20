@@ -382,33 +382,31 @@ body {
 }
 
 .hero-intro {
-  margin-top: clamp(2.25rem, 4vw, 3rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
   overflow: visible;
 }
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5.2vw, 4.65rem);
+  font-size: clamp(2.45rem, 5.4vw, 4.75rem);
   font-weight: 800;
-  line-height: 1.4;
-  letter-spacing: -0.032em;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
   color: var(--ink);
   max-width: 19ch;
-  padding-block: 0.32em;
-  margin-bottom: 0;
+  padding-block: 0;
+  margin-bottom: clamp(1rem, 2vw, 1.25rem);
   overflow: visible;
 }
 
 /* Zero-layout-shift animated word toggle (Cy Grotesk Key ↔ Pinyon Script) */
 .word-swap {
   display: inline-grid;
-  align-items: center;
+  align-items: baseline;
   justify-items: center;
   position: relative;
   overflow: visible;
-  padding-block: 0.28em;
-  padding-inline: 0.18em;
-  margin-block: -0.28em;
+  padding-inline: 0.08em;
   vertical-align: baseline;
 }
 
@@ -417,19 +415,16 @@ body {
   display: inline-block;
   white-space: nowrap;
   overflow: visible;
-  padding-block: 0.22em;
-  padding-inline: 0.12em;
   transition:
-    opacity 600ms var(--ease-editorial),
-    transform 600ms var(--ease-editorial),
-    filter 600ms var(--ease-editorial);
+    opacity 650ms var(--ease-editorial),
+    transform 650ms var(--ease-editorial),
+    filter 650ms var(--ease-editorial);
   will-change: opacity, transform, filter;
 }
 
 .word-sans {
   font-family: var(--font-display);
   font-weight: 800;
-  line-height: 1.2;
   color: var(--ink);
   opacity: 1;
   transform: translateY(0);
@@ -439,12 +434,20 @@ body {
 .word-script {
   font-family: "Pinyon Script", cursive;
   font-weight: 400;
-  font-size: 1.28em;
-  line-height: 1.25;
+  font-size: 1.3em;
+  line-height: 1.2;
   letter-spacing: 0.005em;
-  color: var(--ink);
+  /* Extra transparent box with negative margin so gradient never clips swashes or adds line gap */
+  padding-block: 0.24em;
+  padding-inline: 0.14em;
+  margin-block: -0.24em;
+  background: linear-gradient(135deg, #c24b82 0%, #6b389e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
   opacity: 0;
-  transform: translateY(calc(0.04em + 2px));
+  transform: translateY(calc(0.06em + 2px));
   filter: blur(2px);
 }
 
@@ -456,7 +459,7 @@ body {
 
 .word-swap.is-script .word-script {
   opacity: 1;
-  transform: translateY(0.04em);
+  transform: translateY(0.06em);
   filter: blur(0px);
 }
 
@@ -466,7 +469,6 @@ body {
   align-items: flex-end;
   gap: 2rem;
   flex-wrap: wrap;
-  margin-top: clamp(1.25rem, 2.2vw, 1.75rem);
 }
 
 .hero-subtitle {
