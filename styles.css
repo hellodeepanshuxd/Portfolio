@@ -312,6 +312,8 @@ body {
 }
 
 .hero-media {
+  position: relative;
+  z-index: 1;
   width: 100%;
   margin: 0;
 }
@@ -382,24 +384,35 @@ body {
 }
 
 .hero-intro {
-  margin-top: clamp(2rem, 4vw, 3rem);
+  position: relative;
+  z-index: 4;
+  margin-top: clamp(-4.6rem, -5.2vw, -2.4rem);
   overflow: visible;
+  pointer-events: none;
+}
+
+.hero-intro .hero-title,
+.hero-intro .hero-meta-row,
+.hero-intro .word-swap,
+.hero-intro a,
+.hero-intro button {
+  pointer-events: auto;
 }
 
 .hero-title {
   font-family: var(--font-display);
   font-size: clamp(2.45rem, 5.4vw, 4.75rem);
   font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  line-height: 0.94;
+  letter-spacing: -0.036em;
   color: var(--ink);
   max-width: 19ch;
   padding-block: 0;
-  margin-bottom: clamp(1rem, 2vw, 1.25rem);
+  margin-bottom: clamp(1.1rem, 2.2vw, 1.45rem);
   overflow: visible;
 }
 
-/* Zero-layout-shift animated word toggle (Cy Grotesk Key ↔ Pinyon Script) */
+/* Smooth hover-triggered word toggle (Cy Grotesk Key ↔ Pinyon Script) */
 .word-swap {
   display: inline-grid;
   align-items: baseline;
@@ -408,6 +421,13 @@ body {
   overflow: visible;
   padding-inline: 0.08em;
   vertical-align: baseline;
+  cursor: pointer;
+}
+
+.word-swap:focus-visible {
+  outline: 2px solid rgba(24, 23, 21, 0.35);
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 
 .word-layer {
@@ -416,9 +436,9 @@ body {
   white-space: nowrap;
   overflow: visible;
   transition:
-    opacity 650ms var(--ease-editorial),
-    transform 650ms var(--ease-editorial),
-    filter 650ms var(--ease-editorial);
+    opacity 620ms var(--ease-editorial),
+    transform 620ms var(--ease-editorial),
+    filter 620ms var(--ease-editorial);
   will-change: opacity, transform, filter;
 }
 
@@ -438,26 +458,28 @@ body {
   line-height: 1.2;
   letter-spacing: 0.005em;
   /* Extra transparent box with negative margin so gradient never clips swashes or adds line gap */
-  padding-block: 0.24em;
+  padding-block: 0.28em;
   padding-inline: 0.14em;
-  margin-block: -0.24em;
+  margin-block: -0.28em;
   background: linear-gradient(135deg, #c24b82 0%, #6b389e 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
   opacity: 0;
-  transform: translateY(calc(0.06em + 2px));
+  transform: translateY(calc(0.06em + 3px));
   filter: blur(2px);
 }
 
-.word-swap.is-script .word-sans {
+.word-swap:hover .word-sans,
+.word-swap:focus-visible .word-sans {
   opacity: 0;
   transform: translateY(-2px);
   filter: blur(2px);
 }
 
-.word-swap.is-script .word-script {
+.word-swap:hover .word-script,
+.word-swap:focus-visible .word-script {
   opacity: 1;
   transform: translateY(0.06em);
   filter: blur(0px);
@@ -1467,13 +1489,19 @@ body {
     transition: none !important;
   }
 
-  .word-sans {
-    opacity: 0;
+  .word-layer {
+    transition: none !important;
   }
 
-  .word-script {
-    opacity: 1;
-    transform: translateY(0.06em);
+  .word-swap:hover .word-sans,
+  .word-swap:focus-visible .word-sans {
     filter: none;
+    transform: none;
+  }
+
+  .word-swap:hover .word-script,
+  .word-swap:focus-visible .word-script {
+    filter: none;
+    transform: translateY(0.06em);
   }
 }

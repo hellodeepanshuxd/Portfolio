@@ -101,20 +101,6 @@
     });
   }
 
-  // 3b. Animated Pinyon Script word toggle (3s loop, zero layout shift)
-  const swapWords = document.querySelectorAll("[data-word-swap]");
-  if (swapWords.length > 0) {
-    if (prefersReducedMotion) {
-      swapWords.forEach((el) => el.classList.add("is-script"));
-    } else {
-      let showScript = false;
-      setInterval(() => {
-        showScript = !showScript;
-        swapWords.forEach((el) => el.classList.toggle("is-script", showScript));
-      }, 3000);
-    }
-  }
-
   // 4. Case Studies: View Toggle (Index / Grid) + Floating Hover/Focus Preview
   const workList = document.getElementById("work-list");
   const toggleBtns = document.querySelectorAll(".toggle-btn");
