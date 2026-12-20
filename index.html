@@ -6,278 +6,258 @@
   <title>Deepanshu N. Goswami — UX &amp; Product Designer</title>
   <meta
     name="description"
-    content="Calm, empathetic UX &amp; Product Design portfolio of Deepanshu N. Goswami. Follow the twilight river through my story, interests, and selected case studies."
+    content="Tactile, storybook-inspired UX &amp; Product Design portfolio of Deepanshu N. Goswami — blending a calm night-sky atmosphere, bright joyful color pops, and risograph print textures."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Continuous ambient starfield in the upper twilight sky -->
-  <div class="sky-stars" aria-hidden="true" id="sky-stars"></div>
+  <!-- Persistent film-grain / fine risograph paper noise overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
 
-  <!-- Continuous scroll-linked Flowing River SVG spanning the entire page -->
-  <div class="river-layer" aria-hidden="true">
-    <svg
-      id="river-svg"
-      class="river-svg"
-      viewBox="0 0 1000 3200"
-      preserveAspectRatio="none"
-    >
-      <defs>
-        <linearGradient id="riverGlowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#F2B5A7" stop-opacity="0.85" />
-          <stop offset="22%" stop-color="#F5F3EE" stop-opacity="0.9" />
-          <stop offset="55%" stop-color="#D48C9E" stop-opacity="0.7" />
-          <stop offset="82%" stop-color="#8B7BB8" stop-opacity="0.55" />
-          <stop offset="100%" stop-color="#3B2854" stop-opacity="0" />
-        </linearGradient>
+  <!-- Lightweight HTML5 Canvas for interactive stardust cursor -->
+  <canvas id="stardust-canvas" class="stardust-canvas" aria-hidden="true"></canvas>
 
-        <linearGradient id="riverBedGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#F5F3EE" stop-opacity="0.14" />
-          <stop offset="50%" stop-color="#D48C9E" stop-opacity="0.09" />
-          <stop offset="100%" stop-color="#3B2854" stop-opacity="0" />
-        </linearGradient>
-
-        <filter id="riverBlur" x="-30%" y="-5%" width="160%" height="110%">
-          <feGaussianBlur stdDeviation="14" result="blur" />
-        </filter>
-
-        <filter id="riverSoftGlow" x="-30%" y="-5%" width="160%" height="110%">
-          <feGaussianBlur stdDeviation="5" result="soft" />
-          <feMerge>
-            <feMergeNode in="soft" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-
-      <!-- Subtle faint riverbed so the path is always gently sensed -->
-      <path
-        id="river-bed"
-        class="river-bed"
-        d="M 520 560 C 560 720, 320 820, 340 1040 C 360 1260, 690 1320, 680 1560 C 670 1800, 310 1880, 330 2140 C 350 2400, 640 2480, 560 2760 C 520 2900, 500 3020, 500 3200"
-        fill="none"
-        stroke="url(#riverBedGrad)"
-        stroke-width="22"
-        stroke-linecap="round"
-      />
-
-      <!-- Wide diffused moonlight aura following scroll progress -->
-      <path
-        id="river-aura"
-        class="river-progress"
-        d="M 520 560 C 560 720, 320 820, 340 1040 C 360 1260, 690 1320, 680 1560 C 670 1800, 310 1880, 330 2140 C 350 2400, 640 2480, 560 2760 C 520 2900, 500 3020, 500 3200"
-        fill="none"
-        stroke="url(#riverGlowGrad)"
-        stroke-width="34"
-        stroke-linecap="round"
-        filter="url(#riverBlur)"
-        opacity="0.48"
-      />
-
-      <!-- Crisp illuminated river stream flowing with scroll -->
-      <path
-        id="river-stream"
-        class="river-progress"
-        d="M 520 560 C 560 720, 320 820, 340 1040 C 360 1260, 690 1320, 680 1560 C 670 1800, 310 1880, 330 2140 C 350 2400, 640 2480, 560 2760 C 520 2900, 500 3020, 500 3200"
-        fill="none"
-        stroke="url(#riverGlowGrad)"
-        stroke-width="4"
-        stroke-linecap="round"
-        filter="url(#riverSoftGlow)"
-      />
-
-      <!-- Delicate secondary ripple ribbon -->
-      <path
-        id="river-ripple"
-        class="river-progress"
-        d="M 532 570 C 578 730, 342 835, 360 1048 C 378 1262, 706 1330, 696 1565 C 686 1805, 330 1890, 348 2146 C 366 2405, 652 2485, 574 2765 C 534 2905, 514 3025, 512 3200"
-        fill="none"
-        stroke="#F5F3EE"
-        stroke-width="1.2"
-        stroke-linecap="round"
-        opacity="0.38"
-      />
-    </svg>
-  </div>
-
-  <!-- Minimalist Floating Top Navigation -->
+  <!-- Minimal Floating Top Navigation -->
   <header class="site-header" id="site-header">
-    <a class="brand" href="#top">
-      <span class="brand-dot" aria-hidden="true"></span>
+    <a class="brand" href="#top" data-stardust>
+      <svg class="brand-star" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 1 L14.4 9.6 L23 12 L14.4 14.4 L12 23 L9.6 14.4 L1 12 L9.6 9.6 Z" fill="#FFD180" />
+      </svg>
       <span>Deepanshu N. Goswami</span>
     </a>
     <nav class="nav" aria-label="Primary navigation">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#connect">Connect</a>
+      <a href="#about" data-stardust>About</a>
+      <a href="#work" data-stardust>Work</a>
+      <a href="#connect" data-stardust>Connect</a>
     </nav>
   </header>
 
   <main id="top">
-    <!-- 1. HERO SECTION (Full Viewport Height) -->
+    <!-- ======================================================
+         1. HERO SECTION (Full Viewport Height — Starry Ink Sky)
+         ====================================================== -->
     <section class="hero" aria-label="Introduction">
-      <!-- Emerging Moon with gentle scroll parallax -->
+      <!-- Subtle grainy twilight glow backdrop -->
+      <div class="hero-glow hero-glow-purple" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-pink" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-cobalt" aria-hidden="true"></div>
+
+      <!-- Multi-colored tiny stardust speckles background -->
+      <div class="hero-speckles" id="hero-speckles" aria-hidden="true"></div>
+
+      <!-- Emerging Textured Moon with gentle parallax -->
       <div class="moon-stage" id="moon-stage" aria-hidden="true">
-        <div class="moon-halo moon-halo-outer"></div>
-        <div class="moon-halo moon-halo-inner"></div>
-        <div class="moon-disc"></div>
-      </div>
-
-      <!-- Soft twilight horizon silhouette -->
-      <div class="horizon-mist" aria-hidden="true"></div>
-
-      <div class="hero-content" id="hero-content">
-        <p class="eyebrow">UX &amp; Product Designer</p>
-        <h1 class="hero-title">
-          Hi, I’m Deepanshu — designing calm, empathetic digital experiences.
-        </h1>
-        <p class="hero-subtitle">
-          I turn complex human problems into quiet, thoughtfully organized
-          interfaces where clarity and emotion move in harmony.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#work">Explore Case Studies</a>
-          <a class="btn btn-ghost" href="#about">Follow the River</a>
+        <div class="moon-halo"></div>
+        <div class="moon-disc">
+          <div class="moon-grain"></div>
+          <div class="moon-crater crater-1"></div>
+          <div class="moon-crater crater-2"></div>
+          <div class="moon-crater crater-3"></div>
         </div>
       </div>
 
-      <!-- Gentle animated scroll cue -->
-      <a class="scroll-cue" href="#about" aria-label="Scroll down to follow the river">
-        <span class="scroll-cue-label">Follow the river</span>
-        <span class="scroll-cue-line" aria-hidden="true">
-          <span class="scroll-cue-drop"></span>
+      <!-- Sharp 4-point and 5-point peach-gold SVG stars -->
+      <div class="hero-stars" aria-hidden="true">
+        <!-- 4-point star (top-left) -->
+        <svg class="accent-star star-a" viewBox="0 0 40 40">
+          <path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#FFD180" />
+        </svg>
+        <!-- 5-point star (upper-right) -->
+        <svg class="accent-star star-b" viewBox="0 0 40 40">
+          <path d="M20 2 L25.2 13.8 L38 15.2 L28.4 24 L31 36.8 L20 30.2 L9 36.8 L11.6 24 L2 15.2 L14.8 13.8 Z" fill="#F9B872" />
+        </svg>
+        <!-- 4-point small star (mid-right) -->
+        <svg class="accent-star star-c" viewBox="0 0 40 40">
+          <path d="M20 2 L23.4 16.6 L38 20 L23.4 23.4 L20 38 L16.6 23.4 L2 20 L16.6 16.6 Z" fill="#E898A8" />
+        </svg>
+        <!-- 5-point small star (lower-left) -->
+        <svg class="accent-star star-d" viewBox="0 0 40 40">
+          <path d="M20 3 L24.6 14 L36.5 15.2 L27.5 23.2 L30 35 L20 29 L10 35 L12.5 23.2 L3.5 15.2 L15.4 14 Z" fill="#FFD180" />
+        </svg>
+        <!-- Emerald micro diamond spark -->
+        <svg class="accent-star star-e" viewBox="0 0 40 40">
+          <path d="M20 4 L23 17 L36 20 L23 23 L20 36 L17 23 L4 20 L17 17 Z" fill="#38A86C" />
+        </svg>
+      </div>
+
+      <div class="hero-content" id="hero-content">
+        <span class="hero-badge" data-stardust>
+          <span class="badge-dot" aria-hidden="true"></span>
+          UX &amp; Product Designer
         </span>
+        <h1 class="hero-title">
+          Hi, I’m Deepanshu — designing <span class="highlight-gold">calm, empathetic</span> digital experiences.
+        </h1>
+        <p class="hero-subtitle">
+          I craft warm, thoughtfully structured interfaces where quiet clarity
+          meets joyful human storytelling.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-cobalt" href="#work" data-stardust>
+            <span>Explore Case Studies</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-outline-light" href="#about" data-stardust>What Shapes My Work</a>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#about" aria-label="Scroll to About section" data-stardust>
+        <span>Scroll</span>
+        <span class="scroll-line" aria-hidden="true"></span>
       </a>
     </section>
 
-    <!-- 2. ABOUT & INTERESTS ("Along the River" Bento Grid) -->
-    <section id="about" class="section about-section">
+    <!-- ======================================================
+         2. ABOUT & INTERESTS ("What Shapes My Work" — Paper Cream)
+         ====================================================== -->
+    <section id="about" class="section section-cream">
       <div class="container">
         <div class="section-header reveal">
-          <p class="section-eyebrow">Along the River</p>
-          <h2 class="section-title">Calm mind, structured craft.</h2>
-          <p class="section-intro">
-            Like still water at dusk, good design feels effortless on the
-            surface because everything underneath is deeply considered.
+          <span class="section-pill pill-cobalt">What Shapes My Work</span>
+          <h2 class="section-title text-ink">
+            Curious mind, tactile craft, calm structure.
+          </h2>
+          <p class="section-intro text-ink-muted">
+            Like a well-loved sketchbook, my process pairs emotional warmth with
+            neat, intentional systems so every screen feels effortless.
           </p>
         </div>
 
         <div class="bento-grid">
-          <!-- Empathy & Human Connection -->
-          <article class="glass-card bento-card bento-wide reveal">
-            <div class="bento-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 21s-7-4.5-9.2-9C1.1 8.5 3.1 4.5 7 4.5c2 0 3.7 1.1 5 2.7 1.3-1.6 3-2.7 5-2.7 3.9 0 5.9 4 4.2 7.5-2.2 4.5-9.2 9-9.2 9Z" />
-              </svg>
+          <!-- Empathy & Emotional Awareness -->
+          <article class="bento-card bento-wide card-cream accent-border-cobalt reveal" data-stardust>
+            <div class="card-top">
+              <div class="bento-icon icon-cobalt" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20.5s-7-4.5-9-8.8C1.4 8.3 3.4 4.5 7 4.5c2 0 3.7 1.1 5 2.7 1.3-1.6 3-2.7 5-2.7 3.6 0 5.6 3.8 4 7.2-2 4.3-9 8.8-9 8.8Z" />
+                </svg>
+              </div>
+              <span class="mini-tag tag-cobalt">Philosophy</span>
             </div>
-            <p class="bento-label">Empathy &amp; Human Connection</p>
-            <h3>Listening for what users leave unsaid.</h3>
-            <p class="bento-text">
-              Before opening a design tool, I sit with the story—the hesitation,
-              the quiet frustration, the tiny moment of relief. Understanding
-              unspoken emotions helps me craft products that feel genuinely
-              supportive rather than demanding.
+            <h3>Empathy &amp; Emotional Awareness</h3>
+            <p>
+              Designing for how people actually feel, not just how they click. I
+              listen for the hesitation, quiet curiosity, and unspoken relief
+              behind every user journey.
             </p>
           </article>
 
           <!-- Order & Calm Focus -->
-          <article class="glass-card bento-card reveal" style="--delay: 80ms;">
-            <div class="bento-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="7" height="7" rx="1.5" />
-                <rect x="14" y="3" width="7" height="7" rx="1.5" />
-                <rect x="3" y="14" width="7" height="7" rx="1.5" />
-                <rect x="14" y="14" width="7" height="7" rx="1.5" />
-              </svg>
+          <article class="bento-card card-emerald-tint accent-border-emerald reveal" style="--delay: 80ms;" data-stardust>
+            <div class="card-top">
+              <div class="bento-icon icon-emerald" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+              </div>
+              <span class="mini-tag tag-emerald">Craft</span>
             </div>
-            <p class="bento-label">Order &amp; Calm Focus</p>
-            <h3>Organizing chaos into clean systems.</h3>
-            <p class="bento-text">
-              I find peace in neat grids, intentional spacing, and coherent
-              design systems that give users room to breathe.
+            <h3>Order &amp; Calm Focus</h3>
+            <p>
+              Turning messy problems into quiet, intuitive systems through clean
+              grids, breathable typography, and repeatable design tokens.
             </p>
           </article>
 
           <!-- Personal Anchor: The Moon -->
-          <article class="glass-card bento-card anchor-tile anchor-moon reveal" style="--delay: 120ms;">
-            <div class="anchor-visual" aria-hidden="true">
-              <span class="mini-moon"></span>
+          <article class="bento-card anchor-card card-ink accent-border-gold reveal" style="--delay: 120ms;" data-stardust>
+            <div class="anchor-art" aria-hidden="true">
+              <span class="art-moon"></span>
+              <svg class="art-tiny-star" viewBox="0 0 24 24">
+                <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" fill="#FFD180" />
+              </svg>
             </div>
-            <p class="bento-label">Personal Anchor</p>
+            <span class="anchor-label text-gold">Personal Anchor</span>
             <h3>The Moon</h3>
-            <p class="bento-text">Quiet presence, soft light, and unhurried rhythm.</p>
+            <p>Soft luminescence, quiet presence, and gentle rhythm.</p>
           </article>
 
-          <!-- Personal Anchor: Still Rivers -->
-          <article class="glass-card bento-card anchor-tile anchor-river reveal" style="--delay: 180ms;">
-            <div class="anchor-visual" aria-hidden="true">
-              <svg viewBox="0 0 120 48" fill="none">
-                <path d="M4 28 C 28 10, 48 42, 72 24 C 92 10, 106 30, 118 22" stroke="#F5F3EE" stroke-width="2" stroke-linecap="round" stroke-opacity="0.85" />
-                <path d="M10 38 C 34 22, 54 48, 78 34 C 96 24, 108 38, 118 32" stroke="#F2B5A7" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.55" />
+          <!-- Personal Anchor: Starry Skies -->
+          <article class="bento-card anchor-card card-purple accent-border-pink reveal" style="--delay: 180ms;" data-stardust>
+            <div class="anchor-art" aria-hidden="true">
+              <svg viewBox="0 0 120 48" class="art-stars">
+                <path d="M22 6 L25 16 L35 19 L25 22 L22 32 L19 22 L9 19 L19 16 Z" fill="#FFD180" />
+                <path d="M62 12 L64.5 21 L73 22 L66.5 28 L68.5 37 L62 32 L55.5 37 L57.5 28 L51 22 L59.5 21 Z" fill="#F9B872" />
+                <circle cx="94" cy="16" r="3" fill="#E898A8" />
+                <circle cx="44" cy="36" r="2" fill="#7CE8F5" />
+                <circle cx="106" cy="32" r="2.5" fill="#F6F1E7" />
               </svg>
             </div>
-            <p class="bento-label">Personal Anchor</p>
-            <h3>Rivers</h3>
-            <p class="bento-text">Continuous flow, adaptability, and natural guidance.</p>
+            <span class="anchor-label text-pink">Personal Anchor</span>
+            <h3>Starry Skies</h3>
+            <p>Room to wonder, imagine, and connect distant dots.</p>
           </article>
 
-          <!-- Personal Anchor: Quiet Environments -->
-          <article class="glass-card bento-card anchor-tile anchor-quiet reveal" style="--delay: 240ms;">
-            <div class="anchor-visual" aria-hidden="true">
-              <svg viewBox="0 0 120 48" fill="none">
-                <path d="M12 40 L46 14 L74 34 L94 20 L114 40" stroke="#F5F3EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.78" />
-                <circle cx="90" cy="10" r="3" fill="#F2B5A7" fill-opacity="0.8" />
+          <!-- Personal Anchor: Organized Spaces -->
+          <article class="bento-card anchor-card card-cream accent-border-cobalt reveal" style="--delay: 240ms;" data-stardust>
+            <div class="anchor-art" aria-hidden="true">
+              <svg viewBox="0 0 120 48" class="art-grid">
+                <rect x="4" y="6" width="32" height="16" rx="4" fill="#1E32C8" fill-opacity="0.18" stroke="#1E32C8" stroke-width="1.5" />
+                <rect x="44" y="6" width="32" height="36" rx="4" fill="#38A86C" fill-opacity="0.18" stroke="#38A86C" stroke-width="1.5" />
+                <rect x="84" y="6" width="32" height="22" rx="4" fill="#F9B872" fill-opacity="0.28" stroke="#E08B3C" stroke-width="1.5" />
+                <rect x="4" y="28" width="32" height="14" rx="4" fill="#E898A8" fill-opacity="0.28" stroke="#C9647A" stroke-width="1.5" />
               </svg>
             </div>
-            <p class="bento-label">Personal Anchor</p>
-            <h3>Quiet Spaces</h3>
-            <p class="bento-text">Clarity arrives when the visual noise fades away.</p>
+            <span class="anchor-label text-cobalt">Personal Anchor</span>
+            <h3>Organized Spaces</h3>
+            <p>A clear desk and a clear canvas invite calm thinking.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 3. SELECTED WORK (4 Case Studies) -->
-    <section id="work" class="section work-section">
+    <!-- ======================================================
+         3. SELECTED WORK (4 Case Studies — Starry Ink Black)
+         ====================================================== -->
+    <section id="work" class="section section-ink">
       <div class="container">
         <div class="section-header reveal">
-          <p class="section-eyebrow">Selected Work</p>
-          <h2 class="section-title">Stories shaped with care.</h2>
-          <p class="section-intro">
-            Four case studies exploring empathy, clarity, and thoughtful
-            product architecture.
+          <span class="section-pill pill-gold">Selected Work</span>
+          <h2 class="section-title text-cream">
+            Four stories told with craft &amp; care.
+          </h2>
+          <p class="section-intro text-cream-muted">
+            Case studies exploring emotional clarity, thoughtful interaction,
+            and structured design systems.
           </p>
         </div>
 
         <div class="work-grid">
           <!-- Case Study 1 -->
-          <article class="glass-card case-card reveal">
-            <div class="case-thumb thumb-serene" aria-hidden="true">
-              <div class="mockup mockup-mobile">
-                <span class="mockup-pill"></span>
-                <span class="mockup-orb"></span>
-                <span class="mockup-bar w-70"></span>
-                <span class="mockup-bar w-45"></span>
+          <article class="case-card reveal" data-stardust>
+            <div class="case-thumb thumb-cobalt" aria-hidden="true">
+              <div class="thumb-grain"></div>
+              <div class="mockup mockup-phone">
+                <span class="m-pill"></span>
+                <span class="m-sun"></span>
+                <span class="m-line w-70"></span>
+                <span class="m-line w-45"></span>
               </div>
+              <svg class="thumb-spark" viewBox="0 0 24 24">
+                <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" fill="#FFD180" />
+              </svg>
             </div>
             <div class="case-body">
               <div class="tag-row">
-                <span class="tag">UX Research</span>
-                <span class="tag">Product Design</span>
-                <span class="tag">Mobile App</span>
+                <span class="tag tag-cobalt-solid">UX Research</span>
+                <span class="tag tag-gold-solid">Product Design</span>
+                <span class="tag tag-cream-outline">Mobile App</span>
               </div>
               <h3>Stillness — Mindful Breathwork</h3>
               <p class="case-hook">
-                Reimagining daily stress relief as a quiet 2-minute ritual for
-                overwhelmed young professionals.
+                Reimagining daily stress relief as a warm, 2-minute evening
+                ritual for busy minds.
               </p>
-              <a class="case-link" href="#connect">
+              <a class="case-link" href="#connect" data-stardust>
                 <span>Read Case Study</span>
                 <span class="arrow" aria-hidden="true">→</span>
               </a>
@@ -285,34 +265,36 @@
           </article>
 
           <!-- Case Study 2 -->
-          <article class="glass-card case-card reveal" style="--delay: 90ms;">
-            <div class="case-thumb thumb-dusk" aria-hidden="true">
-              <div class="mockup mockup-dashboard">
-                <div class="dash-top">
-                  <span class="dash-dot"></span>
-                  <span class="dash-dot"></span>
-                  <span class="dash-dot"></span>
+          <article class="case-card reveal" style="--delay: 90ms;" data-stardust>
+            <div class="case-thumb thumb-emerald" aria-hidden="true">
+              <div class="thumb-grain"></div>
+              <div class="mockup mockup-dash">
+                <div class="d-dots">
+                  <span></span><span></span><span></span>
                 </div>
-                <div class="dash-bars">
-                  <span style="height: 36%;"></span>
-                  <span style="height: 62%;"></span>
-                  <span style="height: 48%;"></span>
-                  <span style="height: 82%;"></span>
-                  <span style="height: 68%;"></span>
+                <div class="d-bars">
+                  <span style="height: 38%;"></span>
+                  <span style="height: 66%;"></span>
+                  <span style="height: 50%;"></span>
+                  <span style="height: 86%;"></span>
+                  <span style="height: 70%;"></span>
                 </div>
               </div>
+              <svg class="thumb-spark" viewBox="0 0 24 24">
+                <path d="M12 2 L14.8 8.8 L22 9.6 L16.5 14.4 L18 21.6 L12 17.8 L6 21.6 L7.5 14.4 L2 9.6 L9.2 8.8 Z" fill="#F9B872" />
+              </svg>
             </div>
             <div class="case-body">
               <div class="tag-row">
-                <span class="tag">Information Architecture</span>
-                <span class="tag">Web App</span>
+                <span class="tag tag-emerald-solid">Product Design</span>
+                <span class="tag tag-cream-outline">Web App</span>
               </div>
               <h3>Meridian — Calm Personal Finance</h3>
               <p class="case-hook">
-                Turning anxiety-inducing spreadsheets into a serene, glanceable
-                view of financial wellbeing.
+                Turning stressful spreadsheets into a bright, glanceable picture
+                of financial peace of mind.
               </p>
-              <a class="case-link" href="#connect">
+              <a class="case-link" href="#connect" data-stardust>
                 <span>Read Case Study</span>
                 <span class="arrow" aria-hidden="true">→</span>
               </a>
@@ -320,28 +302,32 @@
           </article>
 
           <!-- Case Study 3 -->
-          <article class="glass-card case-card reveal" style="--delay: 140ms;">
-            <div class="case-thumb thumb-rose" aria-hidden="true">
-              <div class="mockup mockup-cards">
-                <div class="mini-card mc-back"></div>
-                <div class="mini-card mc-front">
-                  <span class="mockup-bar w-60"></span>
-                  <span class="mockup-bar w-85"></span>
-                  <span class="mockup-bar w-50"></span>
+          <article class="case-card reveal" style="--delay: 140ms;" data-stardust>
+            <div class="case-thumb thumb-pink" aria-hidden="true">
+              <div class="thumb-grain"></div>
+              <div class="mockup mockup-stack">
+                <div class="s-card s-back"></div>
+                <div class="s-card s-front">
+                  <span class="m-line w-60"></span>
+                  <span class="m-line w-85"></span>
+                  <span class="m-line w-50"></span>
                 </div>
               </div>
+              <svg class="thumb-spark" viewBox="0 0 24 24">
+                <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" fill="#F6F1E7" />
+              </svg>
             </div>
             <div class="case-body">
               <div class="tag-row">
-                <span class="tag">Interaction Design</span>
-                <span class="tag">Prototyping</span>
+                <span class="tag tag-pink-solid">Interaction Design</span>
+                <span class="tag tag-cobalt-solid">Prototyping</span>
               </div>
               <h3>Keepsake — Shared Memory Journal</h3>
               <p class="case-hook">
-                Designing an intimate space for families to preserve voice
-                notes, stories, and quiet everyday moments.
+                Creating a tactile digital scrapbook for families to keep voice
+                notes, sketches, and small everyday stories.
               </p>
-              <a class="case-link" href="#connect">
+              <a class="case-link" href="#connect" data-stardust>
                 <span>Read Case Study</span>
                 <span class="arrow" aria-hidden="true">→</span>
               </a>
@@ -349,28 +335,32 @@
           </article>
 
           <!-- Case Study 4 -->
-          <article class="glass-card case-card reveal" style="--delay: 200ms;">
-            <div class="case-thumb thumb-slate" aria-hidden="true">
-              <div class="mockup mockup-system">
-                <span class="token t-lg"></span>
-                <span class="token t-md"></span>
-                <span class="token t-sm"></span>
-                <span class="token t-swatch-1"></span>
-                <span class="token t-swatch-2"></span>
-                <span class="token t-swatch-3"></span>
+          <article class="case-card reveal" style="--delay: 200ms;" data-stardust>
+            <div class="case-thumb thumb-peach" aria-hidden="true">
+              <div class="thumb-grain"></div>
+              <div class="mockup mockup-tokens">
+                <span class="tk tk-cobalt"></span>
+                <span class="tk tk-gold"></span>
+                <span class="tk tk-emerald"></span>
+                <span class="tk tk-pink"></span>
+                <span class="tk tk-cream"></span>
+                <span class="tk tk-ink"></span>
               </div>
+              <svg class="thumb-spark" viewBox="0 0 24 24">
+                <path d="M12 2 L14.8 8.8 L22 9.6 L16.5 14.4 L18 21.6 L12 17.8 L6 21.6 L7.5 14.4 L2 9.6 L9.2 8.8 Z" fill="#1E32C8" />
+              </svg>
             </div>
             <div class="case-body">
               <div class="tag-row">
-                <span class="tag">Design Systems</span>
-                <span class="tag">UI Craft</span>
+                <span class="tag tag-gold-solid">Design Systems</span>
+                <span class="tag tag-emerald-solid">UI Craft</span>
               </div>
               <h3>Looma — Modular Design System</h3>
               <p class="case-hook">
-                Unifying fragmented product surfaces into one calm, accessible
-                component language built for scale.
+                Unifying scattered product screens into one joyful, accessible
+                component library built to scale smoothly.
               </p>
-              <a class="case-link" href="#connect">
+              <a class="case-link" href="#connect" data-stardust>
                 <span>Read Case Study</span>
                 <span class="arrow" aria-hidden="true">→</span>
               </a>
@@ -381,44 +371,58 @@
     </section>
   </main>
 
-  <!-- 4. FOOTER & CALL-TO-ACTION ("Where the River Settles") -->
+  <!-- ======================================================
+       4. FOOTER & CTA (Warm Paper Cream — Tactile Closing)
+       ====================================================== -->
   <footer id="connect" class="footer-section">
-    <div class="twilight-pool" aria-hidden="true"></div>
+    <div class="footer-accent-stars" aria-hidden="true">
+      <svg class="f-star fs-1" viewBox="0 0 40 40">
+        <path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#F9B872" />
+      </svg>
+      <svg class="f-star fs-2" viewBox="0 0 40 40">
+        <path d="M20 2 L25.2 13.8 L38 15.2 L28.4 24 L31 36.8 L20 30.2 L9 36.8 L11.6 24 L2 15.2 L14.8 13.8 Z" fill="#1E32C8" />
+      </svg>
+      <svg class="f-star fs-3" viewBox="0 0 40 40">
+        <path d="M20 4 L23 17 L36 20 L23 23 L20 36 L17 23 L4 20 L17 17 Z" fill="#38A86C" />
+      </svg>
+    </div>
+
     <div class="container footer-inner reveal">
-      <p class="section-eyebrow">Where the River Settles</p>
+      <span class="section-pill pill-emerald">Connect</span>
       <h2 class="footer-title">
         Let’s build something calm and meaningful together.
       </h2>
       <p class="footer-subtitle">
-        Open to product design roles, thoughtful collaborations, and quiet
-        conversations about craft.
+        Always happy to chat about UX &amp; product design roles, collaborations,
+        or your favorite storybook illustrations.
       </p>
 
       <div class="footer-cta">
         <button
           type="button"
-          class="btn btn-primary copy-email-btn"
+          class="btn btn-cobalt copy-email-btn"
           id="copy-email-btn"
           data-email="hello.deepanshuxd@gmail.com"
+          data-stardust
         >
-          <span class="btn-text">Get in Touch</span>
+          <span>Get in Touch</span>
           <span class="btn-email">hello.deepanshuxd@gmail.com</span>
         </button>
         <span class="copy-toast" id="copy-toast" role="status" aria-live="polite">
-          Copied email to clipboard
+          Email copied to clipboard
         </span>
       </div>
 
       <nav class="footer-links" aria-label="Social and contact links">
-        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer">Dribbble</a>
-        <a href="https://www.behance.net" target="_blank" rel="noopener noreferrer">Behance</a>
-        <a href="#" target="_blank" rel="noopener noreferrer">Resume</a>
-        <a href="mailto:hello.deepanshuxd@gmail.com">Email</a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" data-stardust>LinkedIn</a>
+        <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" data-stardust>Dribbble</a>
+        <a href="https://www.behance.net" target="_blank" rel="noopener noreferrer" data-stardust>Behance</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" data-stardust>Resume</a>
+        <a href="mailto:hello.deepanshuxd@gmail.com" data-stardust>Email</a>
       </nav>
 
       <p class="copyright">
-        &copy; 2026 Deepanshu N. Goswami. Designed with stillness &amp; intention.
+        &copy; 2026 Deepanshu N. Goswami. Hand-crafted with calm focus &amp; stardust.
       </p>
     </div>
   </footer>
