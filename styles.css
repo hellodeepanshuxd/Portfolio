@@ -161,6 +161,21 @@ body {
   -webkit-backdrop-filter: blur(14px);
 }
 
+/* Razor-thin scroll progress hairline (bleibtgleich.dev inspired) */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  background: var(--ink);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0.72;
+  will-change: transform;
+  pointer-events: none;
+}
+
 .header-inner {
   width: min(1220px, calc(100% - 3rem));
   margin: 0 auto;
@@ -287,19 +302,34 @@ body {
 }
 
 /* ==========================================================
-   SCROLL REVEAL (Weighted, precise, unhurried)
+   SCROLL REVEAL (Continuous scrub-driven vertical motion)
    ========================================================== */
 .reveal {
-  opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  transition:
-    opacity 0.75s var(--ease-editorial) var(--delay, 0ms),
-    transform 0.75s var(--ease-editorial) var(--delay, 0ms);
+  opacity: var(--scrub-opacity, 1);
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
+.hero-video {
+  will-change: transform, opacity;
+}
+
+.section {
+  position: relative;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(24, 23, 21, 0.14);
+  transform-origin: left center;
+  transform: scaleX(var(--line-progress, 1));
+  will-change: transform;
+  pointer-events: none;
 }
 
 /* ==========================================================
@@ -312,8 +342,6 @@ body {
 }
 
 .hero-media {
-  position: relative;
-  z-index: 1;
   width: 100%;
   margin: 0;
 }
@@ -384,35 +412,24 @@ body {
 }
 
 .hero-intro {
-  position: relative;
-  z-index: 4;
-  margin-top: clamp(-4.6rem, -5.2vw, -2.4rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
   overflow: visible;
-  pointer-events: none;
-}
-
-.hero-intro .hero-title,
-.hero-intro .hero-meta-row,
-.hero-intro .word-swap,
-.hero-intro a,
-.hero-intro button {
-  pointer-events: auto;
 }
 
 .hero-title {
   font-family: var(--font-display);
   font-size: clamp(2.45rem, 5.4vw, 4.75rem);
   font-weight: 800;
-  line-height: 0.94;
-  letter-spacing: -0.036em;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
   color: var(--ink);
   max-width: 19ch;
   padding-block: 0;
-  margin-bottom: clamp(1.1rem, 2.2vw, 1.45rem);
+  margin-bottom: clamp(1rem, 2vw, 1.25rem);
   overflow: visible;
 }
 
-/* Smooth hover-triggered word toggle (Cy Grotesk Key ↔ Pinyon Script) */
+/* Zero-layout-shift animated word toggle (Cy Grotesk Key ↔ Pinyon Script) */
 .word-swap {
   display: inline-grid;
   align-items: baseline;
@@ -421,13 +438,6 @@ body {
   overflow: visible;
   padding-inline: 0.08em;
   vertical-align: baseline;
-  cursor: pointer;
-}
-
-.word-swap:focus-visible {
-  outline: 2px solid rgba(24, 23, 21, 0.35);
-  outline-offset: 4px;
-  border-radius: 6px;
 }
 
 .word-layer {
@@ -436,9 +446,9 @@ body {
   white-space: nowrap;
   overflow: visible;
   transition:
-    opacity 620ms var(--ease-editorial),
-    transform 620ms var(--ease-editorial),
-    filter 620ms var(--ease-editorial);
+    opacity 650ms var(--ease-editorial),
+    transform 650ms var(--ease-editorial),
+    filter 650ms var(--ease-editorial);
   will-change: opacity, transform, filter;
 }
 
@@ -458,28 +468,26 @@ body {
   line-height: 1.2;
   letter-spacing: 0.005em;
   /* Extra transparent box with negative margin so gradient never clips swashes or adds line gap */
-  padding-block: 0.28em;
+  padding-block: 0.24em;
   padding-inline: 0.14em;
-  margin-block: -0.28em;
+  margin-block: -0.24em;
   background: linear-gradient(135deg, #c24b82 0%, #6b389e 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
   opacity: 0;
-  transform: translateY(calc(0.06em + 3px));
+  transform: translateY(calc(0.06em + 2px));
   filter: blur(2px);
 }
 
-.word-swap:hover .word-sans,
-.word-swap:focus-visible .word-sans {
+.word-swap.is-script .word-sans {
   opacity: 0;
   transform: translateY(-2px);
   filter: blur(2px);
 }
 
-.word-swap:hover .word-script,
-.word-swap:focus-visible .word-script {
+.word-swap.is-script .word-script {
   opacity: 1;
   transform: translateY(0.06em);
   filter: blur(0px);
@@ -579,7 +587,7 @@ body {
    ========================================================== */
 .section {
   padding: clamp(4.5rem, 8vw, 7.5rem) 0;
-  border-top: 1px solid var(--border);
+  border-top: 0;
 }
 
 .section-header {
@@ -1489,19 +1497,13 @@ body {
     transition: none !important;
   }
 
-  .word-layer {
-    transition: none !important;
+  .word-sans {
+    opacity: 0;
   }
 
-  .word-swap:hover .word-sans,
-  .word-swap:focus-visible .word-sans {
-    filter: none;
-    transform: none;
-  }
-
-  .word-swap:hover .word-script,
-  .word-swap:focus-visible .word-script {
-    filter: none;
+  .word-script {
+    opacity: 1;
     transform: translateY(0.06em);
+    filter: none;
   }
 }

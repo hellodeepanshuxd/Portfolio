@@ -6,44 +6,116 @@
     "(min-width: 821px) and (hover: hover) and (pointer: fine)"
   );
 
-  // 1. Subtle sticky header transition on scroll
+  // 1. Scroll-scrubbed vertical choreography (bleibtgleich.dev inspired)
   const header = document.getElementById("site-header");
-  let headerTicking = false;
-  function updateHeader() {
-    if (header) {
-      header.classList.toggle("scrolled", window.scrollY > 24);
-    }
-    headerTicking = false;
-  }
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!headerTicking) {
-        window.requestAnimationFrame(updateHeader);
-        headerTicking = true;
-      }
-    },
-    { passive: true }
-  );
-  updateHeader();
-
-  // 2. Weighted scroll-reveal animation (opacity + subtle translateY)
+  const progressBar = document.getElementById("scroll-progress");
+  const heroVideoEl = document.getElementById("hero-video");
+  const heroIntroEl = document.querySelector(".hero-intro");
+  const scrubbedSections = document.querySelectorAll(".section");
+  const scrubItems = document.querySelectorAll(".bento-tile, .case-row, .section-header, .footer-top");
   const revealEls = document.querySelectorAll(".reveal");
-  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-    revealEls.forEach((el) => el.classList.add("is-visible"));
+
+  // Always visible by default if reduced motion is enabled
+  if (prefersReducedMotion) {
+    revealEls.forEach((el) => {
+      el.style.opacity = "1";
+      el.style.transform = "none";
+    });
+    scrubbedSections.forEach((s) => s.style.setProperty("--line-progress", "1"));
   } else {
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
-    );
-    revealEls.forEach((el) => observer.observe(el));
+    let targetScroll = window.scrollY;
+    let smoothScroll = window.scrollY;
+    let scrubRaf = null;
+
+    function clamp01(v) {
+      return Math.min(Math.max(v, 0), 1);
+    }
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function renderScrollChoreography(scrollY) {
+      const vh = window.innerHeight;
+      const maxScroll = Math.max(
+        document.documentElement.scrollHeight - vh,
+        1
+      );
+      const docProgress = clamp01(scrollY / maxScroll);
+
+      // Header frosted state + razor-thin progress line
+      if (header) header.classList.toggle("scrolled", scrollY > 24);
+      if (progressBar) {
+        progressBar.style.transform = `scaleX(${docProgress.toFixed(4)})`;
+      }
+
+      // Hero video gentle depth parallax + subtle scale scrub
+      if (heroVideoEl) {
+        const heroFrame = heroVideoEl.parentElement;
+        const heroHeight = heroFrame ? heroFrame.offsetHeight : vh * 0.7;
+        const heroP = clamp01(scrollY / Math.max(heroHeight, 1));
+        const videoY = heroP * 52;
+        const videoScale = 1 + heroP * 0.065;
+        heroVideoEl.style.transform = `translate3d(0, ${videoY.toFixed(2)}px, 0) scale(${videoScale.toFixed(4)})`;
+      }
+
+      // Hero intro gentle vertical counter-drift as you enter About
+      if (heroIntroEl) {
+        const rect = heroIntroEl.getBoundingClientRect();
+        const exitProgress = clamp01((vh * 0.35 - rect.top) / Math.max(rect.height + vh * 0.35, 1));
+        const driftY = exitProgress * -22;
+        const fade = 1 - exitProgress * 0.35;
+        heroIntroEl.style.transform = `translate3d(0, ${driftY.toFixed(2)}px, 0)`;
+        heroIntroEl.style.opacity = fade.toFixed(3);
+      }
+
+      // Hairline top dividers draw smoothly left-to-right on scroll
+      scrubbedSections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        const lineP = easeOutCubic(clamp01((vh * 0.96 - rect.top) / (vh * 0.42)));
+        section.style.setProperty("--line-progress", lineP.toFixed(4));
+      });
+
+      // Continuous vertical scrub glide & subtle parallax on tiles, rows, and headers
+      scrubItems.forEach((el, idx) => {
+        const rect = el.getBoundingClientRect();
+        // Progress from entering bottom (0) to reaching upper-mid viewport (1)
+        const enterP = easeOutCubic(clamp01((vh * 1.02 - rect.top) / (vh * 0.48)));
+        // Gentle parallax drift across viewport traversal
+        const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+        const isBento = el.classList.contains("bento-tile");
+        const parallaxAmt = isBento ? ((idx % 2 === 0 ? 1 : -1) * 8) : 6;
+        const y = (1 - enterP) * 32 + centerOffset * parallaxAmt;
+        const opacity = 0.15 + enterP * 0.85;
+
+        el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+        el.style.setProperty("--scrub-opacity", opacity.toFixed(3));
+      });
+    }
+
+    function tickScroll() {
+      targetScroll = window.scrollY;
+      smoothScroll += (targetScroll - smoothScroll) * 0.14;
+      renderScrollChoreography(smoothScroll);
+
+      if (Math.abs(targetScroll - smoothScroll) > 0.35) {
+        scrubRaf = window.requestAnimationFrame(tickScroll);
+      } else {
+        smoothScroll = targetScroll;
+        renderScrollChoreography(smoothScroll);
+        scrubRaf = null;
+      }
+    }
+
+    function scheduleScroll() {
+      if (!scrubRaf) {
+        scrubRaf = window.requestAnimationFrame(tickScroll);
+      }
+    }
+
+    window.addEventListener("scroll", scheduleScroll, { passive: true });
+    window.addEventListener("resize", scheduleScroll, { passive: true });
+    renderScrollChoreography(window.scrollY);
   }
 
   // 3. Ambient Hero Video Player + Graceful Placeholder Fallback
@@ -99,6 +171,20 @@
       muteBtn.setAttribute("aria-pressed", String(isMuted));
       if (muteLabel) muteLabel.textContent = isMuted ? "Unmute" : "Mute";
     });
+  }
+
+  // 3b. Animated Pinyon Script word toggle (3s loop, zero layout shift)
+  const swapWords = document.querySelectorAll("[data-word-swap]");
+  if (swapWords.length > 0) {
+    if (prefersReducedMotion) {
+      swapWords.forEach((el) => el.classList.add("is-script"));
+    } else {
+      let showScript = false;
+      setInterval(() => {
+        showScript = !showScript;
+        swapWords.forEach((el) => el.classList.toggle("is-script", showScript));
+      }, 3000);
+    }
   }
 
   // 4. Case Studies: View Toggle (Index / Grid) + Floating Hover/Focus Preview
