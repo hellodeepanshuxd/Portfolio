@@ -51,6 +51,18 @@
   margin-bottom: clamp(2.25rem, 4.5vw, 3.25rem);
 }
 
+.cs-eyebrow-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.cs-eyebrow-row .eyebrow {
+  margin-bottom: 0;
+}
+
 .cs-title {
   font-family: var(--font-display);
   font-size: clamp(2.35rem, 5vw, 4.15rem);
