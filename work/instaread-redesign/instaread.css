@@ -624,6 +624,40 @@
   margin-top: auto;
 }
 
+/* New UI Showcase Split (Card 04 — Annotated Portrait UIs) */
+.newui-split {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--border);
+  background: #f6efe2;
+}
+
+.newui-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.newui-slot {
+  background: #efe9dd;
+  padding: 0.5rem;
+  border-radius: 16px;
+}
+
+.newui-slot img.fit-contain {
+  background: #efe9dd;
+  padding: 0.45rem;
+}
+
+@media (max-width: 720px) {
+  .newui-split {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
 /* ==========================================================
    RESPONSIVE BREAKPOINTS
    ========================================================== */
