@@ -60,24 +60,98 @@
           </p>
         </div>
 
-        <!-- Hero Visual Placeholder (16:9 Wide Showcase) -->
-        <figure class="cs-media-figure cs-reveal" style="--delay: 60ms;">
-          <div
-            class="media-slot ratio-16-9"
-            data-src="../../images/case-study-01/hero-mockup.png"
-            data-fit="cover"
-            data-label="Hero Image — Side-by-Side WhatsApp Customer View &amp; Salon Owner View Mockup"
-            data-ratio="16:9"
-            data-path="/images/case-study-01/hero-mockup.png"
-            data-lightbox="true"
-          >
-            <div class="media-slot-placeholder">
-              <span class="slot-ratio">16:9</span>
-              <p class="slot-label">Hero Image — Side-by-Side WhatsApp Customer View &amp; Salon Owner View Mockup</p>
-              <p class="slot-path"><code>/images/case-study-01/hero-mockup.png</code></p>
+        <!-- Interactive Prototype Showcase Card (Apple-Style Bento Frame) -->
+        <div class="proto-card cs-reveal" id="proto-card" style="--delay: 60ms;">
+          <!-- Minimal header bar inside the frame -->
+          <div class="proto-header">
+            <div class="proto-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Interactive Prototype · Figma Make</span>
+            </div>
+
+            <div class="proto-header-actions">
+              <div class="proto-toggle" role="tablist" aria-label="Prototype display mode">
+                <button
+                  type="button"
+                  class="proto-toggle-btn is-active"
+                  role="tab"
+                  aria-selected="true"
+                  data-proto-mode="preview"
+                >
+                  Preview
+                </button>
+                <button
+                  type="button"
+                  class="proto-toggle-btn"
+                  role="tab"
+                  aria-selected="false"
+                  data-proto-mode="embed"
+                >
+                  Try Inline Embed
+                </button>
+              </div>
+
+              <a
+                class="proto-fullscreen-btn"
+                id="proto-fullscreen-link"
+                href="https://www.figma.com/make/m6AN1wQ7ZQqDybmWEpaEvD/Salon-Booking-Assistant?code-node-id=0-6&p=f&t=6jQZwwh7eOAw1FUA-0&fullscreen=1"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Open Fullscreen</span>
+                <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
-        </figure>
+
+          <!-- Responsive stage: switches cleanly between Preview and Live Inline Embed -->
+          <div class="proto-stage" id="proto-stage" data-mode="preview">
+            <!-- Click-to-Launch Preview Layer -->
+            <div class="proto-preview" id="proto-preview">
+              <img
+                class="proto-cover-img"
+                id="proto-cover-img"
+                src="../../images/case-study-01/hero-mockup.png"
+                alt="Salon Booking Assistant preview"
+                hidden
+              />
+              <div class="proto-preview-overlay">
+                <a
+                  class="proto-launch-btn"
+                  id="proto-launch-link"
+                  href="https://www.figma.com/make/m6AN1wQ7ZQqDybmWEpaEvD/Salon-Booking-Assistant?code-node-id=0-6&p=f&t=6jQZwwh7eOAw1FUA-0&fullscreen=1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Try Interactive Prototype</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <p class="proto-caption">
+                  Opens the live interactive WhatsApp Salon Assistant in Figma Make
+                </p>
+              </div>
+            </div>
+
+            <!-- Live Inline Embed Layer (mounted dynamically via JS) -->
+            <div class="proto-embed" id="proto-embed" hidden>
+              <div class="proto-skeleton" id="proto-skeleton" aria-hidden="true">
+                <span class="proto-skeleton-label">Loading interactive prototype…</span>
+              </div>
+              <div class="proto-iframe-wrap" id="proto-iframe-wrap"></div>
+              <p class="proto-embed-note">
+                If Figma blocks inline display in your browser,
+                <a
+                  id="proto-fallback-link"
+                  href="https://www.figma.com/make/m6AN1wQ7ZQqDybmWEpaEvD/Salon-Booking-Assistant?code-node-id=0-6&p=f&t=6jQZwwh7eOAw1FUA-0&fullscreen=1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open Fullscreen ↗
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
 
         <!-- Metadata Bento Strip (4-col desktop, 2x2 mobile) -->
         <div class="cs-meta-grid cs-reveal" style="--delay: 90ms;">

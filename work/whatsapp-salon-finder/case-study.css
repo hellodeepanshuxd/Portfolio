@@ -68,6 +68,267 @@
   max-width: 60ch;
 }
 
+/* ==========================================================
+   HERO INTERACTIVE PROTOTYPE SHOWCASE (Figma Make)
+   ========================================================== */
+.proto-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.proto-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 1.15rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.proto-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--taupe);
+}
+
+.proto-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.proto-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.proto-toggle-btn {
+  border: 0;
+  background: transparent;
+  color: var(--taupe);
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background-color 0.3s var(--ease-editorial),
+    color 0.3s var(--ease-editorial);
+}
+
+.proto-toggle-btn.is-active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(24, 23, 21, 0.08);
+}
+
+.proto-fullscreen-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: opacity 0.3s var(--ease-editorial), transform 0.35s var(--ease-editorial);
+}
+
+.proto-fullscreen-btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.proto-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 560px;
+  background: var(--sand);
+  overflow: hidden;
+}
+
+.proto-preview {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(180deg, rgba(250, 247, 242, 0.25) 0%, rgba(228, 221, 208, 0.72) 100%);
+}
+
+.proto-preview[hidden],
+.proto-embed[hidden] {
+  display: none;
+}
+
+.proto-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.92;
+}
+
+.proto-cover-img[hidden] {
+  display: none;
+}
+
+.proto-preview-overlay {
+  position: relative;
+  z-index: 2;
+  width: calc(100% - 2rem);
+  height: calc(100% - 2rem);
+  border-radius: 16px;
+  border: 1px dashed rgba(24, 23, 21, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.85rem;
+  padding: 1.5rem;
+}
+
+.proto-stage.has-cover .proto-preview-overlay {
+  border-color: transparent;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 23, 21, 0.14) 0%,
+    rgba(24, 23, 21, 0.42) 100%
+  );
+}
+
+.proto-launch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--ink);
+  color: var(--surface);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.86rem 1.65rem;
+  border-radius: 999px;
+  box-shadow: 0 12px 28px rgba(24, 23, 21, 0.16);
+  transition: transform 0.35s var(--ease-editorial), opacity 0.3s var(--ease-editorial);
+}
+
+.proto-launch-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+.proto-caption {
+  font-size: 0.82rem;
+  color: var(--taupe);
+  max-width: 44ch;
+}
+
+.proto-stage.has-cover .proto-caption {
+  color: rgba(250, 247, 242, 0.92);
+  text-shadow: 0 1px 10px rgba(24, 23, 21, 0.35);
+}
+
+/* Inline Embed Layer */
+.proto-embed {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--sand);
+}
+
+.proto-skeleton {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    90deg,
+    #e4ddd0 0%,
+    #ebe5d9 50%,
+    #e4ddd0 100%
+  );
+  background-size: 200% 100%;
+  animation: protoShimmer 1.8s ease-in-out infinite;
+  z-index: 1;
+  transition: opacity 0.4s var(--ease-editorial);
+}
+
+.proto-skeleton.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes protoShimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.proto-skeleton-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+
+.proto-iframe-wrap {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  z-index: 2;
+}
+
+.proto-iframe-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: transparent;
+}
+
+.proto-embed-note {
+  position: relative;
+  z-index: 3;
+  padding: 0.6rem 1rem;
+  font-size: 0.78rem;
+  color: var(--taupe);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.proto-embed-note a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* Metadata Bento Strip (4-col desktop, 2x2 mobile) */
 .cs-meta-grid {
   display: grid;
@@ -637,6 +898,20 @@
   .cs-meta-card {
     padding: 1rem;
   }
+
+  .proto-stage {
+    aspect-ratio: 4 / 3;
+    min-height: 300px;
+  }
+
+  .proto-header {
+    padding: 0.8rem 0.9rem;
+  }
+
+  .proto-header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -646,9 +921,15 @@
     transition: none;
   }
 
+  .proto-skeleton {
+    animation: none;
+  }
+
   .cs-step-card,
   .cs-back-link,
-  .cs-page-link {
+  .cs-page-link,
+  .proto-fullscreen-btn,
+  .proto-launch-btn {
     transition: none !important;
   }
 }

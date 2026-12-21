@@ -1,7 +1,89 @@
+// Easy-to-update Figma Make URLs for Case Study 01
+const FIGMA_MAKE_URL =
+  "https://www.figma.com/make/m6AN1wQ7ZQqDybmWEpaEvD/Salon-Booking-Assistant?code-node-id=0-6&p=f&t=6jQZwwh7eOAw1FUA-0&fullscreen=1";
+const EMBED_URL = ""; // Optional: paste a published .figma.site URL here for automatic live inline mode
+
 (() => {
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
+
+  // 0. Hero Interactive Prototype Showcase (Preview ↔ Inline Embed)
+  const protoStage = document.getElementById("proto-stage");
+  const protoPreview = document.getElementById("proto-preview");
+  const protoEmbed = document.getElementById("proto-embed");
+  const protoIframeWrap = document.getElementById("proto-iframe-wrap");
+  const protoSkeleton = document.getElementById("proto-skeleton");
+  const protoCoverImg = document.getElementById("proto-cover-img");
+  const protoModeBtns = document.querySelectorAll("[data-proto-mode]");
+
+  // Keep all external CTA links synced to FIGMA_MAKE_URL
+  ["proto-fullscreen-link", "proto-launch-link", "proto-fallback-link"].forEach(
+    (id) => {
+      const link = document.getElementById(id);
+      if (link) link.href = FIGMA_MAKE_URL;
+    }
+  );
+
+  // Gracefully show optional cover screenshot if hero-mockup.png exists
+  if (protoCoverImg && protoStage) {
+    const coverProbe = new Image();
+    coverProbe.onload = () => {
+      protoCoverImg.hidden = false;
+      protoStage.classList.add("has-cover");
+    };
+    coverProbe.src = protoCoverImg.getAttribute("src") || "";
+  }
+
+  function mountPrototypeIframe(url) {
+    if (!protoIframeWrap) return;
+    protoIframeWrap.innerHTML = "";
+    if (protoSkeleton) protoSkeleton.classList.remove("is-hidden");
+
+    const iframe = document.createElement("iframe");
+    iframe.src = url;
+    iframe.title = "Salon Booking Assistant — Interactive Prototype";
+    iframe.loading = "lazy";
+    iframe.allowFullscreen = true;
+    iframe.setAttribute("allowfullscreen", "");
+    iframe.addEventListener("load", () => {
+      if (protoSkeleton) protoSkeleton.classList.add("is-hidden");
+    });
+    protoIframeWrap.appendChild(iframe);
+  }
+
+  function setProtoMode(mode) {
+    if (!protoStage || !protoPreview || !protoEmbed) return;
+    const isEmbed = mode === "embed";
+    protoStage.dataset.mode = mode;
+    protoPreview.hidden = isEmbed;
+    protoEmbed.hidden = !isEmbed;
+
+    protoModeBtns.forEach((btn) => {
+      const active = btn.dataset.protoMode === mode;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+
+    if (isEmbed) {
+      mountPrototypeIframe(EMBED_URL || FIGMA_MAKE_URL);
+    } else if (protoIframeWrap) {
+      protoIframeWrap.innerHTML = "";
+    }
+  }
+
+  if (protoModeBtns.length > 0) {
+    protoModeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setProtoMode(btn.dataset.protoMode || "preview");
+      });
+    });
+
+    // If EMBED_URL is populated, default directly into Live Inline Mode
+    if (EMBED_URL.trim() !== "") {
+      setProtoMode("embed");
+    }
+  }
 
   // 1. Sticky header frosted transition + scroll progress hairline
   const header = document.getElementById("site-header");
