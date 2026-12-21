@@ -387,4 +387,39 @@
       }, 2200);
     });
   });
+
+  // 6. Snapshot Instant Camera Polaroid Easter Egg
+  const cameraBtn = document.getElementById("camera-btn");
+  const polaroidCard = document.getElementById("polaroid-card");
+  if (cameraBtn && polaroidCard) {
+    let flashEl = document.querySelector(".camera-flash");
+    if (!flashEl) {
+      flashEl = document.createElement("div");
+      flashEl.className = "camera-flash";
+      flashEl.setAttribute("aria-hidden", "true");
+      document.body.appendChild(flashEl);
+    }
+
+    cameraBtn.addEventListener("click", () => {
+      // Trigger gentle flash pulse
+      if (!prefersReducedMotion) {
+        flashEl.classList.remove("is-flashing");
+        void flashEl.offsetWidth;
+        flashEl.classList.add("is-flashing");
+      }
+
+      // Eject & develop a fresh Polaroid print
+      polaroidCard.hidden = false;
+      polaroidCard.classList.remove("is-printing");
+      void polaroidCard.offsetWidth;
+      polaroidCard.classList.add("is-printing");
+
+      const hint = cameraBtn.querySelector(".camera-hint");
+      if (hint) hint.textContent = "Tap to reprint";
+      if (announce) {
+        announce.textContent =
+          "Polaroid printed: There's always tomorrow and it always gets better. — Ariana Grande";
+      }
+    });
+  }
 })();

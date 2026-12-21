@@ -196,6 +196,16 @@ body {
   text-decoration: none;
 }
 
+.brand-script {
+  font-family: "Pinyon Script", cursive;
+  font-weight: 400;
+  font-size: 1.38em;
+  line-height: 0.85;
+  display: inline-block;
+  margin-inline: 0.03em;
+  transform: translateY(0.03em);
+}
+
 .status-pill {
   justify-self: center;
   display: inline-flex;
@@ -763,6 +773,191 @@ body {
   border: 1px solid var(--border-strong);
   padding: 0.42rem 0.9rem;
   border-radius: 999px;
+}
+
+/* Snapshot Layout + Instant Camera Polaroid Easter Egg */
+.snapshot-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.camera-egg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.camera-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    transform 0.35s var(--ease-editorial),
+    border-color 0.35s var(--ease-editorial),
+    box-shadow 0.35s var(--ease-editorial);
+}
+
+.camera-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 24px rgba(24, 23, 21, 0.07);
+}
+
+.camera-btn:active {
+  transform: scale(0.96);
+}
+
+.camera-icon {
+  width: 68px;
+  height: 60px;
+  display: block;
+}
+
+.camera-hint {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+
+.polaroid-slot {
+  overflow: visible;
+  min-height: 8px;
+}
+
+.polaroid-card {
+  width: min(260px, 78vw);
+  background: #ffffff;
+  border: 1px solid rgba(24, 23, 21, 0.09);
+  border-radius: 6px;
+  padding: 12px 12px 20px;
+  box-shadow:
+    0 18px 42px rgba(24, 23, 21, 0.14),
+    0 4px 10px rgba(24, 23, 21, 0.06);
+  transform-origin: top center;
+}
+
+.polaroid-card.is-printing {
+  animation: polaroidPrint 1.05s var(--ease-editorial) forwards;
+}
+
+@keyframes polaroidPrint {
+  0% {
+    opacity: 0;
+    transform: translateY(-32px) scale(0.92) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(-2deg);
+  }
+}
+
+.polaroid-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 2px;
+  overflow: hidden;
+  background: linear-gradient(155deg, #2a2142 0%, #8c5a8a 42%, #e69fb0 74%, #f7d9be 100%);
+  margin-bottom: 14px;
+}
+
+.polaroid-card.is-printing .polaroid-photo {
+  animation: polaroidDevelop 1.8s ease-out forwards;
+}
+
+@keyframes polaroidDevelop {
+  0% {
+    filter: brightness(0.28) saturate(0.2) blur(6px);
+  }
+  45% {
+    filter: brightness(0.75) saturate(0.7) blur(2px);
+  }
+  100% {
+    filter: brightness(1) saturate(1) blur(0);
+  }
+}
+
+.polaroid-sun {
+  position: absolute;
+  left: 50%;
+  bottom: 20%;
+  transform: translateX(-50%);
+  width: 44%;
+  height: 44%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8e6 0%, #f9c89f 55%, rgba(249, 200, 159, 0) 100%);
+  opacity: 0.9;
+}
+
+.polaroid-caption {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.polaroid-quote {
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.polaroid-author {
+  font-family: "Pinyon Script", cursive;
+  font-size: 1.42rem;
+  font-weight: 400;
+  line-height: 1.15;
+  background: linear-gradient(135deg, #c24b82 0%, #6b389e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  padding-inline: 0.2em;
+}
+
+/* Subtle full-screen camera flash pulse */
+.camera-flash {
+  position: fixed;
+  inset: 0;
+  background: #faf7f2;
+  pointer-events: none;
+  z-index: 300;
+  opacity: 0;
+}
+
+.camera-flash.is-flashing {
+  animation: flashPulse 480ms ease-out forwards;
+}
+
+@keyframes flashPulse {
+  0% { opacity: 0.72; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid-card.is-printing,
+  .polaroid-card.is-printing .polaroid-photo,
+  .camera-flash.is-flashing {
+    animation: none !important;
+  }
+
+  .polaroid-card {
+    transform: rotate(-2deg);
+  }
 }
 
 /* Responsive adjustments for vertical About layout */

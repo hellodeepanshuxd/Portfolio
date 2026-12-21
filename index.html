@@ -25,11 +25,11 @@
        ====================================================== -->
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a class="brand" href="#top">Deepanshu N. Goswami</a>
+      <a class="brand" href="#top">Deepanshu <span class="brand-script">N</span>. Goswami</a>
 
       <div class="status-pill" aria-label="Availability status">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>Available for Work — [City], 2026</span>
+        <span>Available for Work — New Delhi, India</span>
       </div>
 
       <nav class="nav" aria-label="Primary navigation">
@@ -209,7 +209,7 @@
               <ul class="about-list-grid">
                 <li>Zero-to-one product UX</li>
                 <li>Scalable design systems</li>
-                <li>Editorial web experiences</li>
+                <li>Constant Iteration</li>
                 <li>Accessible interaction craft</li>
               </ul>
             </div>
@@ -226,50 +226,62 @@
                 <span class="chip">Figma</span>
                 <span class="chip">Framer</span>
                 <span class="chip">Notion</span>
-                <span class="chip">Linear</span>
+                <span class="chip">Adobe Creative Suite</span>
+                <span class="chip">Claude AI</span>
+                <span class="chip">ChatGPT</span>
+                <span class="chip">NotebookLM</span>
+                <span class="chip">Antigravity</span>
                 <span class="chip">HTML / CSS</span>
                 <span class="chip">Prototyping</span>
               </div>
             </div>
           </article>
 
-          <!-- 05 Snapshot -->
+          <!-- 05 Snapshot + Instant Camera Easter Egg -->
           <article class="about-row reveal">
             <div class="about-row-meta">
               <span class="row-index">05</span>
               <p class="about-row-label">Snapshot</p>
             </div>
             <div class="about-row-content">
-              <div class="about-metrics">
+              <div class="snapshot-layout">
                 <div class="about-metric">
-                  <span class="metric-val-dark">[X]+</span>
-                  <span class="metric-key-dark">Years Designing</span>
-                </div>
-                <div class="about-metric">
-                  <span class="metric-val-dark">[XX]</span>
-                  <span class="metric-key-dark">Projects Shipped</span>
-                </div>
-                <div class="about-metric">
-                  <span class="metric-val-dark">[City]</span>
+                  <span class="metric-val-dark">New Delhi, India</span>
                   <span class="metric-key-dark">Base Location</span>
                 </div>
-              </div>
-            </div>
-          </article>
 
-          <!-- 06 Portrait / Studio Visual -->
-          <article class="about-row reveal">
-            <div class="about-row-meta">
-              <span class="row-index">06</span>
-              <p class="about-row-label">Portrait</p>
-            </div>
-            <div class="about-row-content">
-              <div class="about-visual-frame">
-                <div class="visual-placeholder">
-                  <div class="visual-inner">
-                    <span class="visual-ratio">16:10</span>
-                    <p class="visual-caption">[Portrait / Studio Photo]</p>
-                    <p class="visual-sub">Replace with <code>images/portrait.jpg</code></p>
+                <!-- Minimal Instant Camera Easter Egg -->
+                <div class="camera-egg" id="camera-egg">
+                  <button
+                    type="button"
+                    class="camera-btn"
+                    id="camera-btn"
+                    aria-label="Capture an instant Polaroid photo"
+                  >
+                    <svg class="camera-icon" viewBox="0 0 64 56" fill="none" aria-hidden="true">
+                      <rect x="6" y="12" width="52" height="38" rx="10" fill="#FAF7F2" stroke="#181715" stroke-width="2" />
+                      <path d="M12 22h40" stroke="#181715" stroke-opacity="0.14" stroke-width="1.5" />
+                      <rect x="13" y="6" width="12" height="6" rx="2.5" fill="#181715" />
+                      <circle cx="46" cy="19" r="3" fill="#c24b82" />
+                      <circle cx="32" cy="30" r="10.5" fill="#181715" />
+                      <circle cx="32" cy="30" r="6" fill="#E4DDD0" fill-opacity="0.24" stroke="#FAF7F2" stroke-width="1.4" />
+                      <circle cx="29.5" cy="27.5" r="1.8" fill="#FAF7F2" />
+                      <rect x="18" y="44" width="28" height="3" rx="1.5" fill="#181715" />
+                    </svg>
+                    <span class="camera-hint">Tap to take a photo</span>
+                  </button>
+
+                  <!-- Ejected Polaroid Print -->
+                  <div class="polaroid-slot" aria-live="polite">
+                    <div class="polaroid-card" id="polaroid-card" hidden>
+                      <div class="polaroid-photo">
+                        <span class="polaroid-sun" aria-hidden="true"></span>
+                      </div>
+                      <div class="polaroid-caption">
+                        <p class="polaroid-quote">“There’s always tomorrow and it always gets better.”</p>
+                        <p class="polaroid-author">— Ariana Grande</p>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
