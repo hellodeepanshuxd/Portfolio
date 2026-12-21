@@ -429,9 +429,31 @@
   padding: 1.5rem 1.35rem;
 }
 
-/* Extra portrait aspect ratio for Before/After mobile frames */
+/* Extra aspect ratios & dark canvas framing for InstaRead diagrams/DS */
 .ratio-3-4 {
   aspect-ratio: 3 / 4;
+}
+
+.ratio-flow {
+  aspect-ratio: 1744 / 1500;
+}
+
+.ratio-ia {
+  aspect-ratio: 1200 / 1672;
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.ratio-ds {
+  aspect-ratio: 3 / 5;
+}
+
+.media-slot-dark {
+  background: #14161a;
+}
+
+.media-slot-dark img.fit-contain {
+  background: #14161a;
 }
 
 /* ==========================================================
