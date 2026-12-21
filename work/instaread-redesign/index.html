@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InstaRead — 15-Minute Book Summary Redesign · Case Study 03 · Deepanshu N. Goswami</title>
+  <meta
+    name="description"
+    content="Reimagining a cluttered book summary app in a 1-week sprint—bringing calm visual hierarchy, synced audio-reading, reader communities, and habit-building flows to busy learners."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="../whatsapp-salon-finder/case-study.css" />
+  <link rel="stylesheet" href="../mark8-ads/mark8-ads.css" />
+  <link rel="stylesheet" href="instaread.css" />
+</head>
+<body class="cs-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Minimal Sticky Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="cs-back-link" href="../../index.html#work">
+        <span aria-hidden="true">←</span>
+        <span>Back to Work</span>
+      </a>
+
+      <div class="status-pill" aria-label="Case study identifier">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Case Study 03 · 2025</span>
+      </div>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="../../index.html#about">About</a>
+        <a href="../../index.html#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <!-- ======================================================
+         HERO SECTION (Interactive Figma Prototype Showcase)
+         ====================================================== -->
+    <section class="cs-hero">
+      <div class="cs-container">
+        <div class="cs-hero-copy cs-reveal">
+          <p class="eyebrow">Case Study 03 — Mobile UI/UX Redesign &amp; Interaction Design</p>
+          <h1 class="cs-title">
+            Redesigning InstaRead: Turning Book Summaries into a 15-Minute Daily Habit
+          </h1>
+          <p class="cs-hook">
+            Reimagining a cluttered book summary app in a 1-week sprint—bringing
+            calm visual hierarchy, synced audio-reading, reader communities, and
+            habit-building flows to busy learners.
+          </p>
+        </div>
+
+        <!-- Interactive Figma Prototype Showcase Frame -->
+        <div class="proto-card cs-reveal" style="--delay: 60ms;">
+          <div class="proto-header">
+            <div class="proto-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Interactive Prototype · Figma</span>
+            </div>
+
+            <div class="proto-header-actions">
+              <div class="proto-toggle" role="tablist" aria-label="Prototype display mode">
+                <button
+                  type="button"
+                  class="proto-toggle-btn is-active"
+                  role="tab"
+                  aria-selected="true"
+                  data-ir-mode="preview"
+                >
+                  Preview
+                </button>
+                <button
+                  type="button"
+                  class="proto-toggle-btn"
+                  role="tab"
+                  aria-selected="false"
+                  data-ir-mode="embed"
+                >
+                  Live Prototype
+                </button>
+              </div>
+
+              <a
+                class="proto-fullscreen-btn"
+                data-figma-link
+                href="https://www.figma.com/proto/BniCkFRM1ulHZ7Fp1hwQX5?content-scaling=fixed&kind=proto&node-id=2140-23751&page-id=1959%3A6043&scaling=scale-down&starting-point-node-id=2140%3A23751&fuid=1292308537771690640"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Open Fullscreen</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="proto-stage ir-proto-stage" id="ir-proto-stage" data-mode="preview">
+            <!-- Default Preview Layer -->
+            <div class="proto-preview" id="ir-proto-preview">
+              <img
+                class="proto-cover-img"
+                id="ir-cover-img"
+                src="../../images/case-study-03/hero-showcase.png"
+                alt="InstaRead redesign interactive prototype showcase"
+                hidden
+              />
+              <div class="proto-preview-overlay">
+                <button
+                  type="button"
+                  class="proto-launch-btn ir-launch-btn"
+                  id="ir-launch-btn"
+                >
+                  <span>Launch Interactive Prototype</span>
+                </button>
+                <p class="proto-caption">
+                  Preview placeholder · Add cover at
+                  <code>/images/case-study-03/hero-showcase.png</code>
+                </p>
+              </div>
+            </div>
+
+            <!-- Live Prototype Embed Layer -->
+            <div class="proto-embed" id="ir-proto-embed" hidden>
+              <div class="proto-skeleton" id="ir-proto-skeleton" aria-hidden="true">
+                <span class="proto-skeleton-label">Loading Figma prototype…</span>
+              </div>
+              <div class="proto-iframe-wrap" id="ir-iframe-wrap"></div>
+              <p class="proto-embed-note">
+                Having trouble interacting inline?
+                <a
+                  data-figma-link
+                  href="https://www.figma.com/proto/BniCkFRM1ulHZ7Fp1hwQX5?content-scaling=fixed&kind=proto&node-id=2140-23751&page-id=1959%3A6043&scaling=scale-down&starting-point-node-id=2140%3A23751&fuid=1292308537771690640"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open in Figma ↗
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metadata Bento Strip (4-col desktop, 2x2 mobile) -->
+        <div class="cs-meta-grid cs-reveal" style="--delay: 90ms;">
+          <div class="cs-meta-card">
+            <p class="cs-meta-label">Role</p>
+            <p class="cs-meta-value">UI/UX &amp; Interaction Designer (with Srija Tiwari)</p>
+          </div>
+          <div class="cs-meta-card">
+            <p class="cs-meta-label">Duration</p>
+            <p class="cs-meta-value">1-Week Sprint (May 2025)</p>
+          </div>
+          <div class="cs-meta-card">
+            <p class="cs-meta-label">Context</p>
+            <p class="cs-meta-value">Interaction Design Module — School of Design, Doon University</p>
+          </div>
+          <div class="cs-meta-card">
+            <p class="cs-meta-label">Process</p>
+            <p class="cs-meta-value">Empathize → Define → Ideate → Prototype → Test</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 01 — THE PROBLEM & USER RESEARCH
+         ====================================================== -->
+    <section id="problem" class="cs-section">
+      <div class="cs-container">
+        <div class="cs-section-header cs-reveal">
+          <p class="eyebrow">01 / The Problem</p>
+          <h2 class="cs-section-title">
+            Why busy readers were dropping off before finishing a summary.
+          </h2>
+        </div>
+
+        <div class="cs-prose cs-reveal">
+          <p class="cs-body-lead">
+            Despite covering both fiction and non-fiction summaries, InstaRead
+            sat at <strong>100K+ downloads</strong>—far behind category leaders
+            <strong>Blinkist (26M+)</strong> and <strong>Headway (40M+)</strong>.
+            Competitive benchmarking revealed clear UX white space across
+            streaks, highlights, reading challenges, community spaces, and
+            celebrity picks.
+          </p>
+        </div>
+
+        <div class="cs-bento-2 cs-reveal">
+          <article class="cs-card cs-card-alabaster">
+            <p class="cs-card-label">Card A — Primary Research</p>
+            <h3 class="cs-card-title">What 4 Interviews &amp; App Store Reviews Revealed</h3>
+            <ul class="cs-list">
+              <li>
+                <strong>Outdated, low-contrast UI:</strong> Readers struggled
+                with eye strain, poor contrast, and missing brightness controls.
+              </li>
+              <li>
+                <strong>Clunky navigation &amp; heavy flows:</strong> Key
+                actions felt buried, and creating a single quote card required a
+                bloated <strong>13-step flow</strong>.
+              </li>
+              <li>
+                <strong>Unintuitive Cards &amp; flat audio:</strong> Participants
+                found the Cards feature unengaging and noted that audio playback
+                lacked customization and sync.
+              </li>
+              <li>
+                <strong>No habit loop or personalization:</strong> Without
+                tailored onboarding or progress tracking, returning daily felt
+                effortless to skip.
+              </li>
+            </ul>
+          </article>
+
+          <article class="cs-card cs-card-alabaster">
+            <p class="cs-card-label">Card B — Journey Mapping</p>
+            <h3 class="cs-card-title">Mapping Two Core User Journeys</h3>
+            <ul class="cs-list">
+              <li>
+                <strong>Sophia (22, University Student):</strong> Reads
+                summaries in short study breaks, yet low-contrast buttons and
+                hard-to-find <em>“Continue Reading”</em> and highlight controls
+                broke her focus—pointing directly to clearer visual hierarchy
+                and contrast.
+              </li>
+              <li>
+                <strong>Tanisha Malhotra (Busy Bank Manager):</strong> Relies on
+                15-minute summaries to stay sharp, but weak filtering and zero
+                personalization reduced her engagement and pushed her toward
+                competing apps.
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Research Visuals -->
+        <div class="cs-bento-2 cs-reveal">
+          <figure class="cs-media-figure">
+            <div
+              class="media-slot ratio-16-10"
+              data-src="../../images/case-study-03/competitive-analysis.png"
+              data-fit="contain"
+              data-label="Competitive Analysis — Blinkist vs. Headway vs. InstaRead"
+              data-ratio="16:10"
+              data-path="/images/case-study-03/competitive-analysis.png"
+              data-lightbox="true"
+            >
+              <div class="media-slot-placeholder">
+                <span class="slot-ratio">16:10</span>
+                <p class="slot-label">Competitive Analysis — Blinkist vs. Headway vs. InstaRead</p>
+                <p class="slot-path"><code>/images/case-study-03/competitive-analysis.png</code></p>
+              </div>
+            </div>
+          </figure>
+
+          <figure class="cs-media-figure">
+            <div
+              class="media-slot ratio-16-10"
+              data-src="../../images/case-study-03/interview-insights-reviews.png"
+              data-fit="contain"
+              data-label="Interview Insights (4 Participants) &amp; App Store Review Audit"
+              data-ratio="16:10"
+              data-path="/images/case-study-03/interview-insights-reviews.png"
+              data-lightbox="true"
+            >
+              <div class="media-slot-placeholder">
+                <span class="slot-ratio">16:10</span>
+                <p class="slot-label">Interview Insights (4 Participants) &amp; App Store Review Audit</p>
+                <p class="slot-path"><code>/images/case-study-03/interview-insights-reviews.png</code></p>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <figure class="cs-media-figure cs-reveal">
+          <div
+            class="media-slot ratio-16-9"
+            data-src="../../images/case-study-03/user-journey-maps.png"
+            data-fit="contain"
+            data-label="User Journey Maps — Sophia (Student) &amp; Tanisha Malhotra (Professional)"
+            data-ratio="16:9"
+            data-path="/images/case-study-03/user-journey-maps.png"
+            data-lightbox="true"
+          >
+            <div class="media-slot-placeholder">
+              <span class="slot-ratio">16:9 · Journey Maps</span>
+              <p class="slot-label">User Journey Maps — Sophia (Student) &amp; Tanisha Malhotra (Professional)</p>
+              <p class="slot-path"><code>/images/case-study-03/user-journey-maps.png</code></p>
+            </div>
+          </div>
+          <figcaption class="media-caption">User journeys mapping friction across short breaks and busy workdays.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 02 — HOW WE SOLVED IT
+         ====================================================== -->
+    <section id="solution" class="cs-section">
+      <div class="cs-container">
+        <div class="cs-section-header cs-reveal">
+          <p class="eyebrow">02 / How We Solved It</p>
+          <h2 class="cs-section-title">
+            Bringing calm structure, synced audio-reading, and social discovery together.
+          </h2>
+        </div>
+
+        <div class="cs-prose cs-reveal">
+          <p class="cs-body-lead">
+            In the original app, users bounced between <strong>5 fragmented
+            tabs</strong> (<em>Discover, Library, Cards, Search, Profile</em>)
+            with deep, repetitive menus. We consolidated the entire experience
+            into <strong>4 focused, intent-driven pillars</strong> right after a
+            quick visual interest-selection onboarding:
+          </p>
+        </div>
+
+        <!-- 4-Pillar IA Bento Strip -->
+        <div class="ir-pillars-grid cs-reveal">
+          <article class="cs-card cs-card-alabaster ir-pillar-card">
+            <span class="cs-step-num">01</span>
+            <h3 class="cs-decision-title">For You</h3>
+            <p class="cs-card-body">
+              Reading streaks, personalized picks, genre shelves, Celebrity
+              Picks, 30-day Challenges, and a persistent Play Bar.
+            </p>
+          </article>
+
+          <article class="cs-card cs-card-alabaster ir-pillar-card">
+            <span class="cs-step-num">02</span>
+            <h3 class="cs-decision-title">Explore</h3>
+            <p class="cs-card-body">
+              Fast search, scannable category chips, and curated collections.
+            </p>
+          </article>
+
+          <article class="cs-card cs-card-alabaster ir-pillar-card">
+            <span class="cs-step-num">03</span>
+            <h3 class="cs-decision-title">Cards</h3>
+            <p class="cs-card-body">
+              Swipeable or grid-view quote cards, genre filters, lightweight
+              card creation, and reader communities (<em>Cliff Notes</em>).
+            </p>
+          </article>
+
+          <article class="cs-card cs-card-alabaster ir-pillar-card">
+            <span class="cs-step-num">04</span>
+            <h3 class="cs-decision-title">Activity</h3>
+            <p class="cs-card-body">
+              <em>“Pick up where you left off”</em>, Saved books, Downloads,
+              Highlights, Weekly Growth, Time Stats, and Achievements.
+            </p>
+          </article>
+        </div>
+
+        <!-- 4 Core UX Enhancements (2x2 Bento Grid) -->
+        <div class="cs-flow-header cs-reveal" style="margin-top: 3rem;">
+          <p class="cs-card-label">Key Solutions</p>
+          <h3 class="cs-sub-heading">4 Core UX Enhancements</h3>
+        </div>
+
+        <div class="cs-bento-2 cs-reveal">
+          <article class="cs-card cs-card-alabaster">
+            <p class="cs-card-label">Enhancement 01</p>
+            <h4 class="cs-card-title">Personalized Onboarding &amp; Navigation</h4>
+            <p class="cs-card-body">
+              Interactive interest-bubble selection during sign-up, clear system
+              status cues, and a simplified 4-tab bottom bar that eliminates
+              early discovery fatigue.
+            </p>
+          </article>
+
+          <article class="cs-card cs-card-alabaster">
+            <p class="cs-card-label">Enhancement 02</p>
+            <h4 class="cs-card-title">Synced Read &amp; Listen Experience</h4>
+            <p class="cs-card-body">
+              One-tap <strong>Read / Listen</strong> toggle, word-by-word
+              <strong>Audio Sync</strong> highlighting, a larger accessible Play
+              Bar with speed controls, and a customization drawer (4 reading
+              themes, brightness slider, and font sizing) to eliminate eye
+              strain.
+            </p>
+          </article>
+
+          <article class="cs-card cs-card-alabaster">
+            <p class="cs-card-label">Enhancement 03</p>
+            <h4 class="cs-card-title">Reimagined Cards &amp; Communities</h4>
+            <p class="cs-card-body">
+              Redesigned swipeable quote cards with a Stack/Grid toggle,
+              category filtering, streamlined creation, and genre-based
+              communities (<em>Latest / Top</em> discussions) for social
+              discovery.
+            </p>
+          </article>
+
+          <article class="cs-card cs-card-alabaster">
+            <p class="cs-card-label">Enhancement 04</p>
+            <h4 class="cs-card-title">Habit-Building Engagement</h4>
+            <p class="cs-card-body">
+              Daily reading streaks, 30-day themed Challenges (<em>Read, Repeat,
+              Reward</em>), swipeable Celebrity Picks, and weekly activity stats
+              that reward consistency without cluttering the reading screen.
+            </p>
+          </article>
+        </div>
+
+        <!-- Architecture, Wireframes & Design System Visuals -->
+        <div class="cs-flow-header cs-reveal" style="margin-top: 3rem;">
+          <p class="cs-card-label">System &amp; Screens</p>
+          <h3 class="cs-sub-heading">Architecture, Wireframes &amp; Design System</h3>
+        </div>
+
+        <div class="cs-bento-2 cs-reveal">
+          <figure class="cs-media-figure">
+            <div
+              class="media-slot ratio-16-10"
+              data-src="../../images/case-study-03/user-flows-comparison.png"
+              data-fit="contain"
+              data-label="Current vs. Redesigned User Flow (5 Tabs → 4 Focused Pillars)"
+              data-ratio="16:10"
+              data-path="/images/case-study-03/user-flows-comparison.png"
+              data-lightbox="true"
+            >
+              <div class="media-slot-placeholder">
+                <span class="slot-ratio">16:10</span>
+                <p class="slot-label">Current vs. Redesigned User Flow (5 Tabs → 4 Focused Pillars)</p>
+                <p class="slot-path"><code>/images/case-study-03/user-flows-comparison.png</code></p>
+              </div>
+            </div>
+          </figure>
+
+          <figure class="cs-media-figure">
+            <div
+              class="media-slot ratio-16-10"
+              data-src="../../images/case-study-03/information-architecture.png"
+              data-fit="contain"
+              data-label="Redesigned Information Architecture"
+              data-ratio="16:10"
+              data-path="/images/case-study-03/information-architecture.png"
+              data-lightbox="true"
+            >
+              <div class="media-slot-placeholder">
+                <span class="slot-ratio">16:10</span>
+                <p class="slot-label">Redesigned Information Architecture</p>
+                <p class="slot-path"><code>/images/case-study-03/information-architecture.png</code></p>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <div class="cs-bento-3 cs-reveal">
+          <figure class="cs-media-figure cs-span-2">
+            <div
+              class="media-slot ratio-16-9"
+              data-src="../../images/case-study-03/hifi-wireframes.png"
+              data-fit="contain"
+              data-label="Hi-Fidelity Wireframes — Filters, Communities, Cards &amp; Audio Player"
+              data-ratio="16:9"
+              data-path="/images/case-study-03/hifi-wireframes.png"
+              data-lightbox="true"
+            >
+              <div class="media-slot-placeholder">
+                <span class="slot-ratio">16:9</span>
+                <p class="slot-label">Hi-Fidelity Wireframes — Filters, Communities, Cards &amp; Audio Player</p>
+                <p class="slot-path"><code>/images/case-study-03/hifi-wireframes.png</code></p>
+              </div>
+            </div>
+          </figure>
+
+          <figure class="cs-media-figure">
+            <div
+              class="media-slot ratio-4-5"
+              data-src="../../images/case-study-03/design-system-palette.png"
+              data-fit="contain"
+              data-label="Design System — Midnight Blue (#102A43), Soft Pastel Yellow (#FEF6D9), Golden Orange (#FFB046) &amp; Roboto Scale"
+              data-ratio="4:5"
+              data-path="/images/case-study-03/design-system-palette.png"
+              data-lightbox="true"
+            >
+              <div class="media-slot-placeholder">
+                <span class="slot-ratio">4:5</span>
+                <p class="slot-label">Design System — Midnight Blue, Pastel Yellow, Golden Orange &amp; Roboto</p>
+                <p class="slot-path"><code>/images/case-study-03/design-system-palette.png</code></p>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <div class="cs-bento-2 cs-reveal">
+          <figure class="cs-media-figure">
+            <div
+              class="media-slot ratio-16-10"
+              data-src="../../images/case-study-03/design-system-components.png"
+              data-fit="contain"
+              data-label="Component Library, Iconography, Spacing &amp; Elevation Tokens"
+              data-ratio="16:10"
+              data-path="/images/case-study-03/design-system-components.png"
+              data-lightbox="true"
+            >
+              <div class="media-slot-placeholder">
+                <span class="slot-ratio">16:10</span>
+                <p class="slot-label">Component Library, Iconography, Spacing &amp; Elevation Tokens</p>
+                <p class="slot-path"><code>/images/case-study-03/design-system-components.png</code></p>
+              </div>
+            </div>
+          </figure>
+
+          <figure class="cs-media-figure">
+            <div
+              class="media-slot ratio-16-10"
+              data-src="../../images/case-study-03/final-ui-annotated.png"
+              data-fit="contain"
+              data-label="Annotated Final UI — Audio Sync, Customization Drawer &amp; Reader Communities"
+              data-ratio="16:10"
+              data-path="/images/case-study-03/final-ui-annotated.png"
+              data-lightbox="true"
+            >
+              <div class="media-slot-placeholder">
+                <span class="slot-ratio">16:10</span>
+                <p class="slot-label">Annotated Final UI — Audio Sync, Customization Drawer &amp; Reader Communities</p>
+                <p class="slot-path"><code>/images/case-study-03/final-ui-annotated.png</code></p>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <!-- ======================================================
+             BEFORE & AFTER UI COMPARISON (Asymmetric Bento Grid)
+             ====================================================== -->
+        <div class="ba-section-header cs-reveal">
+          <p class="eyebrow">Visual Transformation</p>
+          <h3 class="cs-sub-heading">Before &amp; After: What Actually Changed</h3>
+        </div>
+
+        <div class="ba-grid">
+          <!-- Card 01 (Wide Anchor — Full Width) -->
+          <article class="ba-card ba-span-2 cs-reveal">
+            <div class="ba-visual-split">
+              <div class="ba-pane ba-pane-before">
+                <span class="ba-pill ba-pill-before">Before</span>
+                <div
+                  class="media-slot ratio-4-3"
+                  data-src="../../images/case-study-03/ba-home-before.png"
+                  data-fit="contain"
+                  data-label="Old InstaRead Home &amp; 5-Tab Navigation"
+                  data-ratio="4:3"
+                  data-path="/images/case-study-03/ba-home-before.png"
+                  data-lightbox="true"
+                >
+                  <div class="media-slot-placeholder">
+                    <span class="slot-ratio">4:3</span>
+                    <p class="slot-label">Old InstaRead Home &amp; 5-Tab Navigation</p>
+                    <p class="slot-path"><code>/images/case-study-03/ba-home-before.png</code></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ba-pane ba-pane-after">
+                <span class="ba-pill ba-pill-after">After</span>
+                <div
+                  class="media-slot ratio-4-3"
+                  data-src="../../images/case-study-03/ba-home-after.png"
+                  data-fit="contain"
+                  data-label="Redesigned For You Home, Streak Bar &amp; 4-Tab Nav"
+                  data-ratio="4:3"
+                  data-path="/images/case-study-03/ba-home-after.png"
+                  data-lightbox="true"
+                >
+                  <div class="media-slot-placeholder">
+                    <span class="slot-ratio">4:3</span>
+                    <p class="slot-label">Redesigned For You Home, Streak Bar &amp; 4-Tab Nav</p>
+                    <p class="slot-path"><code>/images/case-study-03/ba-home-after.png</code></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ba-body">
+              <p class="cs-card-label">01 · Home &amp; Navigation</p>
+              <div class="ba-compare-text">
+                <div>
+                  <span class="ba-mini-label">Before</span>
+                  <p>5 fragmented tabs (Discover, Library, Cards, Search, Profile), low contrast, and buried “Continue Reading” access.</p>
+                </div>
+                <div>
+                  <span class="ba-mini-label">After</span>
+                  <p>4 focused tabs (For You, Explore, Cards, Activity), high-contrast Midnight Blue (#102A43) UI, upfront streak bar, and persistent Play Bar.</p>
+                </div>
+              </div>
+              <p class="ba-shift"><strong>UX Shift:</strong> Cuts navigation clutter and brings daily reading habits directly to the surface.</p>
+            </div>
+          </article>
+
+          <!-- Card 02 (Side-by-Side Half) -->
+          <article class="ba-card cs-reveal">
+            <div class="ba-visual-split">
+              <div class="ba-pane ba-pane-before">
+                <span class="ba-pill ba-pill-before">Before</span>
+                <div
+                  class="media-slot ratio-3-4"
+                  data-src="../../images/case-study-03/ba-player-before.png"
+                  data-fit="contain"
+                  data-label="Old Reader &amp; Audio Screen"
+                  data-ratio="3:4"
+                  data-path="/images/case-study-03/ba-player-before.png"
+                  data-lightbox="true"
+                >
+                  <div class="media-slot-placeholder">
+                    <span class="slot-ratio">3:4</span>
+                    <p class="slot-label">Old Reader &amp; Audio Screen</p>
+                    <p class="slot-path"><code>/images/case-study-03/ba-player-before.png</code></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ba-pane ba-pane-after">
+                <span class="ba-pill ba-pill-after">After</span>
+                <div
+                  class="media-slot ratio-3-4"
+                  data-src="../../images/case-study-03/ba-player-after.png"
+                  data-fit="contain"
+                  data-label="Redesigned Audio Sync Player &amp; Customization Drawer"
+                  data-ratio="3:4"
+                  data-path="/images/case-study-03/ba-player-after.png"
+                  data-lightbox="true"
+                >
+                  <div class="media-slot-placeholder">
+                    <span class="slot-ratio">3:4</span>
+                    <p class="slot-label">Redesigned Audio Sync Player &amp; Drawer</p>
+                    <p class="slot-path"><code>/images/case-study-03/ba-player-after.png</code></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ba-body">
+              <p class="cs-card-label">02 · Read &amp; Listen Player</p>
+              <div class="ba-compare-text ba-compare-stack">
+                <div>
+                  <span class="ba-mini-label">Before</span>
+                  <p>Flat, unengaging audio playback with low-contrast text and no brightness controls.</p>
+                </div>
+                <div>
+                  <span class="ba-mini-label">After</span>
+                  <p>One-tap Read / Listen toggle, word-by-word Audio Sync highlighting, larger Play Bar with speed controls, and a theme/brightness/font drawer.</p>
+                </div>
+              </div>
+              <p class="ba-shift"><strong>UX Shift:</strong> Eliminates eye strain and turns passive audio into an active, adaptable experience.</p>
+            </div>
+          </article>
+
+          <!-- Card 03 (Side-by-Side Half) -->
+          <article class="ba-card cs-reveal" style="--delay: 70ms;">
+            <div class="ba-visual-split">
+              <div class="ba-pane ba-pane-before">
+                <span class="ba-pill ba-pill-before">Before</span>
+                <div
+                  class="media-slot ratio-3-4"
+                  data-src="../../images/case-study-03/ba-cards-before.png"
+                  data-fit="contain"
+                  data-label="Old Cards Screen"
+                  data-ratio="3:4"
+                  data-path="/images/case-study-03/ba-cards-before.png"
+                  data-lightbox="true"
+                >
+                  <div class="media-slot-placeholder">
+                    <span class="slot-ratio">3:4</span>
+                    <p class="slot-label">Old Cards Screen</p>
+                    <p class="slot-path"><code>/images/case-study-03/ba-cards-before.png</code></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ba-pane ba-pane-after">
+                <span class="ba-pill ba-pill-after">After</span>
+                <div
+                  class="media-slot ratio-3-4"
+                  data-src="../../images/case-study-03/ba-cards-after.png"
+                  data-fit="contain"
+                  data-label="Redesigned Swipeable Cards &amp; Cliff Notes Community"
+                  data-ratio="3:4"
+                  data-path="/images/case-study-03/ba-cards-after.png"
+                  data-lightbox="true"
+                >
+                  <div class="media-slot-placeholder">
+                    <span class="slot-ratio">3:4</span>
+                    <p class="slot-label">Redesigned Cards &amp; Community</p>
+                    <p class="slot-path"><code>/images/case-study-03/ba-cards-after.png</code></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ba-body">
+              <p class="cs-card-label">03 · Cards &amp; Discovery</p>
+              <div class="ba-compare-text ba-compare-stack">
+                <div>
+                  <span class="ba-mini-label">Before</span>
+                  <p>Unintuitive Cards layout burdened by a 13-step card creation flow and minimal social engagement.</p>
+                </div>
+                <div>
+                  <span class="ba-mini-label">After</span>
+                  <p>Swipeable quote cards with Stack/Grid toggle, category filters, streamlined creation, and genre-based Communities.</p>
+                </div>
+              </div>
+              <p class="ba-shift"><strong>UX Shift:</strong> Transforms a frustrating feature into effortless social discovery.</p>
+            </div>
+          </article>
+
+          <!-- Card 04 (Wide Anchor — Full Width) -->
+          <article class="ba-card ba-span-2 cs-reveal">
+            <div class="ba-visual-split">
+              <div class="ba-pane ba-pane-before">
+                <span class="ba-pill ba-pill-before">Before</span>
+                <div
+                  class="media-slot ratio-4-3"
+                  data-src="../../images/case-study-03/ba-onboarding-before.png"
+                  data-fit="contain"
+                  data-label="Old Generic Sign-Up Flow"
+                  data-ratio="4:3"
+                  data-path="/images/case-study-03/ba-onboarding-before.png"
+                  data-lightbox="true"
+                >
+                  <div class="media-slot-placeholder">
+                    <span class="slot-ratio">4:3</span>
+                    <p class="slot-label">Old Generic Sign-Up Flow</p>
+                    <p class="slot-path"><code>/images/case-study-03/ba-onboarding-before.png</code></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ba-pane ba-pane-after">
+                <span class="ba-pill ba-pill-after">After</span>
+                <div
+                  class="media-slot ratio-4-3"
+                  data-src="../../images/case-study-03/ba-onboarding-after.png"
+                  data-fit="contain"
+                  data-label="Redesigned Interest-Bubble Personalization"
+                  data-ratio="4:3"
+                  data-path="/images/case-study-03/ba-onboarding-after.png"
+                  data-lightbox="true"
+                >
+                  <div class="media-slot-placeholder">
+                    <span class="slot-ratio">4:3</span>
+                    <p class="slot-label">Redesigned Interest-Bubble Personalization</p>
+                    <p class="slot-path"><code>/images/case-study-03/ba-onboarding-after.png</code></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ba-body">
+              <p class="cs-card-label">04 · Onboarding Flow</p>
+              <div class="ba-compare-text">
+                <div>
+                  <span class="ba-mini-label">Before</span>
+                  <p>Generic sign-up screen dropping users directly into an unpersonalized Discover feed.</p>
+                </div>
+                <div>
+                  <span class="ba-mini-label">After</span>
+                  <p>Interactive interest-bubble selection right after sign-up that immediately tailors the For You home screen.</p>
+                </div>
+              </div>
+              <p class="ba-shift"><strong>UX Shift:</strong> Delivers relevant 15-minute reads from the very first session.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 03 — PROTOTYPING, REFLECTIONS & FUTURE SCOPE
+         ====================================================== -->
+    <section id="reflections" class="cs-section">
+      <div class="cs-container">
+        <div class="cs-section-header cs-reveal">
+          <p class="eyebrow">03 / Prototyping &amp; Reflections</p>
+          <h2 class="cs-section-title">
+            Bringing the 1-week redesign to life in Figma.
+          </h2>
+        </div>
+
+        <div class="cs-prose cs-reveal">
+          <p class="cs-body-lead">
+            Within our 1-week sprint, Srija and I translated the design system
+            into a clickable Figma prototype covering personalized onboarding,
+            home discovery, switching seamlessly between synced reading and
+            audio playback, exploring swipeable Cards, joining Communities, and
+            tracking daily reading activity.
+          </p>
+        </div>
+
+        <div class="cs-bento-2 cs-reveal">
+          <article class="cs-card cs-card-alabaster">
+            <p class="cs-card-label">Card 1 — Learnings</p>
+            <h3 class="cs-card-title">Key Takeaways from a 1-Week Sprint</h3>
+            <ul class="cs-list">
+              <li>
+                <strong>Subtracting creates calm:</strong> Trimming navigation
+                from 5 cluttered tabs to 4 focused spaces—and streamlining card
+                creation—made the app feel faster before we even touched visual
+                polish.
+              </li>
+              <li>
+                <strong>Accessibility is emotional comfort:</strong> Giving
+                readers direct control over brightness, background themes, font
+                size, and synced audio turns a utility app into a calm reading
+                sanctuary.
+              </li>
+            </ul>
+          </article>
+
+          <article class="cs-card cs-card-alabaster">
+            <p class="cs-card-label">Card 2 — Roadmap</p>
+            <h3 class="cs-card-title">Potential Enhancements for Later Versions</h3>
+            <ul class="cs-list">
+              <li>
+                <strong>AI-Powered Personalization:</strong> Smarter book
+                recommendations and a Smart Reading Assistant for tailored
+                takeaways.
+              </li>
+              <li>
+                <strong>Audio &amp; Language Expansion:</strong> Multi-language
+                summaries plus customizable audio voices, accents, and tones.
+              </li>
+              <li>
+                <strong>Connected Ecosystem:</strong> Advanced reading analytics
+                alongside wearable and smart-assistant integration for
+                hands-free listening.
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Bottom Prototype CTA Bar -->
+        <div class="cs-live-bar cs-reveal">
+          <p class="cs-live-bar-copy">Want to click through the full redesign?</p>
+          <a
+            class="btn btn-dark"
+            data-figma-link
+            href="https://www.figma.com/proto/BniCkFRM1ulHZ7Fp1hwQX5?content-scaling=fixed&kind=proto&node-id=2140-23751&page-id=1959%3A6043&scaling=scale-down&starting-point-node-id=2140%3A23751&fuid=1292308537771690640"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Open Interactive Figma Prototype</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Study Pagination -->
+    <nav class="cs-pagination" aria-label="Case study pagination">
+      <div class="cs-container cs-pagination-3">
+        <a class="cs-page-link" href="../mark8-ads/index.html">
+          <span class="cs-page-meta">Previous</span>
+          <span class="cs-page-title">← 02 Mark8 Ads</span>
+        </a>
+
+        <a class="cs-page-all" href="../../index.html#work">All Work</a>
+
+        <a class="cs-page-link cs-page-next" href="../../index.html#work">
+          <span class="cs-page-meta">Next Case Study</span>
+          <span class="cs-page-title">04 · Frame →</span>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <!-- Reuse Existing Portfolio Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-top reveal">
+        <p class="eyebrow">03 / Contact</p>
+        <h2 class="footer-title">
+          Let’s make something<br class="desktop-br" />
+          thoughtful together.
+        </h2>
+        <div class="footer-actions">
+          <button
+            type="button"
+            class="btn btn-dark btn-lg copy-trigger"
+            id="footer-copy-btn"
+            data-email="hello.deepanshuxd@gmail.com"
+          >
+            <span class="copy-label">Copy Email</span>
+          </button>
+          <a class="footer-email-link" href="mailto:hello.deepanshuxd@gmail.com">
+            hello.deepanshuxd@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 Deepanshu N. Goswami</p>
+        <nav class="footer-links" aria-label="Social and external links">
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer">Dribbble</a>
+          <a href="https://www.behance.net" target="_blank" rel="noopener noreferrer">Behance</a>
+          <a href="#" target="_blank" rel="noopener noreferrer">Resume</a>
+          <a href="mailto:hello.deepanshuxd@gmail.com">Email</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Click-to-Expand Lightbox Modal -->
+  <div
+    class="lightbox"
+    id="media-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Expanded image view"
+    hidden
+  >
+    <button
+      type="button"
+      class="lightbox-close"
+      id="lightbox-close"
+      aria-label="Close expanded view"
+    >
+      Close ✕
+    </button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <span class="sr-only" id="copy-announce" role="status" aria-live="polite"></span>
+  <script src="instaread.js"></script>
+  <script src="../whatsapp-salon-finder/case-study.js"></script>
+</body>
+</html>
