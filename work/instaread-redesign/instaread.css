@@ -12,6 +12,192 @@
   cursor: pointer;
 }
 
+/* ==========================================================
+   NATIVE COMPETITIVE ANALYSIS TABLE (Warm Editorial Bento)
+   ========================================================== */
+.ca-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.ca-header {
+  padding: clamp(1.35rem, 3vw, 1.85rem) clamp(1.35rem, 3vw, 2rem) 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.ca-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.ca-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ca-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.ca-table thead th {
+  padding: 1.1rem 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  border-bottom: 1px solid var(--border);
+  vertical-align: bottom;
+}
+
+.ca-table thead th.ca-col-feature {
+  width: 24%;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+
+.ca-col-app {
+  width: 25.33%;
+}
+
+.ca-col-focus {
+  background: rgba(228, 221, 208, 0.45);
+}
+
+.ca-focus-head {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ca-focus-badge {
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+}
+
+.ca-table tbody tr {
+  transition: background-color 0.25s var(--ease-editorial);
+}
+
+.ca-table tbody tr:hover {
+  background: rgba(24, 23, 21, 0.025);
+}
+
+.ca-table tbody th,
+.ca-table tbody td {
+  padding: 0.95rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.ca-table tbody tr:last-child th,
+.ca-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ca-table tbody th[scope="row"] {
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.ca-info {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--taupe);
+  text-align: left;
+  vertical-align: top;
+}
+
+.ca-metric {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.ca-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ca-yes {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.ca-no {
+  background: var(--bg);
+  color: rgba(24, 23, 21, 0.35);
+}
+
+.ca-takeaway {
+  padding: 1rem clamp(1.35rem, 3vw, 2rem);
+  border-top: 1px solid var(--border);
+  background: rgba(242, 236, 225, 0.45);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--taupe);
+}
+
+.ca-takeaway em {
+  color: var(--ink);
+  font-weight: 600;
+  font-style: normal;
+}
+
+/* Sticky first column on narrow mobile viewports */
+@media (max-width: 720px) {
+  .ca-table thead th.ca-col-feature,
+  .ca-table tbody th[scope="row"] {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--surface);
+    box-shadow: 1px 0 0 var(--border);
+  }
+
+  .ca-table tbody tr:hover th[scope="row"] {
+    background: #f6f3ee;
+  }
+}
+
 /* 4-Pillar IA Bento Strip */
 .ir-pillars-grid {
   display: grid;

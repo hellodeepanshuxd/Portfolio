@@ -244,44 +244,126 @@
           </article>
         </div>
 
-        <!-- Research Visuals -->
-        <div class="cs-bento-2 cs-reveal">
-          <figure class="cs-media-figure">
-            <div
-              class="media-slot ratio-16-10"
-              data-src="../../images/case-study-03/competitive-analysis.png"
-              data-fit="contain"
-              data-label="Competitive Analysis — Blinkist vs. Headway vs. InstaRead"
-              data-ratio="16:10"
-              data-path="/images/case-study-03/competitive-analysis.png"
-              data-lightbox="true"
-            >
-              <div class="media-slot-placeholder">
-                <span class="slot-ratio">16:10</span>
-                <p class="slot-label">Competitive Analysis — Blinkist vs. Headway vs. InstaRead</p>
-                <p class="slot-path"><code>/images/case-study-03/competitive-analysis.png</code></p>
-              </div>
-            </div>
-          </figure>
+        <!-- Competitive Analysis Table (Full-Width Bento Card) -->
+        <div class="ca-card cs-reveal">
+          <div class="ca-header">
+            <p class="cs-card-label">Competitive Benchmark</p>
+            <h3 class="ca-title">Blinkist vs. Headway vs. InstaRead</h3>
+          </div>
 
-          <figure class="cs-media-figure">
-            <div
-              class="media-slot ratio-16-10"
-              data-src="../../images/case-study-03/interview-insights-reviews.png"
-              data-fit="contain"
-              data-label="Interview Insights (4 Participants) &amp; App Store Review Audit"
-              data-ratio="16:10"
-              data-path="/images/case-study-03/interview-insights-reviews.png"
-              data-lightbox="true"
-            >
-              <div class="media-slot-placeholder">
-                <span class="slot-ratio">16:10</span>
-                <p class="slot-label">Interview Insights (4 Participants) &amp; App Store Review Audit</p>
-                <p class="slot-path"><code>/images/case-study-03/interview-insights-reviews.png</code></p>
-              </div>
-            </div>
-          </figure>
+          <div class="ca-table-scroll">
+            <table class="ca-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="ca-col-feature">Feature / Criteria</th>
+                  <th scope="col" class="ca-col-app">Blinkist</th>
+                  <th scope="col" class="ca-col-app">Headway</th>
+                  <th scope="col" class="ca-col-app ca-col-focus">
+                    <span class="ca-focus-head">
+                      <span>InstaRead</span>
+                      <span class="ca-focus-badge">Focus App</span>
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Company Info</th>
+                  <td class="ca-info">
+                    A subscription service that summarizes nonfiction books and podcasts into short audio clips and reading summaries.
+                  </td>
+                  <td class="ca-info">
+                    Provides concise summaries of non-fiction books
+                  </td>
+                  <td class="ca-info ca-col-focus">
+                    Read or listen to summaries from fiction and non-fiction books
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Number of Downloads</th>
+                  <td><span class="ca-metric">26M+</span></td>
+                  <td><span class="ca-metric">40M+</span></td>
+                  <td class="ca-col-focus"><span class="ca-metric">100K+</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Streak</th>
+                  <td><span class="ca-badge ca-no" role="img" aria-label="Not available">×</span></td>
+                  <td><span class="ca-badge ca-yes" role="img" aria-label="Available">✓</span></td>
+                  <td class="ca-col-focus"><span class="ca-badge ca-no" role="img" aria-label="Not available">×</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Challenges</th>
+                  <td><span class="ca-badge ca-no" role="img" aria-label="Not available">×</span></td>
+                  <td><span class="ca-badge ca-no" role="img" aria-label="Not available">×</span></td>
+                  <td class="ca-col-focus"><span class="ca-badge ca-no" role="img" aria-label="Not available">×</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Highlight</th>
+                  <td><span class="ca-badge ca-yes" role="img" aria-label="Available">✓</span></td>
+                  <td><span class="ca-badge ca-yes" role="img" aria-label="Available">✓</span></td>
+                  <td class="ca-col-focus"><span class="ca-badge ca-no" role="img" aria-label="Not available">×</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Community</th>
+                  <td><span class="ca-badge ca-no" role="img" aria-label="Not available">×</span></td>
+                  <td><span class="ca-badge ca-no" role="img" aria-label="Not available">×</span></td>
+                  <td class="ca-col-focus"><span class="ca-badge ca-no" role="img" aria-label="Not available">×</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Cards</th>
+                  <td><span class="ca-badge ca-no" role="img" aria-label="Not available">×</span></td>
+                  <td><span class="ca-badge ca-yes" role="img" aria-label="Available">✓</span></td>
+                  <td class="ca-col-focus"><span class="ca-badge ca-yes" role="img" aria-label="Available">✓</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Shorts</th>
+                  <td><span class="ca-badge ca-yes" role="img" aria-label="Available">✓</span></td>
+                  <td><span class="ca-badge ca-no" role="img" aria-label="Not available">×</span></td>
+                  <td class="ca-col-focus"><span class="ca-badge ca-no" role="img" aria-label="Not available">×</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Celebrity picks</th>
+                  <td><span class="ca-badge ca-no" role="img" aria-label="Not available">×</span></td>
+                  <td><span class="ca-badge ca-no" role="img" aria-label="Not available">×</span></td>
+                  <td class="ca-col-focus"><span class="ca-badge ca-no" role="img" aria-label="Not available">×</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Achievements</th>
+                  <td><span class="ca-badge ca-no" role="img" aria-label="Not available">×</span></td>
+                  <td><span class="ca-badge ca-yes" role="img" aria-label="Available">✓</span></td>
+                  <td class="ca-col-focus"><span class="ca-badge ca-no" role="img" aria-label="Not available">×</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="ca-takeaway">
+            <em>Key Takeaway:</em> While Blinkist and Headway lead in downloads
+            and habit mechanics, none of the three apps offered Challenges,
+            Community, or Celebrity Picks—highlighting clear white space for our
+            redesign.
+          </p>
         </div>
+
+        <!-- Remaining Research Visuals -->
+        <figure class="cs-media-figure cs-reveal">
+          <div
+            class="media-slot ratio-16-9"
+            data-src="../../images/case-study-03/interview-insights-reviews.png"
+            data-fit="contain"
+            data-label="Interview Insights (4 Participants) &amp; App Store Review Audit"
+            data-ratio="16:9"
+            data-path="/images/case-study-03/interview-insights-reviews.png"
+            data-lightbox="true"
+          >
+            <div class="media-slot-placeholder">
+              <span class="slot-ratio">16:9</span>
+              <p class="slot-label">Interview Insights (4 Participants) &amp; App Store Review Audit</p>
+              <p class="slot-path"><code>/images/case-study-03/interview-insights-reviews.png</code></p>
+            </div>
+          </div>
+          <figcaption class="media-caption">Key themes distilled from 4 user interviews and app store reviews.</figcaption>
+        </figure>
 
         <figure class="cs-media-figure cs-reveal">
           <div
