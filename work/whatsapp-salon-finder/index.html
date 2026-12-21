@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta AI Salon Finder on WhatsApp — Case Study 01 · Deepanshu N. Goswami</title>
+  <meta
+    name="description"
+    content="Designing a voice-led salon booking layer on WhatsApp to help independent women salon owners stop losing clients to missed calls while making neighbourhood beauty discovery effortless."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="case-study.css" />
+</head>
+<body class="cs-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Minimal Sticky Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="cs-back-link" href="../../index.html#work">
+        <span aria-hidden="true">←</span>
+        <span>Back to Work</span>
+      </a>
+
+      <div class="status-pill" aria-label="Case study identifier">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Case Study 01 · 2026</span>
+      </div>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="../../index.html#about">About</a>
+        <a href="../../index.html#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <!-- ======================================================
+         HERO SECTION
+         ====================================================== -->
+    <section class="cs-hero">
+      <div class="cs-container">
+        <div class="cs-hero-copy cs-reveal">
+          <p class="eyebrow">Case Study 01 — Service &amp; Interaction Design</p>
+          <h1 class="cs-title">
+            Designing a Voice-Led Salon Booking Layer on WhatsApp
+          </h1>
+          <p class="cs-hook">
+            Helping independent women salon owners stop losing clients to missed
+            calls—while making neighbourhood beauty discovery effortless and
+            transparent.
+          </p>
+        </div>
+
+        <!-- Hero Visual Placeholder (16:9 Wide Showcase) -->
+        <figure class="cs-media-figure cs-reveal" style="--delay: 60ms;">
+          <div
+            class="media-slot ratio-16-9"
+            data-src="../../images/case-study-01/hero-mockup.png"
+            data-fit="cover"
+            data-label="Hero Image — Side-by-Side WhatsApp Customer View &amp; Salon Owner View Mockup"
+            data-ratio="16:9"
+            data-path="/images/case-study-01/hero-mockup.png"
+            data-lightbox="true"
+          >
+            <div class="media-slot-placeholder">
+              <span class="slot-ratio">16:9</span>
+              <p class="slot-label">Hero Image — Side-by-Side WhatsApp Customer View &amp; Salon Owner View Mockup</p>
+              <p class="slot-path"><code>/images/case-study-01/hero-mockup.png</code></p>
+            </div>
+          </div>
+        </figure>
+
+        <!-- Metadata Bento Strip (4-col desktop, 2x2 mobile) -->
+        <div class="cs-meta-grid cs-reveal" style="--delay: 90ms;">
+          <div class="cs-meta-card">
+            <p class="cs-meta-label">Role</p>
+            <p class="cs-meta-value">Service &amp; Interaction Designer (with Yashaswi Sharma)</p>
+          </div>
+          <div class="cs-meta-card">
+            <p class="cs-meta-label">Duration</p>
+            <p class="cs-meta-value">2 Weeks (Sept 2026)</p>
+          </div>
+          <div class="cs-meta-card">
+            <p class="cs-meta-label">Context</p>
+            <p class="cs-meta-value">Academic Service Design Project — SOD Doon University</p>
+          </div>
+          <div class="cs-meta-card">
+            <p class="cs-meta-label">Method</p>
+            <p class="cs-meta-value">Double Diamond (Discover → Define → Develop → Deliver)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 01 — THE PROBLEM
+         ====================================================== -->
+    <section id="problem" class="cs-section">
+      <div class="cs-container">
+        <div class="cs-section-header cs-reveal">
+          <p class="eyebrow">01 / The Problem</p>
+          <h2 class="cs-section-title">
+            From a booking friction assumption to a two-sided human reality.
+          </h2>
+        </div>
+
+        <div class="cs-prose cs-reveal">
+          <p class="cs-body-lead">
+            Initially, we assumed the core issue was purely about customers
+            struggling to pick the right beauty service and align expectations
+            before sitting in the chair.
+          </p>
+        </div>
+
+        <!-- Two-Column Field Research Bento Comparison -->
+        <div class="cs-bento-2 cs-reveal">
+          <article class="cs-card cs-card-alabaster">
+            <p class="cs-card-label">Card A — Field Finding</p>
+            <h3 class="cs-card-title">The Salon Owner’s Reality</h3>
+            <p class="cs-card-body">
+              Independent, home-based women beauticians in the Doon University
+              neighbourhood constantly juggle household duties, childcare, and
+              walk-in clients. Relying solely on phone calls and scattered
+              WhatsApp chats means every missed call during a busy shift or
+              festive rush is a lost client—and they lack the budget or tech
+              infrastructure for standalone websites or apps.
+            </p>
+          </article>
+
+          <article class="cs-card cs-card-alabaster">
+            <p class="cs-card-label">Card B — Field Finding</p>
+            <h3 class="cs-card-title">The Customer’s Reality</h3>
+            <p class="cs-card-body">
+              Local clients prefer neighbourhood parlours for fair pricing,
+              personal trust, and convenience—yet struggle to transparently
+              discover services, compare options within their budget, and book
+              appointments without frustrating back-and-forth calls.
+            </p>
+          </article>
+        </div>
+
+        <!-- Reframed Problem Statement Callout -->
+        <blockquote class="cs-callout cs-reveal">
+          <p class="cs-callout-label">Reframed How Might We</p>
+          <p class="cs-callout-quote">
+            “How might we create an affordable, conversational service layer
+            that democratizes client onboarding for independent women salon
+            owners while simplifying decision-making for everyday customers?”
+          </p>
+        </blockquote>
+
+        <!-- Research & Empathy Visuals — Apple-Style Bento Grid -->
+        <div class="cs-bento-3 cs-reveal">
+          <figure class="cs-media-figure cs-span-2">
+            <div
+              class="media-slot ratio-16-9"
+              data-src="../../images/case-study-01/journey-map.png"
+              data-fit="contain"
+              data-label="As-Is Daily Journey Map — Neighbourhood Beautician (Highlighting Afternoon &amp; Evening Burnout)"
+              data-ratio="16:9"
+              data-path="/images/case-study-01/journey-map.png"
+              data-lightbox="true"
+            >
+              <div class="media-slot-placeholder">
+                <span class="slot-ratio">16:9 · Diagram</span>
+                <p class="slot-label">As-Is Daily Journey Map — Neighbourhood Beautician (Highlighting Afternoon &amp; Evening Burnout)</p>
+                <p class="slot-path"><code>/images/case-study-01/journey-map.png</code></p>
+              </div>
+            </div>
+            <figcaption class="media-caption">As-is daily journey highlighting missed calls and afternoon/evening burnout.</figcaption>
+          </figure>
+
+          <figure class="cs-media-figure">
+            <div
+              class="media-slot ratio-4-5"
+              data-src="../../images/case-study-01/field-interviews.png"
+              data-fit="cover"
+              data-label="On-Ground Field Research &amp; Local Salon Interviews"
+              data-ratio="4:5"
+              data-path="/images/case-study-01/field-interviews.png"
+              data-lightbox="true"
+            >
+              <div class="media-slot-placeholder">
+                <span class="slot-ratio">4:5</span>
+                <p class="slot-label">On-Ground Field Research &amp; Local Salon Interviews</p>
+                <p class="slot-path"><code>/images/case-study-01/field-interviews.png</code></p>
+              </div>
+            </div>
+            <figcaption class="media-caption">Contextual interviews around the Doon University neighbourhood.</figcaption>
+          </figure>
+        </div>
+
+        <!-- User Personas Pair -->
+        <div class="cs-bento-2 cs-reveal">
+          <article class="cs-persona-card">
+            <div
+              class="media-slot ratio-3-2"
+              data-src="../../images/case-study-01/persona-customer.png"
+              data-fit="cover"
+              data-label="Customer Persona — Aditi (27, Homemaker &amp; Crochet Artist, Dehradun)"
+              data-ratio="3:2"
+              data-path="/images/case-study-01/persona-customer.png"
+              data-lightbox="true"
+            >
+              <div class="media-slot-placeholder">
+                <span class="slot-ratio">3:2</span>
+                <p class="slot-label">Customer Persona — Aditi</p>
+                <p class="slot-path"><code>/images/case-study-01/persona-customer.png</code></p>
+              </div>
+            </div>
+            <div class="cs-persona-body">
+              <p class="cs-card-label">Customer Persona</p>
+              <h3 class="cs-card-title">Aditi · 27, Homemaker &amp; Crochet Artist</h3>
+              <p class="cs-persona-meta">Dehradun</p>
+              <p class="cs-persona-quote">“I need a budget-friendly hair spa near my home.”</p>
+            </div>
+          </article>
+
+          <article class="cs-persona-card">
+            <div
+              class="media-slot ratio-3-2"
+              data-src="../../images/case-study-01/persona-beautician.png"
+              data-fit="cover"
+              data-label="Salon Owner Persona — Priya (32, Salon Owner &amp; Beautician, Dehradun)"
+              data-ratio="3:2"
+              data-path="/images/case-study-01/persona-beautician.png"
+              data-lightbox="true"
+            >
+              <div class="media-slot-placeholder">
+                <span class="slot-ratio">3:2</span>
+                <p class="slot-label">Salon Owner Persona — Priya</p>
+                <p class="slot-path"><code>/images/case-study-01/persona-beautician.png</code></p>
+              </div>
+            </div>
+            <div class="cs-persona-body">
+              <p class="cs-card-label">Salon Owner Persona</p>
+              <h3 class="cs-card-title">Priya · 32, Salon Owner &amp; Beautician</h3>
+              <p class="cs-persona-meta">Dehradun</p>
+              <p class="cs-persona-quote">“I rely on WhatsApp and phone calls for all my bookings.”</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Affinity Synthesis Banner -->
+        <figure class="cs-media-figure cs-reveal">
+          <div
+            class="media-slot ratio-21-9"
+            data-src="../../images/case-study-01/affinity-map.png"
+            data-fit="contain"
+            data-label="Data Synthesis &amp; Affinity Mapping Board"
+            data-ratio="21:9"
+            data-path="/images/case-study-01/affinity-map.png"
+            data-lightbox="true"
+          >
+            <div class="media-slot-placeholder">
+              <span class="slot-ratio">21:9 · Diagram</span>
+              <p class="slot-label">Data Synthesis &amp; Affinity Mapping Board</p>
+              <p class="slot-path"><code>/images/case-study-01/affinity-map.png</code></p>
+            </div>
+          </div>
+          <figcaption class="media-caption">Affinity mapping synthesis translating interview notes into core opportunity themes.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 02 — HOW I SOLVED IT
+         ====================================================== -->
+    <section id="solution" class="cs-section">
+      <div class="cs-container">
+        <div class="cs-section-header cs-reveal">
+          <p class="eyebrow">02 / How I Solved It</p>
+          <h2 class="cs-section-title">
+            Meeting both sides where they already talk: WhatsApp + Meta AI.
+          </h2>
+        </div>
+
+        <!-- Strategic Decision: 2-Column Copy + DVF Image -->
+        <div class="cs-split cs-reveal">
+          <div class="cs-split-copy">
+            <p class="cs-card-label">Strategic Decision</p>
+            <p class="cs-body-lead">
+              Rather than forcing price-sensitive customers and busy salon
+              owners to download and learn a brand-new app, we evaluated our
+              technology and spatial ideas through Desirability, Viability, and
+              Feasibility (DVF).
+            </p>
+            <p class="cs-card-body">
+              AI Consultation, an AI Assistant, and Smart Booking emerged as the
+              strongest intersection—embedding a zero-learning-curve service
+              layer directly inside WhatsApp.
+            </p>
+          </div>
+
+          <figure class="cs-media-figure">
+            <div
+              class="media-slot ratio-4-3"
+              data-src="../../images/case-study-01/dvf-ideation.png"
+              data-fit="contain"
+              data-label="Ideation &amp; DVF Filtering Matrix (Desirable · Viable · Feasible)"
+              data-ratio="4:3"
+              data-path="/images/case-study-01/dvf-ideation.png"
+              data-lightbox="true"
+            >
+              <div class="media-slot-placeholder">
+                <span class="slot-ratio">4:3 · Matrix</span>
+                <p class="slot-label">Ideation &amp; DVF Filtering Matrix (Desirable · Viable · Feasible)</p>
+                <p class="slot-path"><code>/images/case-study-01/dvf-ideation.png</code></p>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <!-- 5-Step Service Experience Flow -->
+        <div class="cs-flow-header cs-reveal">
+          <p class="cs-card-label">End-to-End Flow</p>
+          <h3 class="cs-sub-heading">The 5-Step Service Experience</h3>
+        </div>
+
+        <div class="cs-steps-grid cs-reveal">
+          <article class="cs-step-card">
+            <span class="cs-step-num">01</span>
+            <h4 class="cs-step-title">Entry &amp; Location</h4>
+            <div class="cs-step-block">
+              <p class="cs-step-role">Customer</p>
+              <p>Opens Meta AI on WhatsApp, selects <code>Salons</code>, and shares live location.</p>
+            </div>
+            <div class="cs-step-block">
+              <p class="cs-step-role">Behind the Scenes</p>
+              <p>Maps nearby verified neighbourhood salons.</p>
+            </div>
+          </article>
+
+          <article class="cs-step-card">
+            <span class="cs-step-num">02</span>
+            <h4 class="cs-step-title">Voice Consultation</h4>
+            <div class="cs-step-block">
+              <p class="cs-step-role">Customer</p>
+              <p>Sends a quick voice note (<em>“Hair spa for frizzy hair under ₹500 near me”</em>).</p>
+            </div>
+            <div class="cs-step-block">
+              <p class="cs-step-role">Behind the Scenes</p>
+              <p>Whisper transcribes and Meta AI analyzes intent and budget.</p>
+            </div>
+          </article>
+
+          <article class="cs-step-card">
+            <span class="cs-step-num">03</span>
+            <h4 class="cs-step-title">Compare Options</h4>
+            <div class="cs-step-block">
+              <p class="cs-step-role">Customer</p>
+              <p>Listens to an empathetic AI voice reply and browses the Top 3 local parlours in a clean Bottom Sheet.</p>
+            </div>
+            <div class="cs-step-block">
+              <p class="cs-step-role">Behind the Scenes</p>
+              <p>Pulls local salon profiles and catalogues dynamically.</p>
+            </div>
+          </article>
+
+          <article class="cs-step-card">
+            <span class="cs-step-num">04</span>
+            <h4 class="cs-step-title">Frictionless Booking</h4>
+            <div class="cs-step-block">
+              <p class="cs-step-role">Customer</p>
+              <p>Reviews the salon’s WhatsApp Catalogue and taps <code>Request to Book</code>.</p>
+            </div>
+            <div class="cs-step-block">
+              <p class="cs-step-role">Behind the Scenes</p>
+              <p>Pings the salon owner with quick replies (<code>Accept</code> / <code>Suggest</code>)—zero interrupted calls.</p>
+            </div>
+          </article>
+
+          <article class="cs-step-card">
+            <span class="cs-step-num">05</span>
+            <h4 class="cs-step-title">Confirmation</h4>
+            <div class="cs-step-block">
+              <p class="cs-step-role">Customer</p>
+              <p>Receives a clear WhatsApp confirmation card.</p>
+            </div>
+            <div class="cs-step-block">
+              <p class="cs-step-role">Behind the Scenes</p>
+              <p>Logs the confirmed slot automatically in the salon owner’s calendar.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Blueprint & UI Showcase -->
+        <figure class="cs-media-figure cs-reveal">
+          <div
+            class="media-slot ratio-16-9"
+            data-src="../../images/case-study-01/service-blueprint.png"
+            data-fit="contain"
+            data-label="End-to-End Service Blueprint — Meta AI Salon Finder &amp; Booking"
+            data-ratio="16:9"
+            data-path="/images/case-study-01/service-blueprint.png"
+            data-lightbox="true"
+          >
+            <div class="media-slot-placeholder">
+              <span class="slot-ratio">16:9 · Blueprint (Click to Zoom)</span>
+              <p class="slot-label">End-to-End Service Blueprint — Meta AI Salon Finder &amp; Booking</p>
+              <p class="slot-path"><code>/images/case-study-01/service-blueprint.png</code></p>
+            </div>
+          </div>
+          <figcaption class="media-caption">Full frontstage and backstage service blueprint spanning both user roles.</figcaption>
+        </figure>
+
+        <div class="cs-bento-2 cs-reveal">
+          <figure class="cs-media-figure">
+            <div
+              class="media-slot ratio-4-3"
+              data-src="../../images/case-study-01/ui-customer-view.png"
+              data-fit="contain"
+              data-label="Customer View — Voice Consultation, Bottom Sheet &amp; Catalogue"
+              data-ratio="4:3"
+              data-path="/images/case-study-01/ui-customer-view.png"
+              data-lightbox="true"
+            >
+              <div class="media-slot-placeholder">
+                <span class="slot-ratio">4:3 · UI Screens</span>
+                <p class="slot-label">Customer View — Voice Consultation, Bottom Sheet &amp; Catalogue</p>
+                <p class="slot-path"><code>/images/case-study-01/ui-customer-view.png</code></p>
+              </div>
+            </div>
+          </figure>
+
+          <figure class="cs-media-figure">
+            <div
+              class="media-slot ratio-4-3"
+              data-src="../../images/case-study-01/ui-salon-owner-view.png"
+              data-fit="contain"
+              data-label="Salon Owner View — Structured Appointment Requests &amp; Quick Replies"
+              data-ratio="4:3"
+              data-path="/images/case-study-01/ui-salon-owner-view.png"
+              data-lightbox="true"
+            >
+              <div class="media-slot-placeholder">
+                <span class="slot-ratio">4:3 · UI Screens</span>
+                <p class="slot-label">Salon Owner View — Structured Appointment Requests &amp; Quick Replies</p>
+                <p class="slot-path"><code>/images/case-study-01/ui-salon-owner-view.png</code></p>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 03 — PROTOTYPING & FEEDBACK
+         ====================================================== -->
+    <section id="validation" class="cs-section">
+      <div class="cs-container">
+        <div class="cs-section-header cs-reveal">
+          <p class="eyebrow">03 / Prototyping &amp; Feedback</p>
+          <h2 class="cs-section-title">
+            Validating trust, speed, and real-world friction.
+          </h2>
+        </div>
+
+        <div class="cs-prose cs-reveal">
+          <p class="cs-body-lead">
+            We built a clickable WhatsApp conversational prototype covering both
+            the Customer and Salon Owner flows, paired it with our end-to-end
+            Service Blueprint, and tested it with participants to validate
+            usability and trust.
+          </p>
+        </div>
+
+        <!-- Validation & Feedback Bento Grid -->
+        <div class="cs-bento-2 cs-reveal">
+          <article class="cs-card cs-card-alabaster">
+            <p class="cs-card-label">What Worked — Validation</p>
+            <h3 class="cs-card-title">Positive Signals</h3>
+            <ul class="cs-list">
+              <li>
+                <strong>Unanimous value:</strong> All test participants agreed the
+                solution saves meaningful time and mental energy.
+              </li>
+              <li>
+                <strong>Voice over typing:</strong> Participants strongly preferred
+                the voice-led consultation over typing long chat queries.
+              </li>
+              <li>
+                <strong>Effortless flow:</strong> The simplified booking steps felt
+                familiar and low-friction inside WhatsApp.
+              </li>
+            </ul>
+          </article>
+
+          <article class="cs-card cs-card-alabaster">
+            <p class="cs-card-label">Next Iterations</p>
+            <h3 class="cs-card-title">Key Feedback &amp; Improvements</h3>
+            <ul class="cs-list">
+              <li>
+                <strong>Preventing no-shows:</strong> Add a small partial booking
+                confirmation fee so salon owners feel assured clients will arrive.
+              </li>
+              <li>
+                <strong>Native regional languages:</strong> Support local languages
+                for broader accessibility across neighbourhood users.
+              </li>
+              <li>
+                <strong>Faster interactions:</strong> Introduce AI-suggested quick
+                replies and a home-screen chat shortcut.
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Future Scope Full-Width Accent Card -->
+        <article class="cs-card cs-card-sand cs-future-card cs-reveal">
+          <p class="cs-card-label">Future Scope</p>
+          <p class="cs-future-text">
+            Align the interface strictly with Meta’s official design system and
+            sync the booking layer across WhatsApp, Instagram, and
+            Facebook—helping independent women beauticians turn social discovery
+            directly into confirmed bookings.
+          </p>
+        </article>
+
+        <!-- Prototype & Testing Visuals -->
+        <div class="cs-bento-2 cs-reveal">
+          <figure class="cs-media-figure">
+            <div
+              class="media-slot ratio-16-9"
+              data-src="../../images/case-study-01/prototype-screens.png"
+              data-fit="contain"
+              data-label="Clickable Prototype Screens / Walkthrough Snapshot"
+              data-ratio="16:9"
+              data-path="/images/case-study-01/prototype-screens.png"
+              data-lightbox="true"
+            >
+              <div class="media-slot-placeholder">
+                <span class="slot-ratio">16:9</span>
+                <p class="slot-label">Clickable Prototype Screens / Walkthrough Snapshot</p>
+                <p class="slot-path"><code>/images/case-study-01/prototype-screens.png</code></p>
+              </div>
+            </div>
+          </figure>
+
+          <figure class="cs-media-figure">
+            <div
+              class="media-slot ratio-16-9"
+              data-src="../../images/case-study-01/validation-board.png"
+              data-fit="contain"
+              data-label="User Testing &amp; Feedback Synthesis Board"
+              data-ratio="16:9"
+              data-path="/images/case-study-01/validation-board.png"
+              data-lightbox="true"
+            >
+              <div class="media-slot-placeholder">
+                <span class="slot-ratio">16:9</span>
+                <p class="slot-label">User Testing &amp; Feedback Synthesis Board</p>
+                <p class="slot-path"><code>/images/case-study-01/validation-board.png</code></p>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Study Pagination -->
+    <nav class="cs-pagination" aria-label="Case study pagination">
+      <div class="cs-container cs-pagination-inner">
+        <a class="cs-page-link" href="../../index.html#work">
+          <span class="cs-page-meta">Return</span>
+          <span class="cs-page-title">← Back to All Work</span>
+        </a>
+        <a class="cs-page-link cs-page-next" href="../../index.html#work">
+          <span class="cs-page-meta">Next Case Study</span>
+          <span class="cs-page-title">02 · Meridian →</span>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <!-- Reuse Existing Portfolio Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-top reveal">
+        <p class="eyebrow">03 / Contact</p>
+        <h2 class="footer-title">
+          Let’s make something<br class="desktop-br" />
+          thoughtful together.
+        </h2>
+        <div class="footer-actions">
+          <button
+            type="button"
+            class="btn btn-dark btn-lg copy-trigger"
+            id="footer-copy-btn"
+            data-email="hello.deepanshuxd@gmail.com"
+          >
+            <span class="copy-label">Copy Email</span>
+          </button>
+          <a class="footer-email-link" href="mailto:hello.deepanshuxd@gmail.com">
+            hello.deepanshuxd@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 Deepanshu N. Goswami</p>
+        <nav class="footer-links" aria-label="Social and external links">
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer">Dribbble</a>
+          <a href="https://www.behance.net" target="_blank" rel="noopener noreferrer">Behance</a>
+          <a href="#" target="_blank" rel="noopener noreferrer">Resume</a>
+          <a href="mailto:hello.deepanshuxd@gmail.com">Email</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Click-to-Expand Lightbox Modal for Wide Diagrams & Screens -->
+  <div
+    class="lightbox"
+    id="media-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Expanded image view"
+    hidden
+  >
+    <button
+      type="button"
+      class="lightbox-close"
+      id="lightbox-close"
+      aria-label="Close expanded view"
+    >
+      Close ✕
+    </button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <span class="sr-only" id="copy-announce" role="status" aria-live="polite"></span>
+  <script src="case-study.js"></script>
+</body>
+</html>

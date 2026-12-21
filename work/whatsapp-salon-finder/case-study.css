@@ -1,0 +1,654 @@
+/* ==========================================================
+   Case Study 01 — Meta AI Salon Finder on WhatsApp
+   Inherits exact palette, typography & tokens from ../../styles.css
+   ========================================================== */
+
+.cs-container {
+  width: min(1152px, calc(100% - 3rem));
+  margin: 0 auto;
+}
+
+.cs-back-link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  transition: opacity 0.3s var(--ease-editorial), transform 0.3s var(--ease-editorial);
+}
+
+.cs-back-link:hover {
+  opacity: 0.7;
+  transform: translateX(-2px);
+}
+
+/* Scroll reveal (calm, unhurried) */
+.cs-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.75s var(--ease-editorial) var(--delay, 0ms),
+    transform 0.75s var(--ease-editorial) var(--delay, 0ms);
+}
+
+.cs-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ==========================================================
+   HERO SECTION
+   ========================================================== */
+.cs-hero {
+  padding: clamp(3rem, 6vw, 5rem) 0 clamp(3.5rem, 6vw, 5rem);
+}
+
+.cs-hero-copy {
+  max-width: 780px;
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.25rem);
+}
+
+.cs-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 5vw, 4.15rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin-bottom: 1.25rem;
+}
+
+.cs-hook {
+  font-size: clamp(1.05rem, 1.45vw, 1.2rem);
+  line-height: 1.62;
+  color: var(--taupe);
+  max-width: 60ch;
+}
+
+/* Metadata Bento Strip (4-col desktop, 2x2 mobile) */
+.cs-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 1.15rem;
+}
+
+.cs-meta-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.25rem 1.35rem;
+}
+
+.cs-meta-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  margin-bottom: 0.45rem;
+}
+
+.cs-meta-value {
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* ==========================================================
+   SECTIONS & TYPOGRAPHY
+   ========================================================== */
+.cs-section {
+  padding: clamp(4rem, 7vw, 6.25rem) 0;
+  border-top: 1px solid var(--border);
+}
+
+.cs-section-header {
+  max-width: 780px;
+  margin-bottom: 2rem;
+}
+
+.cs-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.032em;
+  color: var(--ink);
+}
+
+.cs-prose {
+  max-width: 48rem;
+  margin-bottom: 2.25rem;
+}
+
+.cs-body-lead {
+  font-size: clamp(1.06rem, 1.4vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--taupe);
+}
+
+/* ==========================================================
+   BENTO CARDS & GRIDS
+   ========================================================== */
+.cs-bento-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.cs-bento-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+  align-items: start;
+}
+
+.cs-span-2 {
+  grid-column: span 2;
+}
+
+.cs-card {
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  padding: clamp(1.5rem, 3vw, 2.15rem);
+  transition: border-color 0.35s var(--ease-editorial);
+}
+
+.cs-card:hover {
+  border-color: var(--border-strong);
+}
+
+.cs-card-alabaster {
+  background: var(--surface);
+}
+
+.cs-card-sand {
+  background: var(--sand);
+}
+
+.cs-card-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  margin-bottom: 0.75rem;
+}
+
+.cs-card-title {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+}
+
+.cs-card-body {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--taupe);
+}
+
+/* Reframed HMW Callout */
+.cs-callout {
+  background: var(--sand);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  margin: 18px 0 28px;
+}
+
+.cs-callout-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  margin-bottom: 0.85rem;
+}
+
+.cs-callout-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.4vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  max-width: 34ch;
+}
+
+/* Persona Cards */
+.cs-persona-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 0.85rem;
+  overflow: hidden;
+}
+
+.cs-persona-body {
+  padding: 1.25rem 0.9rem 0.75rem;
+}
+
+.cs-persona-meta {
+  font-size: 0.84rem;
+  color: var(--taupe);
+  margin-bottom: 0.65rem;
+}
+
+.cs-persona-quote {
+  font-size: 0.98rem;
+  font-style: italic;
+  color: var(--ink);
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Strategic Split (Copy + DVF Matrix) */
+.cs-split {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.cs-split-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* 5-Step Service Experience Flow */
+.cs-flow-header {
+  margin-bottom: 1.25rem;
+}
+
+.cs-sub-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  color: var(--ink);
+}
+
+.cs-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cs-step-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.35rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: border-color 0.35s var(--ease-editorial), transform 0.4s var(--ease-editorial);
+}
+
+.cs-step-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.cs-step-num {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--taupe);
+}
+
+.cs-step-title {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.cs-step-block {
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--taupe);
+}
+
+.cs-step-block code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  background: rgba(24, 23, 21, 0.06);
+  padding: 0.08rem 0.32rem;
+  border-radius: 5px;
+  color: var(--ink);
+}
+
+.cs-step-role {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+
+/* Validation Lists */
+.cs-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.cs-list li {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--taupe);
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.cs-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.cs-list strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Future Scope Accent Card */
+.cs-future-card {
+  margin-bottom: 24px;
+}
+
+.cs-future-text {
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.65;
+  color: var(--ink);
+  max-width: 72ch;
+}
+
+/* ==========================================================
+   REUSABLE <MediaSlot /> PLACEHOLDER SYSTEM
+   ========================================================== */
+.cs-media-figure {
+  margin: 0 0 18px;
+}
+
+.media-slot {
+  position: relative;
+  width: 100%;
+  background: var(--sand);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.35s var(--ease-editorial);
+}
+
+.media-slot.is-zoomable {
+  cursor: zoom-in;
+}
+
+.media-slot.is-zoomable:hover {
+  border-color: var(--border-strong);
+}
+
+.ratio-16-9 { aspect-ratio: 16 / 9; }
+.ratio-21-9 { aspect-ratio: 21 / 9; }
+.ratio-4-3 { aspect-ratio: 4 / 3; }
+.ratio-3-2 { aspect-ratio: 3 / 2; }
+.ratio-4-5 { aspect-ratio: 4 / 5; }
+
+.media-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.media-slot img.fit-cover { object-fit: cover; }
+.media-slot img.fit-contain { object-fit: contain; background: var(--surface); }
+
+.media-slot-placeholder {
+  width: calc(100% - 1.5rem);
+  height: calc(100% - 1.5rem);
+  border-radius: 15px;
+  border: 1px dashed rgba(24, 23, 21, 0.14);
+  background: rgba(250, 247, 242, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.45rem;
+  padding: 1.25rem;
+}
+
+.slot-ratio {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  border: 1px solid rgba(24, 23, 21, 0.14);
+  background: rgba(250, 247, 242, 0.65);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.slot-label {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink);
+  max-width: 42ch;
+}
+
+.slot-path {
+  font-size: 0.74rem;
+  color: var(--taupe);
+}
+
+.slot-path code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  background: rgba(24, 23, 21, 0.05);
+  padding: 0.12rem 0.35rem;
+  border-radius: 5px;
+}
+
+.media-caption {
+  font-size: 0.82rem;
+  color: var(--taupe);
+  margin-top: 0.6rem;
+  padding-inline: 0.25rem;
+}
+
+/* ==========================================================
+   CASE STUDY PAGINATION
+   ========================================================== */
+.cs-pagination {
+  border-top: 1px solid var(--border);
+  padding: 3rem 0;
+}
+
+.cs-pagination-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.cs-page-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-decoration: none;
+  color: var(--ink);
+  transition: opacity 0.3s var(--ease-editorial), transform 0.35s var(--ease-editorial);
+}
+
+.cs-page-link:hover {
+  opacity: 0.72;
+  transform: translateX(-2px);
+}
+
+.cs-page-next {
+  text-align: right;
+  margin-left: auto;
+}
+
+.cs-page-next:hover {
+  transform: translateX(2px);
+}
+
+.cs-page-meta {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+
+.cs-page-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* ==========================================================
+   LIGHTBOX MODAL
+   ========================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(24, 23, 21, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  border: 1px solid rgba(250, 247, 242, 0.3);
+  background: rgba(24, 23, 21, 0.65);
+  color: var(--surface);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.lightbox-content {
+  max-width: min(1280px, 94vw);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.lightbox-content img {
+  max-width: 100%;
+  max-height: 78vh;
+  border-radius: 14px;
+  object-fit: contain;
+  background: var(--surface);
+}
+
+.lightbox-caption {
+  font-size: 0.85rem;
+  color: rgba(250, 247, 242, 0.85);
+  text-align: center;
+}
+
+/* ==========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================== */
+@media (max-width: 1080px) {
+  .cs-steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .cs-meta-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cs-bento-2,
+  .cs-bento-3,
+  .cs-split {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-span-2 {
+    grid-column: span 1;
+  }
+
+  .ratio-21-9 {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 640px) {
+  .cs-container {
+    width: calc(100% - 2rem);
+  }
+
+  .cs-steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-meta-card {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .cs-step-card,
+  .cs-back-link,
+  .cs-page-link {
+    transition: none !important;
+  }
+}
