@@ -663,14 +663,17 @@
 }
 
 .newui-slot {
-  background: #efe9dd;
-  padding: 0.5rem;
+  background: #fdf6e3;
+  padding: 0;
   border-radius: 16px;
+  overflow: hidden;
 }
 
 .newui-slot img.fit-contain {
-  background: #efe9dd;
-  padding: 0.45rem;
+  background: #fdf6e3;
+  padding: 0;
+  border-radius: 16px;
+  object-fit: cover;
 }
 
 @media (max-width: 720px) {
