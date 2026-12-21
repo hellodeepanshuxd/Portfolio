@@ -689,7 +689,19 @@
 }
 
 .media-slot img.fit-cover { object-fit: cover; }
-.media-slot img.fit-contain { object-fit: contain; background: var(--surface); }
+.media-slot img.fit-contain { object-fit: contain; background: #ffffff; }
+
+.media-slot-white {
+  background: #ffffff;
+}
+
+.cs-persona-card .media-slot {
+  border-radius: 16px;
+}
+
+.cs-media-figure {
+  margin: 0 0 24px;
+}
 
 .media-slot-placeholder {
   width: calc(100% - 1.5rem);
