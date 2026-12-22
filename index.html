@@ -46,41 +46,48 @@
          2. HERO SECTION (3-Layer Scroll Parallax Scene + Copy)
          ====================================================== -->
     <section id="top" class="hero">
-      <!-- Full-bleed edge-to-edge 3-layer parallax stage -->
-      <div class="parallax-stage" id="hero-parallax-stage" aria-label="Interactive hero scene">
-        <!-- Layer 1: Far Background (Twilight Sky, Hills & Pond) -->
-        <div class="parallax-layer parallax-bg-layer" id="parallax-bg" aria-hidden="true">
-          <div class="parallax-bg-fallback" id="parallax-bg-fallback">
-            <span class="parallax-hint">Add <code>/images/hero/hero-bg.webp</code></span>
+      <!-- Extended Sticky Scroll Runway for 3-layer parallax sequence -->
+      <div class="parallax-runway" id="hero-runway">
+        <div class="parallax-stage" id="hero-parallax-stage" aria-label="Interactive hero scene">
+          <!-- Layer 1: Far Background (Twilight Sky, Hills & Pond) -->
+          <div class="parallax-layer parallax-bg-layer" id="parallax-bg" aria-hidden="true">
+            <div class="parallax-bg-fallback" id="parallax-bg-fallback">
+              <span class="parallax-hint">Add <code>/images/hero/hero-bg.webp</code></span>
+            </div>
+            <img
+              id="hero-bg-img"
+              class="parallax-bg-img"
+              src="images/hero/hero-bg.webp"
+              alt=""
+              loading="eager"
+              fetchpriority="high"
+              hidden
+            />
           </div>
-          <img
-            id="hero-bg-img"
-            class="parallax-bg-img"
-            src="images/hero/hero-bg.webp"
-            alt=""
-            loading="eager"
-            fetchpriority="high"
-            hidden
-          />
-        </div>
 
-        <!-- Layer 2: Midground HTML Typography -->
-        <div class="parallax-layer parallax-text-layer" id="parallax-text" aria-hidden="true">
-          <p class="parallax-kicker">LET’S</p>
-          <p class="parallax-headline">Just Start</p>
-        </div>
+          <!-- Layer 2: Midground Monumental HTML Typography -->
+          <div class="parallax-layer parallax-text-layer" id="parallax-text" aria-hidden="true">
+            <p class="parallax-kicker">LET’S</p>
+            <p class="parallax-headline">Just Start</p>
+          </div>
 
-        <!-- Layer 3: Foreground Cutout (Grass & Empty Wooden Chair) -->
-        <div class="parallax-layer parallax-fg-layer" id="parallax-fg" aria-hidden="true">
-          <img
-            id="hero-fg-img"
-            class="parallax-fg-img"
-            src="images/hero/hero-fg-chair.png"
-            alt=""
-            loading="eager"
-            fetchpriority="high"
-            hidden
-          />
+          <!-- Layer 3: Foreground Cutout (Right Third — Rule of Thirds) -->
+          <div class="parallax-layer parallax-fg-layer" id="parallax-fg" aria-hidden="true">
+            <img
+              id="hero-fg-img"
+              class="parallax-fg-img"
+              src="images/hero/hero-fg-chair.png"
+              alt=""
+              loading="eager"
+              fetchpriority="high"
+              hidden
+            />
+          </div>
+
+          <!-- Subtle low-opacity scroll cue -->
+          <span class="parallax-scroll-cue" id="parallax-scroll-cue" aria-hidden="true">
+            Scroll ↓
+          </span>
         </div>
       </div>
 

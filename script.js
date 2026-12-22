@@ -10,11 +10,13 @@ const HERO_FG_IMAGE = "images/hero/hero-fg-chair.png";
     "(min-width: 821px) and (hover: hover) and (pointer: fine)"
   );
 
-  // 0. Hero 3-Layer Parallax Scene (Background → Midground Text → Foreground Cutout)
+  // 0. Hero 3-Layer Sticky Scroll Parallax Runway
+  const heroRunway = document.getElementById("hero-runway");
   const parallaxStage = document.getElementById("hero-parallax-stage");
   const bgLayer = document.getElementById("parallax-bg");
   const textLayer = document.getElementById("parallax-text");
   const fgLayer = document.getElementById("parallax-fg");
+  const scrollCue = document.getElementById("parallax-scroll-cue");
   const bgImg = document.getElementById("hero-bg-img");
   const fgImg = document.getElementById("hero-fg-img");
 
@@ -53,28 +55,50 @@ const HERO_FG_IMAGE = "images/hero/hero-fg-chair.png";
   let mouseY = 0;
   let pointerRaf = null;
 
-  function applyParallaxTransforms(scrollY) {
-    if (!parallaxStage || prefersReducedMotion) return;
-    const stageH = Math.max(parallaxStage.offsetHeight, 1);
-    const p = Math.min(Math.max(scrollY / stageH, 0), 1);
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
 
-    // Layer 1 (Background): slowest drift 0% -> 18%
+  function applyParallaxTransforms(scrollY) {
+    if (!heroRunway || !parallaxStage || prefersReducedMotion) return;
+
+    const runwayTop = heroRunway.offsetTop;
+    const runwayScrollable = Math.max(heroRunway.offsetHeight - window.innerHeight, 1);
+    const p = Math.min(Math.max((scrollY - runwayTop) / runwayScrollable, 0), 1);
+
+    // Phase 1 (0 -> 0.35): Typography leads; foreground sits lower
+    // Phase 2 (0.35 -> 0.80): Smooth choreographed shift toward foreground subject
+    // Phase 3 (0.80 -> 1.00): Calm composed hold before releasing pin
+    const t = easeInOutCubic(Math.min(Math.max((p - 0.35) / 0.45, 0), 1));
+
+    // Layer 1 (Background): y 0% -> 14%, scale 1.06 -> 1.12
     if (bgLayer) {
-      const bgY = p * 18;
-      bgLayer.style.transform = `translate3d(${(mouseX * -6).toFixed(2)}px, calc(${bgY.toFixed(2)}% + ${(mouseY * -6).toFixed(2)}px), 0)`;
+      const bgY = t * 14;
+      const bgScale = 1.06 + t * 0.06;
+      bgLayer.style.transform = `translate3d(${(mouseX * -6).toFixed(2)}px, calc(${bgY.toFixed(2)}% + ${(mouseY * -6).toFixed(2)}px), 0) scale(${bgScale.toFixed(4)})`;
     }
 
-    // Layer 2 (Typography): sinks behind foreground 0% -> 55%, opacity 1 -> 0.85
+    // Layer 2 (Monumental Typography): y 0% -> 62%, opacity 1 -> 0.72
     if (textLayer) {
-      const textY = p * 55;
-      const textOpacity = 1 - p * 0.15;
+      const textY = t * 62;
+      const textOpacity = 1 - t * 0.28;
       textLayer.style.transform = `translate3d(${(mouseX * 12).toFixed(2)}px, calc(${textY.toFixed(2)}% + ${(mouseY * 12).toFixed(2)}px), 0)`;
       textLayer.style.opacity = textOpacity.toFixed(3);
     }
 
-    // Layer 3 (Foreground Chair & Grass): grounded on scroll, gentle ±18px pointer parallax
+    // Layer 3 (Foreground Cutout, right third): y 28% -> 0%, scale 0.96 -> 1.03, opacity 0.92 -> 1
     if (fgLayer) {
-      fgLayer.style.transform = `translate3d(${(mouseX * 18).toFixed(2)}px, ${(mouseY * 18).toFixed(2)}px, 0)`;
+      const fgY = 28 * (1 - t);
+      const fgScale = 0.96 + t * 0.07;
+      const fgOpacity = 0.92 + t * 0.08;
+      fgLayer.style.transform = `translate3d(${(mouseX * 18).toFixed(2)}px, calc(${fgY.toFixed(2)}% + ${(mouseY * 18).toFixed(2)}px), 0) scale(${fgScale.toFixed(4)})`;
+      fgLayer.style.opacity = fgOpacity.toFixed(3);
+    }
+
+    // Subtle scroll cue fades out quickly (0 -> 0.12)
+    if (scrollCue) {
+      const cueOpacity = 1 - Math.min(Math.max(p / 0.12, 0), 1);
+      scrollCue.style.opacity = cueOpacity.toFixed(3);
     }
   }
 

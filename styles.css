@@ -85,7 +85,7 @@ body {
   background-color: var(--bg);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .sr-only {
@@ -427,24 +427,30 @@ body {
 }
 
 /* ==========================================================
-   2. HERO SECTION — 3-LAYER SCROLL PARALLAX SCENE
+   2. HERO SECTION — 3-LAYER STICKY SCROLL PARALLAX RUNWAY
    ========================================================== */
-.parallax-stage {
+.parallax-runway {
   position: relative;
   width: 100%;
-  height: 72vh;
-  min-height: 520px;
-  max-height: 860px;
+  height: 250vh;
+}
+
+@media (min-width: 768px) {
+  .parallax-runway {
+    height: 280vh;
+  }
+}
+
+.parallax-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  min-height: 540px;
   margin: 0;
   border-radius: 0;
   overflow: hidden;
   background: #2f2a42;
-}
-
-@media (min-width: 768px) {
-  .parallax-stage {
-    height: 85vh;
-  }
 }
 
 .parallax-layer {
@@ -459,6 +465,7 @@ body {
   top: -9%;
   bottom: -9%;
   height: 118%;
+  transform-origin: center center;
 }
 
 .parallax-bg-fallback {
@@ -506,14 +513,15 @@ body {
   display: block;
 }
 
-/* Layer 2: Midground HTML Typography (z-20, upper sky behind portrait cutout) */
+/* Layer 2: Monumental Midground HTML Typography (z-20) */
 .parallax-text-layer {
   z-index: 20;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding-top: clamp(3.5rem, 9vh, 6.5rem);
+  padding-top: clamp(4.5rem, 11vh, 7.5rem);
+  padding-inline: 2vw;
   text-align: center;
   pointer-events: none;
   user-select: none;
@@ -522,42 +530,70 @@ body {
 
 .parallax-kicker {
   font-family: var(--font-body);
-  font-size: clamp(0.85rem, 1.5vw, 1.15rem);
+  font-size: clamp(1.6rem, 4.2vw, 4.1rem);
   font-weight: 500;
-  letter-spacing: 0.28em;
+  line-height: 1;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: #faf7f2;
-  text-shadow: 0 2px 16px rgba(24, 23, 21, 0.24);
-  margin-bottom: 0.35rem;
+  text-shadow: 0 4px 24px rgba(24, 23, 21, 0.22);
+  margin-bottom: clamp(0.35rem, 0.8vw, 0.75rem);
 }
 
 .parallax-headline {
   font-family: var(--font-display);
-  font-size: clamp(3.25rem, 9vw, 8.5rem);
+  font-size: clamp(3.6rem, 15.2vw, 17.5rem);
   font-weight: 800;
-  line-height: 0.94;
-  letter-spacing: -0.03em;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  max-width: 96vw;
   color: #faf7f2;
-  text-shadow: 0 4px 24px rgba(24, 23, 21, 0.18);
+  text-shadow: 0 6px 32px rgba(24, 23, 21, 0.22);
 }
 
-/* Layer 3: Foreground Cutout (z-30, portrait cutout grounded on meadow) */
+/* Layer 3: Foreground Cutout (z-30, right third — rule of thirds) */
 .parallax-fg-layer {
   z-index: 30;
   pointer-events: none;
   display: flex;
   align-items: flex-end;
-  justify-content: center;
+  justify-content: flex-end;
+  padding-right: clamp(0px, 5vw, 8%);
+  transform-origin: bottom right;
+  will-change: transform, opacity;
 }
 
 .parallax-fg-img {
   position: relative;
   width: auto;
-  height: 82%;
-  max-width: 92vw;
+  height: 68vh;
+  max-width: 94vw;
   object-fit: contain;
-  object-position: bottom center;
+  object-position: bottom right;
   display: block;
+}
+
+@media (min-width: 768px) {
+  .parallax-fg-img {
+    height: 78vh;
+  }
+}
+
+/* Subtle bottom-left scroll cue (fades out 0 -> 0.12) */
+.parallax-scroll-cue {
+  position: absolute;
+  left: clamp(1.25rem, 3vw, 2.25rem);
+  bottom: clamp(1.25rem, 3vh, 2rem);
+  z-index: 40;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(250, 247, 242, 0.72);
+  text-shadow: 0 2px 10px rgba(24, 23, 21, 0.35);
+  pointer-events: none;
+  will-change: opacity;
 }
 
 .hero-intro {
@@ -566,13 +602,22 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .parallax-runway {
+    height: 100svh;
+  }
+
   .parallax-layer {
     transform: none !important;
     will-change: auto;
   }
 
-  .parallax-text-layer {
+  .parallax-text-layer,
+  .parallax-fg-layer {
     opacity: 1 !important;
+  }
+
+  .parallax-scroll-cue {
+    display: none;
   }
 }
 
