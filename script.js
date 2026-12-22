@@ -66,33 +66,34 @@ const HERO_FG_IMAGE = "images/hero/hero-fg-chair.png";
     const runwayScrollable = Math.max(heroRunway.offsetHeight - window.innerHeight, 1);
     const p = Math.min(Math.max((scrollY - runwayTop) / runwayScrollable, 0), 1);
 
-    // Phase 1 (0 -> 0.35): Typography leads; foreground sits lower
-    // Phase 2 (0.35 -> 0.80): Smooth choreographed shift toward foreground subject
-    // Phase 3 (0.80 -> 1.00): Calm composed hold before releasing pin
-    const t = easeInOutCubic(Math.min(Math.max((p - 0.35) / 0.45, 0), 1));
+    // Active choreography across 0 -> 0.72; calm grounded hold across 0.72 -> 1.0
+    const t = easeInOutCubic(Math.min(Math.max(p / 0.72, 0), 1));
+    const isMobile = window.innerWidth < 768;
 
-    // Layer 1 (Background): y 0% -> 14%, scale 1.06 -> 1.12
+    // Layer 1 (Background): subtle depth zoom 1.0 -> 1.06 and tiny y 0% -> 2%
+    // keeps bottom grass permanently pinned under the chair legs
     if (bgLayer) {
-      const bgY = t * 14;
-      const bgScale = 1.06 + t * 0.06;
-      bgLayer.style.transform = `translate3d(${(mouseX * -6).toFixed(2)}px, calc(${bgY.toFixed(2)}% + ${(mouseY * -6).toFixed(2)}px), 0) scale(${bgScale.toFixed(4)})`;
+      const bgY = t * 2;
+      const bgScale = 1.0 + t * 0.06;
+      bgLayer.style.transform = `translate3d(${(mouseX * -6).toFixed(2)}px, ${bgY.toFixed(2)}%, 0) scale(${bgScale.toFixed(4)})`;
     }
 
-    // Layer 2 (Monumental Typography): y 0% -> 62%, opacity 1 -> 0.72
+    // Layer 2 (Typography): stops cleanly right where "Start" meets shoulders/chair
+    // Desktop: y 0% -> 20% | Mobile: y 0% -> 12% | Opacity: 1 -> 0.92
     if (textLayer) {
-      const textY = t * 62;
-      const textOpacity = 1 - t * 0.28;
-      textLayer.style.transform = `translate3d(${(mouseX * 12).toFixed(2)}px, calc(${textY.toFixed(2)}% + ${(mouseY * 12).toFixed(2)}px), 0)`;
+      const maxTextY = isMobile ? 12 : 20;
+      const textY = t * maxTextY;
+      const textOpacity = 1 - t * 0.08;
+      textLayer.style.transform = `translate3d(${(mouseX * 10).toFixed(2)}px, ${textY.toFixed(2)}%, 0)`;
       textLayer.style.opacity = textOpacity.toFixed(3);
     }
 
-    // Layer 3 (Foreground Cutout, right third): y 28% -> 0%, scale 0.96 -> 1.03, opacity 0.92 -> 1
+    // Layer 3 (Foreground Chair): starts slightly below edge (15%) -> locked strictly at 0% (bottom: 0)
+    // Zero vertical mouse shift so bottom edge never lifts off the grass
     if (fgLayer) {
-      const fgY = 28 * (1 - t);
-      const fgScale = 0.96 + t * 0.07;
-      const fgOpacity = 0.92 + t * 0.08;
-      fgLayer.style.transform = `translate3d(${(mouseX * 18).toFixed(2)}px, calc(${fgY.toFixed(2)}% + ${(mouseY * 18).toFixed(2)}px), 0) scale(${fgScale.toFixed(4)})`;
-      fgLayer.style.opacity = fgOpacity.toFixed(3);
+      const fgY = 15 * (1 - t);
+      fgLayer.style.transform = `translate3d(${(mouseX * 12).toFixed(2)}px, ${fgY.toFixed(2)}%, 0)`;
+      fgLayer.style.opacity = "1";
     }
 
     // Subtle scroll cue fades out quickly (0 -> 0.12)
