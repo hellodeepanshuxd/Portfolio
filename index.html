@@ -22,11 +22,33 @@
           document.documentElement.setAttribute("data-theme", "dark");
           document.documentElement.classList.add("dark");
         }
+        if (sessionStorage.getItem("portfolio_loaded") === "true") {
+          document.documentElement.classList.add("skip-preloader");
+        } else {
+          document.documentElement.classList.add("is-preloading");
+        }
       } catch (e) {}
     })();
   </script>
 </head>
 <body>
+  <!-- Apple "Liquid Glass" Water Bubble Preloader (plays once per session) -->
+  <div
+    class="liquid-preloader"
+    id="liquid-preloader"
+    role="status"
+    aria-live="polite"
+    aria-label="Loading portfolio"
+  >
+    <div class="liquid-ambient" aria-hidden="true"></div>
+    <div class="liquid-bubble-orbit">
+      <div class="liquid-bubble-cursor" id="liquid-bubble-cursor">
+        <div class="liquid-bubble" id="liquid-bubble" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="liquid-text" id="liquid-text">And we’re almost there :)</p>
+  </div>
+
   <!-- Skip link for keyboard navigation -->
   <a class="skip-link" href="#main">Skip to content</a>
 

@@ -10,6 +10,102 @@ const HERO_FG_IMAGE = "images/hero/hero-fg-chair.png";
     "(min-width: 821px) and (hover: hover) and (pointer: fine)"
   );
 
+  // -1. Apple "Liquid Glass" Water Bubble Preloader (once per session)
+  const preloader = document.getElementById("liquid-preloader");
+  const bubbleCursor = document.getElementById("liquid-bubble-cursor");
+  let preloaderSkipped = false;
+  try {
+    preloaderSkipped = sessionStorage.getItem("portfolio_loaded") === "true";
+  } catch {}
+
+  if (preloader && !preloaderSkipped) {
+    const startTime = performance.now();
+    const minDisplay = 1400;
+    const maxDisplay = 3200;
+    let dismissed = false;
+
+    // Subtle damped cursor lean on desktop only
+    let leanTargetX = 0;
+    let leanTargetY = 0;
+    let leanX = 0;
+    let leanY = 0;
+    let leanRaf = null;
+
+    function tickLean() {
+      leanX += (leanTargetX - leanX) * 0.08;
+      leanY += (leanTargetY - leanY) * 0.08;
+      if (bubbleCursor) {
+        bubbleCursor.style.transform = `translate3d(${leanX.toFixed(2)}px, ${leanY.toFixed(2)}px, 0)`;
+      }
+      if (
+        !dismissed &&
+        (Math.abs(leanTargetX - leanX) > 0.05 || Math.abs(leanTargetY - leanY) > 0.05)
+      ) {
+        leanRaf = window.requestAnimationFrame(tickLean);
+      } else {
+        leanRaf = null;
+      }
+    }
+
+    function onPreloaderMove(e) {
+      leanTargetX = (e.clientX / window.innerWidth - 0.5) * 16;
+      leanTargetY = (e.clientY / window.innerHeight - 0.5) * 16;
+      if (!leanRaf) leanRaf = window.requestAnimationFrame(tickLean);
+    }
+
+    if (desktopHoverQuery.matches && !prefersReducedMotion) {
+      window.addEventListener("pointermove", onPreloaderMove, { passive: true });
+    }
+
+    function waitForImage(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = resolve;
+        img.onerror = resolve;
+        img.src = src;
+      });
+    }
+
+    function dismissPreloader() {
+      if (dismissed) return;
+      dismissed = true;
+      window.removeEventListener("pointermove", onPreloaderMove);
+      try {
+        sessionStorage.setItem("portfolio_loaded", "true");
+      } catch {}
+
+      preloader.classList.add("is-exiting");
+      const removeDelay = prefersReducedMotion ? 340 : 950;
+      window.setTimeout(() => {
+        document.documentElement.classList.remove("is-preloading");
+        preloader.remove();
+      }, removeDelay);
+    }
+
+    const loadPromise = Promise.all([
+      waitForImage(HERO_BG_IMAGE),
+      waitForImage(HERO_FG_IMAGE),
+      new Promise((resolve) => {
+        if (document.readyState === "complete") resolve();
+        else window.addEventListener("load", resolve, { once: true });
+      }),
+    ]);
+
+    const capTimer = window.setTimeout(dismissPreloader, maxDisplay);
+
+    loadPromise.then(() => {
+      const elapsed = performance.now() - startTime;
+      const remaining = Math.max(minDisplay - elapsed, 0);
+      window.setTimeout(() => {
+        window.clearTimeout(capTimer);
+        dismissPreloader();
+      }, remaining);
+    });
+  } else if (preloader) {
+    document.documentElement.classList.remove("is-preloading");
+    preloader.remove();
+  }
+
   // 0. Hero 3-Layer Sticky Scroll Parallax Runway
   const heroRunway = document.getElementById("hero-runway");
   const parallaxStage = document.getElementById("hero-parallax-stage");

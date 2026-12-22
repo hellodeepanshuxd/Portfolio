@@ -2705,6 +2705,267 @@ body {
 }
 
 /* ==========================================================
+   APPLE "LIQUID GLASS" WATER BUBBLE PRELOADER
+   ========================================================== */
+html.is-preloading,
+html.is-preloading body {
+  overflow: hidden;
+}
+
+html.skip-preloader .liquid-preloader {
+  display: none !important;
+}
+
+.liquid-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg);
+  overflow: hidden;
+  transition: opacity 0.9s var(--ease-editorial);
+}
+
+.liquid-ambient {
+  position: absolute;
+  width: min(56vw, 480px);
+  height: min(56vw, 480px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(148, 209, 91, 0.22) 0%,
+    rgba(250, 247, 242, 0.45) 38%,
+    rgba(242, 236, 225, 0) 72%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="dark"] .liquid-ambient,
+.dark .liquid-ambient {
+  background: radial-gradient(
+    circle,
+    rgba(46, 125, 71, 0.24) 0%,
+    rgba(30, 86, 49, 0.14) 42%,
+    rgba(20, 19, 17, 0) 74%
+  );
+}
+
+.liquid-bubble-orbit {
+  position: relative;
+  z-index: 1;
+  animation: bubbleOrbit 6s linear infinite;
+  will-change: transform;
+}
+
+@keyframes bubbleOrbit {
+  0% {
+    transform: translate3d(10px, 0, 0);
+  }
+  25% {
+    transform: translate3d(0, -8px, 0);
+  }
+  50% {
+    transform: translate3d(-10px, 0, 0);
+  }
+  75% {
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    transform: translate3d(10px, 0, 0);
+  }
+}
+
+.liquid-bubble-cursor {
+  will-change: transform;
+}
+
+.liquid-bubble {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  border-radius: 54% 46% 48% 52% / 47% 53% 47% 53%;
+  background:
+    radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.08) 38%, rgba(255, 255, 255, 0.02) 70%),
+    rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 8px 10px 18px rgba(255, 255, 255, 0.75),
+    inset -10px -12px 24px rgba(148, 209, 91, 0.28),
+    inset -4px -6px 14px rgba(30, 86, 49, 0.18),
+    0 24px 48px rgba(24, 23, 21, 0.12);
+  overflow: hidden;
+  animation: liquidMorph 6.5s ease-in-out infinite;
+  will-change: transform, opacity, filter, border-radius;
+}
+
+@media (min-width: 768px) {
+  .liquid-bubble {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+[data-theme="dark"] .liquid-bubble,
+.dark .liquid-bubble {
+  background:
+    radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.05) 40%, rgba(255, 255, 255, 0.01) 70%),
+    rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow:
+    inset 8px 10px 18px rgba(255, 255, 255, 0.42),
+    inset -10px -12px 24px rgba(148, 209, 91, 0.26),
+    inset -4px -6px 14px rgba(30, 86, 49, 0.28),
+    0 24px 52px rgba(0, 0, 0, 0.42);
+}
+
+/* Secondary curved micro-refraction specular glint */
+.liquid-bubble::before {
+  content: "";
+  position: absolute;
+  top: 13%;
+  left: 16%;
+  width: 34%;
+  height: 20%;
+  border-radius: 50%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(-28deg);
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+/* Subtle rotating internal caustic sheen */
+.liquid-bubble::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0) 0deg,
+    rgba(255, 255, 255, 0.36) 55deg,
+    rgba(148, 209, 91, 0.24) 115deg,
+    rgba(255, 255, 255, 0) 180deg,
+    rgba(255, 255, 255, 0.22) 250deg,
+    rgba(30, 86, 49, 0.16) 310deg,
+    rgba(255, 255, 255, 0) 360deg
+  );
+  mix-blend-mode: overlay;
+  opacity: 0.65;
+  animation: sheenRotate 5.5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes liquidMorph {
+  0%,
+  100% {
+    border-radius: 54% 46% 48% 52% / 47% 53% 47% 53%;
+    transform: scale(1);
+  }
+  33% {
+    border-radius: 46% 54% 52% 48% / 53% 47% 53% 47%;
+    transform: scale(1.035);
+  }
+  66% {
+    border-radius: 51% 49% 46% 54% / 49% 51% 52% 48%;
+    transform: scale(1.015);
+  }
+}
+
+@keyframes sheenRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.liquid-text {
+  position: relative;
+  z-index: 1;
+  margin-top: 32px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--taupe);
+  animation: liquidTextBreath 2.6s ease-in-out infinite;
+  transition:
+    opacity 0.3s var(--ease-editorial),
+    transform 0.3s var(--ease-editorial);
+}
+
+@keyframes liquidTextBreath {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Liquid Portal Exit Animation */
+.liquid-preloader.is-exiting {
+  pointer-events: none;
+  opacity: 0;
+}
+
+.liquid-preloader.is-exiting .liquid-text {
+  animation: none;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+}
+
+.liquid-preloader.is-exiting .liquid-bubble {
+  animation: none;
+  transform: scale(12);
+  opacity: 0;
+  filter: blur(14px);
+  transition:
+    transform 0.9s var(--ease-editorial),
+    opacity 0.9s var(--ease-editorial),
+    filter 0.9s var(--ease-editorial);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-bubble-orbit,
+  .liquid-bubble,
+  .liquid-bubble::after,
+  .liquid-text {
+    animation: none !important;
+  }
+
+  .liquid-preloader {
+    transition: opacity 0.3s ease;
+  }
+
+  .liquid-preloader.is-exiting .liquid-bubble {
+    transform: none !important;
+    filter: none !important;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .liquid-preloader.is-exiting .liquid-text {
+    transform: none !important;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+}
+
+/* ==========================================================
    PER-LETTER IRIDESCENT HOVER COLOR (HEADLINES ONLY)
    Excludes Homepage Hero section
    ========================================================== */
