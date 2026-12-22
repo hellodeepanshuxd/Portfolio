@@ -233,8 +233,8 @@ const HERO_FG_IMAGE = "images/hero/hero-fg-chair.png";
     renderScrollChoreography(window.scrollY);
   }
 
-  // 3b. Animated Pinyon Script word toggle (5s loop, zero layout shift)
-  const swapWords = document.querySelectorAll("[data-word-swap]");
+  // 3b. Fluid blur-dissolve & glide morph (4s cadence, 250ms reading-order stagger)
+  const swapWords = Array.from(document.querySelectorAll("[data-word-swap]"));
   if (swapWords.length > 0) {
     if (prefersReducedMotion) {
       swapWords.forEach((el) => el.classList.add("is-script"));
@@ -242,8 +242,12 @@ const HERO_FG_IMAGE = "images/hero/hero-fg-chair.png";
       let showScript = false;
       setInterval(() => {
         showScript = !showScript;
-        swapWords.forEach((el) => el.classList.toggle("is-script", showScript));
-      }, 5000);
+        swapWords.forEach((el, idx) => {
+          window.setTimeout(() => {
+            el.classList.toggle("is-script", showScript);
+          }, idx * 250);
+        });
+      }, 4000);
     }
   }
 

@@ -846,50 +846,52 @@ body {
   overflow: visible;
 }
 
-/* Zero-layout-shift refined editorial crossfade (Cy Grotesk Key ↔ Pinyon Script) */
+/* Zero-layout-shift fluid blur-dissolve & glide morph (Cy Grotesk Key ↔ Pinyon Script) */
 .word-swap {
   display: inline-grid;
-  align-items: baseline;
-  justify-items: center;
+  place-items: center;
   position: relative;
   overflow: visible;
-  padding-inline: 0.04em;
+  padding-inline: 0.08em;
   vertical-align: baseline;
 }
 
 .word-layer {
+  grid-area: 1 / 1;
   display: inline-block;
   white-space: nowrap;
   overflow: visible;
-  will-change: opacity, transform;
+  will-change: transform, opacity, filter;
 }
 
 .word-sans {
-  grid-area: 1 / 1;
   font-family: var(--font-display);
   font-weight: 800;
   color: var(--ink);
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  filter: blur(0px);
+  transform: translate3d(0, 0, 0) scale(1);
+  /* Entering state when returning from script -> sans */
   transition:
-    opacity 750ms cubic-bezier(0.42, 0, 0.2, 1),
-    transform 750ms cubic-bezier(0.42, 0, 0.2, 1);
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+    filter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
 }
 
 .word-script {
-  /* Positioned outside inline line-box flow so it never inflates headline line-height */
-  position: absolute;
-  left: 50%;
-  top: 50%;
   font-family: "Pinyon Script", cursive;
   font-weight: 400;
   font-size: 1.15em;
-  line-height: 1.4;
+  line-height: 1.25;
   letter-spacing: 0.005em;
   vertical-align: baseline;
-  /* Generous transparent paint box prevents gradient clipping without affecting layout */
-  padding-block: 0.35em;
-  padding-inline: 0.3em;
+  /* Generous transparent paint box offset by negative margins so flourishes & blur halo never clip */
+  padding-top: 0.32em;
+  margin-top: -0.32em;
+  padding-bottom: 0.34em;
+  margin-bottom: -0.34em;
+  padding-inline: 0.28em;
+  margin-inline: -0.28em;
   background-image: var(--grain-uri), var(--green-gradient);
   background-size: 200px 200px, 100% 100%;
   background-repeat: repeat, no-repeat;
@@ -899,20 +901,38 @@ body {
   color: transparent;
   -webkit-text-fill-color: transparent;
   opacity: 0;
-  transform: translate3d(-50%, calc(-40% + 4px), 0);
+  filter: blur(6px);
+  transform: translate3d(0, 5px, 0) scale(0.98);
+  pointer-events: none;
+  /* Exiting state when returning from script -> sans */
   transition:
-    opacity 750ms cubic-bezier(0.42, 0, 0.2, 1),
-    transform 750ms cubic-bezier(0.42, 0, 0.2, 1);
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+    filter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0s;
 }
 
 .word-swap.is-script .word-sans {
   opacity: 0;
-  transform: translate3d(0, -3px, 0);
+  filter: blur(6px);
+  transform: translate3d(0, -5px, 0) scale(0.98);
+  pointer-events: none;
+  /* Exiting state: sans -> script */
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+    filter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0s;
 }
 
 .word-swap.is-script .word-script {
   opacity: 1;
-  transform: translate3d(-50%, -40%, 0);
+  filter: blur(0px);
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+  /* Entering state: sans -> script with 0.12s overlap delay */
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+    filter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
 }
 
 .hero-actions {
@@ -2324,11 +2344,14 @@ body {
 
   .word-sans {
     opacity: 0;
+    filter: none;
+    transform: none;
   }
 
   .word-script {
     opacity: 1;
-    transform: translate3d(-50%, -40%, 0);
+    filter: none;
+    transform: none;
   }
 }
 
