@@ -455,10 +455,66 @@ const HERO_FG_IMAGE = "images/hero/hero-fg-chair.png";
     });
   });
 
-  // 6. Snapshot Instant Camera Polaroid Easter Egg
+  // 6. Snapshot Instant Camera Polaroid Easter Egg + Mechanical Shutter Sound
   const cameraBtn = document.getElementById("camera-btn");
   const polaroidCard = document.getElementById("polaroid-card");
   if (cameraBtn && polaroidCard) {
+    const lensGlint = cameraBtn.querySelector(".camera-lens-glint");
+    let audioCtx = null;
+
+    function playShutterSound() {
+      const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextCtor) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new AudioContextCtor();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+
+        function burst(startTime, duration, freq, q, gainPeak) {
+          const sampleCount = Math.floor(audioCtx.sampleRate * duration);
+          const buffer = audioCtx.createBuffer(1, sampleCount, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < sampleCount; i++) {
+            const env = Math.pow(1 - i / sampleCount, 2.2);
+            data[i] = (Math.random() * 2 - 1) * env;
+          }
+
+          const src = audioCtx.createBufferSource();
+          src.buffer = buffer;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(freq, startTime);
+          filter.Q.setValueAtTime(q, startTime);
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.001, startTime);
+          gain.gain.exponentialRampToValueAtTime(gainPeak, startTime + 0.003);
+          gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          src.start(startTime);
+          src.stop(startTime + duration + 0.01);
+        }
+
+        // Part 1: tight high-frequency mechanical shutter snap
+        burst(now, 0.032, 3200, 1.4, 0.55);
+        burst(now, 0.018, 6200, 2.0, 0.25);
+
+        // Part 2: softer damped return click 45ms later
+        burst(now + 0.045, 0.042, 1650, 1.2, 0.34);
+      } catch {
+        // Ignore audio errors if blocked by browser policy
+      }
+    }
+
     let flashEl = document.querySelector(".camera-flash");
     if (!flashEl) {
       flashEl = document.createElement("div");
@@ -468,8 +524,19 @@ const HERO_FG_IMAGE = "images/hero/hero-fg-chair.png";
     }
 
     cameraBtn.addEventListener("click", () => {
-      // Trigger gentle flash pulse
+      playShutterSound();
+
+      // Tactile press pulse
+      cameraBtn.classList.add("is-pressed");
+      window.setTimeout(() => cameraBtn.classList.remove("is-pressed"), 140);
+
+      // Soft lens glint + gentle flash pulse
       if (!prefersReducedMotion) {
+        if (lensGlint) {
+          lensGlint.classList.remove("is-glinting");
+          void lensGlint.offsetWidth;
+          lensGlint.classList.add("is-glinting");
+        }
         flashEl.classList.remove("is-flashing");
         void flashEl.offsetWidth;
         flashEl.classList.add("is-flashing");
