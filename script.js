@@ -233,7 +233,7 @@ const HERO_FG_IMAGE = "images/hero/hero-fg-chair.png";
     renderScrollChoreography(window.scrollY);
   }
 
-  // 3b. Fluid blur-dissolve & glide morph (4s cadence, 250ms reading-order stagger)
+  // 3b. Fluid blur-dissolve & glide morph (750ms stagger, ~4.8s calm hold between cycles)
   const swapWords = Array.from(document.querySelectorAll("[data-word-swap]"));
   if (swapWords.length > 0) {
     if (prefersReducedMotion) {
@@ -245,9 +245,9 @@ const HERO_FG_IMAGE = "images/hero/hero-fg-chair.png";
         swapWords.forEach((el, idx) => {
           window.setTimeout(() => {
             el.classList.toggle("is-script", showScript);
-          }, idx * 250);
+          }, idx * 750);
         });
-      }, 4000);
+      }, 7400);
     }
   }
 

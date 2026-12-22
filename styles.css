@@ -873,9 +873,9 @@ body {
   transform: translate3d(0, 0, 0) scale(1);
   /* Entering state when returning from script -> sans */
   transition:
-    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
-    filter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+    opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s,
+    filter 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s,
+    transform 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
 }
 
 .word-script {
@@ -901,26 +901,26 @@ body {
   color: transparent;
   -webkit-text-fill-color: transparent;
   opacity: 0;
-  filter: blur(6px);
-  transform: translate3d(0, 5px, 0) scale(0.98);
+  filter: blur(7px);
+  transform: translate3d(0, 6px, 0) scale(0.98);
   pointer-events: none;
   /* Exiting state when returning from script -> sans */
   transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0s,
-    filter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0s,
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0s;
+    opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+    filter 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+    transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0s;
 }
 
 .word-swap.is-script .word-sans {
   opacity: 0;
-  filter: blur(6px);
-  transform: translate3d(0, -5px, 0) scale(0.98);
+  filter: blur(7px);
+  transform: translate3d(0, -6px, 0) scale(0.98);
   pointer-events: none;
   /* Exiting state: sans -> script */
   transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0s,
-    filter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0s,
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0s;
+    opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+    filter 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+    transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0s;
 }
 
 .word-swap.is-script .word-script {
@@ -928,11 +928,11 @@ body {
   filter: blur(0px);
   transform: translate3d(0, 0, 0) scale(1);
   pointer-events: auto;
-  /* Entering state: sans -> script with 0.12s overlap delay */
+  /* Entering state: sans -> script with 0.25s overlap delay */
   transition:
-    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
-    filter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+    opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s,
+    filter 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s,
+    transform 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
 }
 
 .hero-actions {
