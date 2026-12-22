@@ -277,7 +277,14 @@ body {
 
 .nav a:hover,
 .nav a:focus-visible {
-  color: var(--ink);
+  color: #1e5631;
+}
+
+.nav-resume-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
 }
 
 /* ==========================================================
@@ -288,6 +295,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-height: 44px;
   padding: 0.8rem 1.5rem;
   border-radius: 999px;
   font-family: var(--font-body);
@@ -511,6 +519,12 @@ body {
   background: var(--surface);
   border-color: var(--status-sage);
   color: var(--status-sage);
+}
+
+.btn-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
 }
 
 .btn-lg {
@@ -2208,6 +2222,40 @@ body {
   color: #1e5631;
   background: var(--surface);
   border-color: var(--border);
+  transform: translateY(-1px);
+}
+
+.footer-resume-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  margin-right: 0.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 200ms var(--ease-editorial),
+    border-color 200ms var(--ease-editorial),
+    transform 200ms var(--ease-editorial);
+}
+
+.footer-resume-link svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.footer-resume-link:hover,
+.footer-resume-link:focus-visible {
+  color: #1e5631;
+  border-color: var(--border-strong);
   transform: translateY(-1px);
 }
 
