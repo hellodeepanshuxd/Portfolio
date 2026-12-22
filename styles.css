@@ -74,6 +74,13 @@
     #4c9a2a 72%,
     #94d15b 100%
   );
+  --green-gradient-dark: linear-gradient(
+    135deg,
+    #091d12 0%,
+    #103020 45%,
+    #184729 80%,
+    #2b6224 100%
+  );
   --grain-uri: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-0.55'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-0.55'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-0.55'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
   --radius-xl: 26px;
   --radius-lg: 24px;
@@ -288,9 +295,190 @@ body {
   color: var(--surface);
 }
 
-.btn-dark:hover {
-  opacity: 0.88;
-  transform: translateY(-1px);
+/* ==========================================================
+   GLOBAL THREE-STATE GRAINY GREEN BUTTON SYSTEM
+   (Charcoal/Outline Default → Grainy Green Hover → Dark Green Active)
+   Excludes .camera-btn (floating unboxed Instax camera PNG)
+   ========================================================== */
+.btn,
+.social-pill,
+.toggle-btn,
+.proto-toggle-btn,
+.proto-fullscreen-btn,
+.proto-launch-btn,
+.lightbox-close,
+.control-pill:not(:disabled) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 260ms var(--ease-editorial),
+    color 260ms var(--ease-editorial),
+    border-color 260ms var(--ease-editorial),
+    background-color 260ms var(--ease-editorial),
+    text-shadow 260ms var(--ease-editorial);
+}
+
+.btn > *,
+.social-pill > *,
+.toggle-btn > *,
+.proto-toggle-btn > *,
+.proto-fullscreen-btn > *,
+.proto-launch-btn > *,
+.lightbox-close > *,
+.control-pill > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ::before — Hover Grainy Green Layer */
+.btn::before,
+.social-pill::before,
+.toggle-btn::before,
+.proto-toggle-btn::before,
+.proto-fullscreen-btn::before,
+.proto-launch-btn::before,
+.lightbox-close::before,
+.control-pill:not(:disabled)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: var(--grain-uri), var(--green-gradient);
+  background-size: 200px 200px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  background-blend-mode: hard-light;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-editorial);
+}
+
+/* ::after — Active / Pressed Darker Green Grainy Layer */
+.btn::after,
+.social-pill::after,
+.toggle-btn::after,
+.proto-toggle-btn::after,
+.proto-fullscreen-btn::after,
+.proto-launch-btn::after,
+.lightbox-close::after,
+.control-pill:not(:disabled)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--grain-uri), var(--green-gradient-dark);
+  background-size: 200px 200px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  background-blend-mode: hard-light;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 90ms ease-out;
+}
+
+/* Hover state (fine-pointer devices only, prevents sticky touch hovers) */
+@media (hover: hover) {
+  .btn:hover,
+  .social-pill:hover,
+  .toggle-btn:hover,
+  .proto-toggle-btn:hover,
+  .proto-fullscreen-btn:hover,
+  .proto-launch-btn:hover,
+  .lightbox-close:hover,
+  .control-pill:not(:disabled):hover {
+    color: #faf7f2;
+    border-color: transparent;
+    background-color: transparent;
+    text-shadow: 0 1px 8px rgba(19, 58, 38, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .btn:hover svg,
+  .social-pill:hover svg,
+  .proto-fullscreen-btn:hover svg,
+  .proto-launch-btn:hover svg,
+  .control-pill:not(:disabled):hover svg {
+    color: #faf7f2;
+  }
+
+  .btn:hover::before,
+  .social-pill:hover::before,
+  .toggle-btn:hover::before,
+  .proto-toggle-btn:hover::before,
+  .proto-fullscreen-btn:hover::before,
+  .proto-launch-btn:hover::before,
+  .lightbox-close:hover::before,
+  .control-pill:not(:disabled):hover::before {
+    opacity: 1;
+  }
+}
+
+/* Clicked / Pressed state (works on both desktop & touch devices) */
+.btn:active,
+.social-pill:active,
+.toggle-btn:active,
+.proto-toggle-btn:active,
+.proto-fullscreen-btn:active,
+.proto-launch-btn:active,
+.lightbox-close:active,
+.control-pill:not(:disabled):active {
+  color: #faf7f2;
+  border-color: transparent;
+  background-color: transparent;
+  text-shadow: 0 1px 8px rgba(9, 29, 18, 0.45);
+  transform: scale(0.97) translateY(0);
+}
+
+.btn:active svg,
+.social-pill:active svg,
+.proto-fullscreen-btn:active svg,
+.proto-launch-btn:active svg,
+.control-pill:not(:disabled):active svg {
+  color: #faf7f2;
+}
+
+.btn:active::after,
+.social-pill:active::after,
+.toggle-btn:active::after,
+.proto-toggle-btn:active::after,
+.proto-fullscreen-btn:active::after,
+.proto-launch-btn:active::after,
+.lightbox-close:active::after,
+.control-pill:not(:disabled):active::after {
+  opacity: 1;
+}
+
+/* Clear, high-contrast keyboard focus ring */
+.btn:focus-visible,
+.social-pill:focus-visible,
+.toggle-btn:focus-visible,
+.proto-toggle-btn:focus-visible,
+.proto-fullscreen-btn:focus-visible,
+.proto-launch-btn:focus-visible,
+.lightbox-close:focus-visible,
+.control-pill:focus-visible {
+  outline: 2px solid #1e5631;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover,
+  .btn:active,
+  .social-pill:hover,
+  .social-pill:active,
+  .toggle-btn:hover,
+  .toggle-btn:active,
+  .proto-toggle-btn:hover,
+  .proto-toggle-btn:active,
+  .proto-fullscreen-btn:hover,
+  .proto-fullscreen-btn:active,
+  .proto-launch-btn:hover,
+  .proto-launch-btn:active,
+  .lightbox-close:hover,
+  .lightbox-close:active,
+  .control-pill:not(:disabled):hover,
+  .control-pill:not(:disabled):active {
+    transform: none !important;
+  }
 }
 
 .btn-dark.is-copied {
@@ -302,11 +490,6 @@ body {
   background: transparent;
   color: var(--ink);
   border-color: var(--border-strong);
-}
-
-.btn-ghost:hover {
-  background: var(--surface);
-  border-color: rgba(24, 23, 21, 0.32);
 }
 
 .btn-ghost.is-copied {
@@ -1931,14 +2114,12 @@ body {
   transition: color 200ms var(--ease-editorial);
 }
 
-.social-pill:hover,
 .social-pill:focus-visible {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
   border-color: var(--border-strong);
   color: #1e5631;
 }
 
-.social-pill:hover svg,
 .social-pill:focus-visible svg {
   color: #1e5631;
 }
