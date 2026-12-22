@@ -240,4 +240,52 @@ const EMBED_URL = ""; // Optional: paste a published .figma.site URL here for au
       }, 2200);
     });
   });
+
+  // 5. Per-Letter Iridescent Hover Color (Headlines Only)
+  function initHoverHeadlines(selector) {
+    const headings = document.querySelectorAll(selector);
+    headings.forEach((heading) => {
+      if (heading.dataset.hoverHeadline === "true") return;
+
+      const plainText = (heading.textContent || "").replace(/\s+/g, " ").trim();
+      if (!plainText) return;
+      heading.setAttribute("aria-label", plainText);
+      heading.dataset.hoverHeadline = "true";
+
+      const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT, null);
+      const textNodes = [];
+      let current;
+      while ((current = walker.nextNode())) {
+        if (current.nodeValue && current.nodeValue.trim() !== "") {
+          textNodes.push(current);
+        }
+      }
+
+      textNodes.forEach((node) => {
+        const frag = document.createDocumentFragment();
+        const parts = node.nodeValue.split(/(\s+)/);
+        parts.forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(part));
+            return;
+          }
+          const wordSpan = document.createElement("span");
+          wordSpan.className = "headline-word";
+          wordSpan.setAttribute("aria-hidden", "true");
+          Array.from(part).forEach((ch) => {
+            const charSpan = document.createElement("span");
+            charSpan.className = "headline-char";
+            charSpan.setAttribute("aria-hidden", "true");
+            charSpan.textContent = ch;
+            wordSpan.appendChild(charSpan);
+          });
+          frag.appendChild(wordSpan);
+        });
+        node.parentNode.replaceChild(frag, node);
+      });
+    });
+  }
+
+  initHoverHeadlines("main h1, main h2, main h3, footer h2, footer h3");
 })();

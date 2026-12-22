@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Pinyon+Script&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Molle:ital@1&family=Pinyon+Script&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -143,7 +143,7 @@
             </div>
             <div class="about-row-content">
               <p class="about-lead">
-                Hi, I’m Deepanshu N. Goswami. UX designer, occasional content
+                Hi, I’m Deepanshu <span class="brand-script">N</span>. Goswami. UX designer, occasional content
                 creator, and emotionally aware human — drawn to fashion, pop
                 culture, and making complex things feel simple.
               </p>
@@ -237,16 +237,12 @@
                     id="camera-btn"
                     aria-label="Capture an instant Polaroid photo"
                   >
-                    <svg class="camera-icon" viewBox="0 0 64 56" fill="none" aria-hidden="true">
-                      <rect x="6" y="12" width="52" height="38" rx="10" fill="#FAF7F2" stroke="#181715" stroke-width="2" />
-                      <path d="M12 22h40" stroke="#181715" stroke-opacity="0.14" stroke-width="1.5" />
-                      <rect x="13" y="6" width="12" height="6" rx="2.5" fill="#181715" />
-                      <circle cx="46" cy="19" r="3" fill="#c24b82" />
-                      <circle cx="32" cy="30" r="10.5" fill="#181715" />
-                      <circle cx="32" cy="30" r="6" fill="#E4DDD0" fill-opacity="0.24" stroke="#FAF7F2" stroke-width="1.4" />
-                      <circle cx="29.5" cy="27.5" r="1.8" fill="#FAF7F2" />
-                      <rect x="18" y="44" width="28" height="3" rx="1.5" fill="#181715" />
-                    </svg>
+                    <img
+                      class="camera-img"
+                      src="images/snapshot/instax-camera.png"
+                      alt="Green Instax Mini 9 instant camera"
+                      loading="lazy"
+                    />
                     <span class="camera-hint">Tap to take a photo</span>
                   </button>
 
@@ -314,20 +310,17 @@
             data-index="01"
             data-title="Meta AI Salon Finder on WhatsApp"
             data-thumb-style="thumb-01"
-            data-thumb-label="01 · Service Design · images/case-study-01/homepage-thumb.png"
+            data-thumb-label="01 · Service Design · 2026"
             data-cta="Read Case Study →"
           >
             <!-- Inline thumbnail for Grid view & Mobile/Touch fallback -->
-            <div class="inline-preview thumb-01" aria-hidden="true">
-              <div class="preview-inner">
-                <div class="mock-phone">
-                  <span class="mp-notch"></span>
-                  <span class="mp-circle"></span>
-                  <span class="mp-bar w-60"></span>
-                  <span class="mp-bar w-40"></span>
-                </div>
-                <span class="preview-caption">Placeholder · <code>images/case-study-01/homepage-thumb.png</code></span>
-              </div>
+            <div class="inline-preview thumb-01 has-photo" aria-hidden="true">
+              <img
+                class="thumb-img"
+                src="images/case-study-01/homepage-thumb.jpg"
+                alt="Meta AI Salon Finder on WhatsApp case study preview"
+                loading="lazy"
+              />
             </div>
 
             <div class="row-index">01</div>
@@ -359,23 +352,16 @@
             data-index="02"
             data-title="Mark8 Ads — Product Launch Page"
             data-thumb-style="thumb-02"
-            data-thumb-label="02 · B2B SaaS · images/case-study-02/homepage-thumb.png"
+            data-thumb-label="02 · B2B SaaS · 2026"
             data-cta="Read Case Study →"
           >
-            <div class="inline-preview thumb-02" aria-hidden="true">
-              <div class="preview-inner">
-                <div class="mock-dash">
-                  <span class="md-row w-40"></span>
-                  <div class="md-bars">
-                    <span style="height: 40%;"></span>
-                    <span style="height: 62%;"></span>
-                    <span style="height: 48%;"></span>
-                    <span style="height: 84%;"></span>
-                    <span style="height: 70%;"></span>
-                  </div>
-                </div>
-                <span class="preview-caption">Placeholder · <code>images/case-study-02/homepage-thumb.png</code></span>
-              </div>
+            <div class="inline-preview thumb-02 has-photo" aria-hidden="true">
+              <img
+                class="thumb-img"
+                src="images/case-study-02/homepage-thumb.jpg"
+                alt="Mark8 Ads Product Launch Page case study preview"
+                loading="lazy"
+              />
             </div>
 
             <div class="row-index">02</div>
@@ -408,21 +394,16 @@
             data-index="03"
             data-title="InstaRead — 15-Minute Book Summary Redesign"
             data-thumb-style="thumb-03"
-            data-thumb-label="03 · Mobile App · images/case-study-03/homepage-thumb.png"
+            data-thumb-label="03 · Mobile App · 2025"
             data-cta="Read Case Study →"
           >
-            <div class="inline-preview thumb-03" aria-hidden="true">
-              <div class="preview-inner">
-                <div class="mock-sheets">
-                  <div class="ms-card ms-back"></div>
-                  <div class="ms-card ms-front">
-                    <span class="mp-bar w-45"></span>
-                    <span class="mp-bar w-80"></span>
-                    <span class="mp-bar w-60"></span>
-                  </div>
-                </div>
-                <span class="preview-caption">Placeholder · <code>images/case-study-03/homepage-thumb.png</code></span>
-              </div>
+            <div class="inline-preview thumb-03 has-photo" aria-hidden="true">
+              <img
+                class="thumb-img"
+                src="images/case-study-03/homepage-thumb.jpg"
+                alt="InstaRead 15-Minute Book Summary Redesign case study preview"
+                loading="lazy"
+              />
             </div>
 
             <div class="row-index">03</div>
@@ -512,7 +493,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p class="footer-copy">&copy; 2026 Deepanshu N. Goswami</p>
+        <p class="footer-copy">&copy; 2026 Deepanshu <span class="brand-script">N</span>. Goswami</p>
         <nav class="footer-links" aria-label="Social and external links">
           <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer">Dribbble</a>
