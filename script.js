@@ -610,4 +610,40 @@ const HERO_FG_IMAGE = "images/hero/hero-fg-chair.png";
   }
 
   initHoverHeadlines("main h1, main h2, main h3, footer h2, footer h3");
+
+  // 8. Editorial Light / Dark Mode Toggle (persistent via localStorage)
+  const themeToggle = document.getElementById("theme-toggle");
+  if (themeToggle) {
+    function syncThemeA11y(isDark) {
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+      );
+      themeToggle.setAttribute(
+        "title",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+      );
+    }
+
+    syncThemeA11y(document.documentElement.getAttribute("data-theme") === "dark");
+
+    themeToggle.addEventListener("click", () => {
+      const root = document.documentElement;
+      const nextDark = root.getAttribute("data-theme") !== "dark";
+      root.classList.add("theme-transitioning");
+      if (nextDark) {
+        root.setAttribute("data-theme", "dark");
+        root.classList.add("dark");
+      } else {
+        root.removeAttribute("data-theme");
+        root.classList.remove("dark");
+      }
+      try {
+        localStorage.setItem("theme", nextDark ? "dark" : "light");
+      } catch {}
+      syncThemeA11y(nextDark);
+      window.setTimeout(() => root.classList.remove("theme-transitioning"), 320);
+    });
+  }
 })();

@@ -102,6 +102,45 @@
   --radius-md: 20px;
 }
 
+/* Warm Editorial Dark Mode Tokens */
+[data-theme="dark"],
+.dark {
+  --bg: #141311;
+  --surface: #1d1c19;
+  --sand: #25231f;
+  --sand-deep: #2e2c26;
+  --ink: #f2ece1;
+  --taupe: #a39e93;
+  --border: rgba(242, 236, 225, 0.1);
+  --border-strong: rgba(242, 236, 225, 0.2);
+  --green-gradient: linear-gradient(
+    135deg,
+    #2e7d47 0%,
+    #4c9a2a 40%,
+    #7bc74d 75%,
+    #b7e884 100%
+  );
+  color-scheme: dark;
+}
+
+html.theme-transitioning,
+html.theme-transitioning body,
+html.theme-transitioning .site-header,
+html.theme-transitioning .btn,
+html.theme-transitioning .social-pill,
+html.theme-transitioning .chip,
+html.theme-transitioning .tag,
+html.theme-transitioning .read-time-pill,
+html.theme-transitioning .case-row,
+html.theme-transitioning .behance-row,
+html.theme-transitioning .cs-card,
+html.theme-transitioning .media-slot {
+  transition:
+    background-color 280ms ease,
+    color 280ms ease,
+    border-color 280ms ease !important;
+}
+
 html {
   scroll-behavior: smooth;
   background-color: var(--bg);
@@ -2415,6 +2454,238 @@ body {
     filter: none;
     transform: none;
   }
+}
+
+/* Minimal Circular Theme Toggle Button (Light / Dark Mode) */
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color 220ms var(--ease-editorial),
+    border-color 220ms var(--ease-editorial),
+    color 220ms var(--ease-editorial);
+}
+
+.theme-toggle:hover {
+  background: var(--surface);
+  color: #1e5631;
+}
+
+[data-theme="dark"] .theme-toggle:hover,
+.dark .theme-toggle:hover {
+  color: #b7e884;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid #1e5631;
+  outline-offset: 3px;
+}
+
+.theme-icon {
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  transition:
+    opacity 250ms var(--ease-editorial),
+    transform 250ms var(--ease-editorial);
+}
+
+/* Light Mode default: show Moon, hide Sun */
+.theme-icon-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme-icon-sun {
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.75);
+}
+
+/* Dark Mode: show Sun, hide Moon */
+[data-theme="dark"] .theme-icon-moon,
+.dark .theme-icon-moon {
+  opacity: 0;
+  transform: rotate(45deg) scale(0.75);
+}
+
+[data-theme="dark"] .theme-icon-sun,
+.dark .theme-icon-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+@media (max-width: 820px) {
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Dark Mode Component Overrides */
+[data-theme="dark"] .site-header.scrolled,
+.dark .site-header.scrolled {
+  background-color: rgba(20, 19, 17, 0.84);
+}
+
+[data-theme="dark"] .status-pill,
+.dark .status-pill {
+  background: rgba(29, 28, 25, 0.82);
+}
+
+[data-theme="dark"] .section::before,
+.dark .section::before {
+  background: rgba(242, 236, 225, 0.14);
+}
+
+/* Subtle nocturnal atmosphere overlay on 3-layer parallax hero */
+[data-theme="dark"] .parallax-stage::after,
+.dark .parallax-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 14, 18, 0.22) 0%,
+    rgba(12, 14, 18, 0.22) 86%,
+    #141311 100%
+  );
+}
+
+/* Softer drop shadow on unboxed Instax camera in Dark Mode */
+[data-theme="dark"] .camera-img,
+.dark .camera-img {
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.45));
+}
+
+/* Crisp dark mode surfaces for tags, pills, and cards */
+[data-theme="dark"] .tag,
+.dark .tag {
+  background: rgba(29, 28, 25, 0.72);
+}
+
+[data-theme="dark"] .read-time-pill,
+.dark .read-time-pill {
+  background: rgba(37, 35, 31, 0.88);
+  border-color: rgba(242, 236, 225, 0.14);
+}
+
+/* Inverted Primary CTAs & Elevated Secondary Pills in Dark Mode */
+[data-theme="dark"] .btn-dark,
+.dark .btn-dark,
+[data-theme="dark"] .proto-fullscreen-btn,
+.dark .proto-fullscreen-btn,
+[data-theme="dark"] .proto-launch-btn,
+.dark .proto-launch-btn,
+[data-theme="dark"] .lightbox-close,
+.dark .lightbox-close {
+  background: #f2ece1;
+  color: #141311;
+}
+
+[data-theme="dark"] .btn-ghost,
+.dark .btn-ghost,
+[data-theme="dark"] .social-pill,
+.dark .social-pill,
+[data-theme="dark"] .footer-resume-link,
+.dark .footer-resume-link {
+  background: #1d1c19;
+  border-color: rgba(242, 236, 225, 0.14);
+  color: #f2ece1;
+}
+
+[data-theme="dark"] .btn-ghost svg,
+.dark .btn-ghost svg,
+[data-theme="dark"] .social-pill svg,
+.dark .social-pill svg,
+[data-theme="dark"] .footer-resume-link svg,
+.dark .footer-resume-link svg {
+  color: #f2ece1;
+}
+
+[data-theme="dark"] .toggle-btn.is-active,
+.dark .toggle-btn.is-active {
+  background: #f2ece1;
+  color: #141311;
+}
+
+/* Force crisp #FAF7F2 text/icons on hover & pressed grainy green states */
+@media (hover: hover) {
+  [data-theme="dark"] .btn:hover,
+  .dark .btn:hover,
+  [data-theme="dark"] .social-pill:hover,
+  .dark .social-pill:hover,
+  [data-theme="dark"] .toggle-btn:hover,
+  .dark .toggle-btn:hover,
+  [data-theme="dark"] .proto-toggle-btn:hover,
+  .dark .proto-toggle-btn:hover,
+  [data-theme="dark"] .proto-fullscreen-btn:hover,
+  .dark .proto-fullscreen-btn:hover,
+  [data-theme="dark"] .proto-launch-btn:hover,
+  .dark .proto-launch-btn:hover,
+  [data-theme="dark"] .lightbox-close:hover,
+  .dark .lightbox-close:hover,
+  .btn:hover,
+  .social-pill:hover {
+    color: #faf7f2 !important;
+  }
+
+  [data-theme="dark"] .btn:hover svg,
+  .dark .btn:hover svg,
+  [data-theme="dark"] .social-pill:hover svg,
+  .dark .social-pill:hover svg,
+  [data-theme="dark"] .proto-fullscreen-btn:hover svg,
+  .dark .proto-fullscreen-btn:hover svg,
+  [data-theme="dark"] .proto-launch-btn:hover svg,
+  .dark .proto-launch-btn:hover svg {
+    color: #faf7f2 !important;
+  }
+}
+
+[data-theme="dark"] .btn:active,
+.dark .btn:active,
+[data-theme="dark"] .social-pill:active,
+.dark .social-pill:active,
+[data-theme="dark"] .toggle-btn:active,
+.dark .toggle-btn:active,
+[data-theme="dark"] .proto-toggle-btn:active,
+.dark .proto-toggle-btn:active,
+[data-theme="dark"] .proto-fullscreen-btn:active,
+.dark .proto-fullscreen-btn:active,
+[data-theme="dark"] .proto-launch-btn:active,
+.dark .proto-launch-btn:active,
+[data-theme="dark"] .lightbox-close:active,
+.dark .lightbox-close:active,
+.btn:active,
+.social-pill:active {
+  color: #faf7f2 !important;
+}
+
+[data-theme="dark"] .btn:active svg,
+.dark .btn:active svg,
+[data-theme="dark"] .social-pill:active svg,
+.dark .social-pill:active svg {
+  color: #faf7f2 !important;
+}
+
+/* Keep light-background annotated UI frames readable in Dark Mode */
+[data-theme="dark"] .ba-new-ui-slot,
+.dark .ba-new-ui-slot,
+[data-theme="dark"] .ba-ui-slot,
+.dark .ba-ui-slot {
+  background: #efe9dd;
 }
 
 /* ==========================================================
