@@ -1,3 +1,7 @@
+// Hero 3-Layer Parallax Assets (drop files straight into /images/hero/)
+const HERO_BG_IMAGE = "images/hero/hero-bg.webp";
+const HERO_FG_IMAGE = "images/hero/hero-fg-chair.png";
+
 (() => {
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
@@ -6,10 +10,103 @@
     "(min-width: 821px) and (hover: hover) and (pointer: fine)"
   );
 
+  // 0. Hero 3-Layer Parallax Scene (Background → Midground Text → Foreground Cutout)
+  const parallaxStage = document.getElementById("hero-parallax-stage");
+  const bgLayer = document.getElementById("parallax-bg");
+  const textLayer = document.getElementById("parallax-text");
+  const fgLayer = document.getElementById("parallax-fg");
+  const bgImg = document.getElementById("hero-bg-img");
+  const fgImg = document.getElementById("hero-fg-img");
+
+  if (bgImg && bgLayer) {
+    bgImg.src = HERO_BG_IMAGE;
+    bgImg.addEventListener("load", () => {
+      bgImg.hidden = false;
+      bgLayer.classList.add("has-image");
+    });
+    bgImg.addEventListener("error", () => {
+      bgImg.hidden = true;
+    });
+    if (bgImg.complete && bgImg.naturalWidth > 0) {
+      bgImg.hidden = false;
+      bgLayer.classList.add("has-image");
+    }
+  }
+
+  if (fgImg) {
+    fgImg.src = HERO_FG_IMAGE;
+    fgImg.addEventListener("load", () => {
+      fgImg.hidden = false;
+    });
+    fgImg.addEventListener("error", () => {
+      fgImg.hidden = true;
+    });
+    if (fgImg.complete && fgImg.naturalWidth > 0) {
+      fgImg.hidden = false;
+    }
+  }
+
+  // Smooth damped pointer shift (desktop fine pointer only)
+  let mouseTargetX = 0;
+  let mouseTargetY = 0;
+  let mouseX = 0;
+  let mouseY = 0;
+  let pointerRaf = null;
+
+  function applyParallaxTransforms(scrollY) {
+    if (!parallaxStage || prefersReducedMotion) return;
+    const stageH = Math.max(parallaxStage.offsetHeight, 1);
+    const p = Math.min(Math.max(scrollY / stageH, 0), 1);
+
+    // Layer 1 (Background): slowest drift 0% -> 18%
+    if (bgLayer) {
+      const bgY = p * 18;
+      bgLayer.style.transform = `translate3d(${(mouseX * -6).toFixed(2)}px, calc(${bgY.toFixed(2)}% + ${(mouseY * -6).toFixed(2)}px), 0)`;
+    }
+
+    // Layer 2 (Typography): sinks behind foreground 0% -> 55%, opacity 1 -> 0.85
+    if (textLayer) {
+      const textY = p * 55;
+      const textOpacity = 1 - p * 0.15;
+      textLayer.style.transform = `translate3d(${(mouseX * 12).toFixed(2)}px, calc(${textY.toFixed(2)}% + ${(mouseY * 12).toFixed(2)}px), 0)`;
+      textLayer.style.opacity = textOpacity.toFixed(3);
+    }
+
+    // Layer 3 (Foreground Chair & Grass): grounded on scroll, gentle ±18px pointer parallax
+    if (fgLayer) {
+      fgLayer.style.transform = `translate3d(${(mouseX * 18).toFixed(2)}px, ${(mouseY * 18).toFixed(2)}px, 0)`;
+    }
+  }
+
+  if (parallaxStage && desktopHoverQuery.matches && !prefersReducedMotion) {
+    function tickPointer() {
+      mouseX += (mouseTargetX - mouseX) * 0.08;
+      mouseY += (mouseTargetY - mouseY) * 0.08;
+      applyParallaxTransforms(window.scrollY);
+      if (Math.abs(mouseTargetX - mouseX) > 0.002 || Math.abs(mouseTargetY - mouseY) > 0.002) {
+        pointerRaf = window.requestAnimationFrame(tickPointer);
+      } else {
+        pointerRaf = null;
+      }
+    }
+
+    parallaxStage.addEventListener("pointermove", (e) => {
+      const rect = parallaxStage.getBoundingClientRect();
+      mouseTargetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      mouseTargetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      if (!pointerRaf) pointerRaf = window.requestAnimationFrame(tickPointer);
+    });
+
+    parallaxStage.addEventListener("pointerleave", () => {
+      mouseTargetX = 0;
+      mouseTargetY = 0;
+      if (!pointerRaf) pointerRaf = window.requestAnimationFrame(tickPointer);
+    });
+  }
+
   // 1. Scroll-scrubbed vertical choreography (bleibtgleich.dev inspired)
   const header = document.getElementById("site-header");
   const progressBar = document.getElementById("scroll-progress");
-  const heroVideoEl = document.getElementById("hero-video");
   const heroIntroEl = document.querySelector(".hero-intro");
   const scrubbedSections = document.querySelectorAll(".section");
   const scrubItems = document.querySelectorAll(".about-row, .case-row, .section-header, .footer-top");
@@ -49,15 +146,8 @@
         progressBar.style.transform = `scaleX(${docProgress.toFixed(4)})`;
       }
 
-      // Hero video gentle depth parallax + subtle scale scrub
-      if (heroVideoEl) {
-        const heroFrame = heroVideoEl.parentElement;
-        const heroHeight = heroFrame ? heroFrame.offsetHeight : vh * 0.7;
-        const heroP = clamp01(scrollY / Math.max(heroHeight, 1));
-        const videoY = heroP * 52;
-        const videoScale = 1 + heroP * 0.065;
-        heroVideoEl.style.transform = `translate3d(0, ${videoY.toFixed(2)}px, 0) scale(${videoScale.toFixed(4)})`;
-      }
+      // 3-layer hero parallax depth scrub
+      applyParallaxTransforms(scrollY);
 
       // Hero intro gentle vertical counter-drift as you enter About
       if (heroIntroEl) {
@@ -116,61 +206,6 @@
     window.addEventListener("scroll", scheduleScroll, { passive: true });
     window.addEventListener("resize", scheduleScroll, { passive: true });
     renderScrollChoreography(window.scrollY);
-  }
-
-  // 3. Ambient Hero Video Player + Graceful Placeholder Fallback
-  const videoFrame = document.getElementById("hero-video-frame");
-  const heroVideo = document.getElementById("hero-video");
-  const playBtn = document.getElementById("video-play-btn");
-  const playLabel = document.getElementById("video-play-label");
-  const muteBtn = document.getElementById("video-mute-btn");
-  const muteLabel = document.getElementById("video-mute-label");
-
-  if (videoFrame && heroVideo && playBtn && muteBtn) {
-    function activateVideo() {
-      videoFrame.setAttribute("data-loaded", "true");
-      playBtn.disabled = false;
-      muteBtn.disabled = false;
-      if (prefersReducedMotion) {
-        heroVideo.pause();
-        playBtn.classList.add("is-paused");
-        playBtn.setAttribute("aria-label", "Play video");
-        playBtn.setAttribute("aria-pressed", "true");
-        if (playLabel) playLabel.textContent = "Play";
-      }
-    }
-
-    if (heroVideo.readyState >= 2) {
-      activateVideo();
-    } else {
-      heroVideo.addEventListener("loadeddata", activateVideo, { once: true });
-      heroVideo.addEventListener("canplay", activateVideo, { once: true });
-    }
-
-    playBtn.addEventListener("click", () => {
-      if (heroVideo.paused) {
-        heroVideo.play().catch(() => {});
-        playBtn.classList.remove("is-paused");
-        playBtn.setAttribute("aria-label", "Pause video");
-        playBtn.setAttribute("aria-pressed", "false");
-        if (playLabel) playLabel.textContent = "Pause";
-      } else {
-        heroVideo.pause();
-        playBtn.classList.add("is-paused");
-        playBtn.setAttribute("aria-label", "Play video");
-        playBtn.setAttribute("aria-pressed", "true");
-        if (playLabel) playLabel.textContent = "Play";
-      }
-    });
-
-    muteBtn.addEventListener("click", () => {
-      heroVideo.muted = !heroVideo.muted;
-      const isMuted = heroVideo.muted;
-      muteBtn.classList.toggle("is-unmuted", !isMuted);
-      muteBtn.setAttribute("aria-label", isMuted ? "Unmute video" : "Mute video");
-      muteBtn.setAttribute("aria-pressed", String(isMuted));
-      if (muteLabel) muteLabel.textContent = isMuted ? "Unmute" : "Mute";
-    });
   }
 
   // 3b. Animated Pinyon Script word toggle (5s loop, zero layout shift)

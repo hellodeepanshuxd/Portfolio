@@ -43,72 +43,44 @@
 
   <main id="main">
     <!-- ======================================================
-         2. HERO SECTION (Full-Width Video + Text Below)
+         2. HERO SECTION (3-Layer Scroll Parallax Scene + Copy)
          ====================================================== -->
     <section id="top" class="hero">
-      <!-- Full-bleed edge-to-edge 16:9 looping hero video -->
-      <div class="hero-media reveal">
-        <div class="video-frame" id="hero-video-frame" data-loaded="false">
-          <video
-            id="hero-video"
-            class="hero-video"
-            autoplay
-            loop
-            muted
-            playsinline
-            preload="auto"
-            aria-label="Ambient product design background video"
-          >
-            <source src="videos/hero-reel.mp4" type="video/mp4" />
-          </video>
-
-          <!-- Discreet placeholder hint shown only until video loads -->
-          <div class="video-placeholder" id="video-placeholder" aria-hidden="true">
-            <span class="placeholder-hint">
-              Hero Video · <code>videos/hero-reel.mp4</code>
-            </span>
+      <!-- Full-bleed edge-to-edge 3-layer parallax stage -->
+      <div class="parallax-stage" id="hero-parallax-stage" aria-label="Interactive hero scene">
+        <!-- Layer 1: Far Background (Twilight Sky, Hills & Pond) -->
+        <div class="parallax-layer parallax-bg-layer" id="parallax-bg" aria-hidden="true">
+          <div class="parallax-bg-fallback" id="parallax-bg-fallback">
+            <span class="parallax-hint">Add <code>/images/hero/hero-bg.webp</code></span>
           </div>
+          <img
+            id="hero-bg-img"
+            class="parallax-bg-img"
+            src="images/hero/hero-bg.webp"
+            alt=""
+            loading="eager"
+            fetchpriority="high"
+            hidden
+          />
+        </div>
 
-          <!-- Discreet play/pause & mute controls in bottom-right corner -->
-          <div class="video-controls" role="group" aria-label="Video playback controls">
-            <button
-              type="button"
-              class="control-pill"
-              id="video-play-btn"
-              aria-label="Pause video"
-              aria-pressed="false"
-              disabled
-            >
-              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <rect x="6.5" y="5" width="3.8" height="14" rx="1" />
-                <rect x="13.7" y="5" width="3.8" height="14" rx="1" />
-              </svg>
-              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M7.5 5.2v13.6L18.2 12 7.5 5.2Z" />
-              </svg>
-              <span class="control-text" id="video-play-label">Pause</span>
-            </button>
+        <!-- Layer 2: Midground HTML Typography -->
+        <div class="parallax-layer parallax-text-layer" id="parallax-text" aria-hidden="true">
+          <p class="parallax-kicker">LET’S</p>
+          <p class="parallax-headline">Just Start</p>
+        </div>
 
-            <button
-              type="button"
-              class="control-pill"
-              id="video-mute-btn"
-              aria-label="Unmute video"
-              aria-pressed="true"
-              disabled
-            >
-              <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M11 5L6 9H3v6h3l5 4V5Z" />
-                <path d="M21 9l-6 6M15 9l6 6" />
-              </svg>
-              <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M11 5L6 9H3v6h3l5 4V5Z" />
-                <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-                <path d="M18.8 5.5a9.2 9.2 0 0 1 0 13" />
-              </svg>
-              <span class="sr-only" id="video-mute-label">Unmute</span>
-            </button>
-          </div>
+        <!-- Layer 3: Foreground Cutout (Grass & Empty Wooden Chair) -->
+        <div class="parallax-layer parallax-fg-layer" id="parallax-fg" aria-hidden="true">
+          <img
+            id="hero-fg-img"
+            class="parallax-fg-img"
+            src="images/hero/hero-fg-chair.png"
+            alt=""
+            loading="eager"
+            fetchpriority="high"
+            hidden
+          />
         </div>
       </div>
 

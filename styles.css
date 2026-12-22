@@ -426,9 +426,151 @@ body {
   color: var(--ink);
 }
 
+/* ==========================================================
+   2. HERO SECTION — 3-LAYER SCROLL PARALLAX SCENE
+   ========================================================== */
+.parallax-stage {
+  position: relative;
+  width: 100%;
+  height: 72vh;
+  min-height: 520px;
+  max-height: 860px;
+  margin: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #2f2a42;
+}
+
+@media (min-width: 768px) {
+  .parallax-stage {
+    height: 85vh;
+  }
+}
+
+.parallax-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+/* Layer 1: Far Background (z-10, vertically oversized for clean drift) */
+.parallax-bg-layer {
+  z-index: 10;
+  top: -9%;
+  bottom: -9%;
+  height: 118%;
+}
+
+.parallax-bg-fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 62%, rgba(242, 181, 167, 0.72) 0%, rgba(164, 118, 152, 0.45) 36%, transparent 68%),
+    linear-gradient(180deg, #211d38 0%, #4b3963 34%, #9e7590 56%, #d9b2a7 72%, #6d7b63 86%, #414d3d 100%);
+  transition: opacity 0.5s var(--ease-editorial);
+}
+
+.parallax-bg-layer.has-image .parallax-bg-fallback {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.parallax-hint {
+  position: absolute;
+  left: clamp(1rem, 3vw, 1.75rem);
+  bottom: 12%;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(250, 247, 242, 0.84);
+  background: rgba(24, 23, 21, 0.36);
+  border: 1px solid rgba(250, 247, 242, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+}
+
+.parallax-hint code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+}
+
+.parallax-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Layer 2: Midground HTML Typography (z-20) */
+.parallax-text-layer {
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 14%;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.parallax-kicker {
+  font-family: var(--font-body);
+  font-size: clamp(0.85rem, 1.5vw, 1.15rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #faf7f2;
+  text-shadow: 0 2px 16px rgba(24, 23, 21, 0.24);
+  margin-bottom: 0.35rem;
+}
+
+.parallax-headline {
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 9vw, 8.5rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: #faf7f2;
+  text-shadow: 0 4px 24px rgba(24, 23, 21, 0.18);
+}
+
+/* Layer 3: Foreground Cutout (z-30, grass & empty wooden chair) */
+.parallax-fg-layer {
+  z-index: 30;
+  pointer-events: none;
+}
+
+.parallax-fg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom center;
+  display: block;
+}
+
 .hero-intro {
-  margin-top: clamp(2rem, 4vw, 3rem);
+  margin-top: clamp(2.25rem, 4vw, 3rem);
   overflow: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-layer {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .parallax-text-layer {
+    opacity: 1 !important;
+  }
 }
 
 .hero-title {
