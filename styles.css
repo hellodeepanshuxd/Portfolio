@@ -2057,6 +2057,20 @@ body {
   margin-bottom: 2.25rem;
 }
 
+.footer-heart,
+.footer-heart .headline-char,
+.footer-heart .headline-char:hover {
+  display: inline-block;
+  font-size: 0.78em;
+  vertical-align: middle;
+  transform: translateY(-0.08em);
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: initial !important;
+  color: initial !important;
+}
+
 .footer-actions {
   display: flex;
   align-items: center;
